@@ -1,5 +1,5 @@
 {
- "lastScan": "2026-11-28T09:54:16Z",
+ "lastScan": "2026-11-29T09:54:51Z",
  "scannedEpisodes": {
   "acquired": [
    "465fbb3b-6d71-49ed-a233-de82bc41b034",
@@ -3082,5 +3082,6 @@
    "inUse": "https://rss.libsyn.com/shows/254861/destinations/1928300.xml",
    "note": "job-sheet feed allinpodcast.co unused; libsyn feed healthy"
   }
- }
+ },
+ "lastScanNote": "2026-11-29: 0 new (6/6 feeds HTTP 200); cross-checked Apple index; Acquired 42d silent"
 }
