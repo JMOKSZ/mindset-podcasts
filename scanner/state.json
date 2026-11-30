@@ -1,5 +1,5 @@
 {
- "lastScan": "2026-11-29T09:54:51Z",
+ "lastScan": "2026-11-30T09:56:47Z",
  "scannedEpisodes": {
   "acquired": [
    "465fbb3b-6d71-49ed-a233-de82bc41b034",
@@ -3050,18 +3050,25 @@
    "flightcast:01M4BHK8QYREX41SA3DWR2F959",
    "flightcast:01M6ZMGD93HSQPW18CPDQCPKWB",
    "flightcast:01M73NYBZWRP2M8SXW5W2ZHVSP",
-   "flightcast:01M83ZS5JCXBDPHD85G438F2NR"
+   "flightcast:01M83ZS5JCXBDPHD85G438F2NR",
+   "flightcast:01M8ATTNEJNH9PEBAS9ZJASH81"
   ]
  },
  "lastScanResult": {
-  "date": "2026-11-28",
-  "new": 0,
+  "date": "2026-11-30",
+  "new": 1,
   "podcasts": 6,
-  "noUpdate": 6,
-  "episodes": []
+  "noUpdate": 5,
+  "episodes": [
+   {
+    "podcast": "diary-of-a-ceo",
+    "guid": "flightcast:01M8ATTNEJNH9PEBAS9ZJASH81",
+    "title": "He Turned Down $200 Million To Warn You: They Hid The 60-Page AI Report! | Nate Soares"
+   }
+  ]
  },
- "lastRun": "2026-11-28T09:54:16Z",
- "lastReport": "daily-report-2026-11-28.html",
+ "lastRun": "2026-11-30T09:56:47Z",
+ "lastReport": "daily-report-2026-11-30.html",
  "feedAudit": {
   "checkedAt": "2026-11-15T09:58:00Z",
   "knowledge-project": {
