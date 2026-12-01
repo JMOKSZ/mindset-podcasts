@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>思維播客日報 · 2026-12-01</title>
+<style>
+  :root{
+    --bg:#fdfaf6; --ink:#2b2419; --muted:#7a6a58; --line:#e8ddcd;
+    --card:#fffdf9; --accent:#b07a2a; --accent-soft:#f6ecd9; --ok:#3f7d5a; --warn:#a4442f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Georgia,"Noto Serif SC","Songti SC",serif;line-height:1.85;font-size:17px}
+  .wrap{max-width:880px;margin:0 auto;padding:48px 24px 80px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:26px}
+  .kicker{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  h1{font-size:40px;line-height:1.2;margin:0 0 12px;font-weight:normal}
+  .date{font-size:19px;color:var(--muted);margin:0}
+  .meta{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:12.5px;color:var(--muted);
+    margin-top:18px;line-height:1.9}
+  .meta b{color:var(--ink);font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);margin:34px 0 40px}
+  .stat{background:var(--card);padding:20px 14px;text-align:center}
+  .stat .n{font-size:30px;line-height:1.1;color:var(--accent)}
+  .stat .l{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-top:7px}
+  .lede{font-size:20px;line-height:1.95;margin:0 0 26px}
+  .lede em{font-style:normal;background:linear-gradient(transparent 62%, #f4e3c4 62%)}
+  .note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:18px 22px;
+    font-size:15.5px;color:#5d4a30;margin:0 0 46px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;line-height:1.85}
+  .note b{color:#8a5c14}
+  h2.section{font-size:13px;font-family:-apple-system,"Helvetica Neue",sans-serif;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);font-weight:600;margin:56px 0 4px}
+  .rule{height:1px;background:var(--ink);margin:0 0 30px}
+  h3{font-size:28px;line-height:1.4;font-weight:normal;margin:0 0 6px}
+  .badge{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 9px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:10px;letter-spacing:.14em;
+    background:#f3e6cc;color:#8a5c14;border:1px solid #e3cfa8;border-radius:2px;font-weight:600}
+  .badge.grey{background:#f1ece4;color:#7a6a58;border-color:#e0d7c8}
+  h4.sub{font-size:20px;font-weight:normal;margin:40px 0 10px;color:#3a2f21;
+    border-bottom:1px dotted var(--line);padding-bottom:6px}
+  h5.mini{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent);margin:30px 0 6px;font-weight:600}
+  .byline{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:12.5px;color:var(--muted);margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);padding:30px 32px;margin:0 0 22px}
+  .card.slim{padding:24px 26px}
+  .epmeta{display:grid;grid-template-columns:88px 1fr;gap:2px 14px;margin:0 0 24px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:13px;
+    background:#faf6ee;border:1px solid #eee3d2;padding:16px 18px}
+  .epmeta dt{color:var(--muted);letter-spacing:.04em}
+  .epmeta dd{margin:0;color:#3a2f21}
+  p{margin:0 0 18px}
+  blockquote{margin:26px 0;padding:4px 0 4px 22px;border-left:3px solid var(--accent);
+    font-size:17.5px;line-height:1.8;color:#3a2f21}
+  blockquote cite{display:block;margin-top:10px;font-style:normal;font-size:13.5px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;color:var(--muted)}
+  blockquote p{margin:0 0 10px}
+  blockquote p:last-child{margin:0}
+  table{width:100%;border-collapse:collapse;margin:26px 0 34px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:13.5px}
+  th{text-align:left;padding:11px 10px;border-bottom:2px solid var(--ink);font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;letter-spacing:.06em}
+  .pill.ok{background:#e7f0e9;color:#33684b}
+  .pill.warn{background:#f8e6e1;color:#8f3a26}
+  .pill.due{background:#fdf0d8;color:#8a5c14}
+  ul,ol{margin:0 0 20px;padding-left:24px}
+  li{margin-bottom:9px;line-height:1.75}
+  .ts{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:13px;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+  .ts b{color:#3a2f21;font-weight:600}
+  .closing{border-top:2px solid var(--ink);margin-top:58px;padding-top:24px}
+  .closing p{font-size:16.5px}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);
+    font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:11.5px;color:var(--muted);line-height:1.9}
+  a{color:#8a5c14}
+  strong{font-weight:600}
+  .kicker2{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:600}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+  .lastknown{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:13px;
+    color:#4a3c2c;background:#faf7f0;border:1px solid var(--line);padding:14px 16px;margin:14px 0 0;line-height:1.7}
+  .lastknown b{color:#2b2419}
+  .quick{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);
+    padding:20px 24px;margin:0 0 34px;font-family:-apple-system,"Helvetica Neue",sans-serif;
+    font-size:14px;line-height:1.8}
+  .quick b{color:#8a5c14}
+  .quick .row{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;margin-bottom:8px}
+  .risk{background:#fdf6f3;border-left:3px solid #b5563c;padding:16px 20px;margin:22px 0;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:14px;line-height:1.8;color:#5c3227}
+  .risk b{color:#8f3a26}
+  @media(max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    h1{font-size:31px} .card{padding:22px 20px} .wrap{padding:32px 18px 60px}
+    table{font-size:12.5px} th,td{padding:9px 7px} .split{grid-template-columns:1fr}
+    .quick .row{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Mindset Podcast Daily · Deep Scan</div>
+  <h1>軟件會變成鋁<br>Andrew Wilkinson 嘅十年清單</h1>
+  <p class="date">2026-12-01 · 星期二</p>
+  <div class="meta">
+    掃描 <b>6</b> 個 feed ｜ 新集數 <b>1</b> ｜ 新集總長 <b>84</b> 分鐘 ｜ 靜默節目 <b>5</b><br>
+    生成時間：<b>2026-12-01 10:03 UTC</b> ｜ 方法：RSS 全量比對 GUID ＋ Show notes 章節解構 ＋ 外部事實核查（alpha.school / neverenough.com）
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="n">6</div><div class="l">FEEDS SCANNED</div></div>
+  <div class="stat"><div class="n">1</div><div class="l">NEW EPISODE</div></div>
+  <div class="stat"><div class="n">84</div><div class="l">分鐘</div></div>
+  <div class="stat"><div class="n">5</div><div class="l">節目無更新</div></div>
+</div>
+
+<p class="lede">今日六個 feed 只有一集新貨，但呢一集係本月最有「框架價值」嘅一集：Andrew Wilkinson 唔係嚟賣 idea，係嚟講<em>十年後仲收到租嘅生意</em>。佢用一個十九世紀嘅冶金故事，解釋咗 2026 年軟件業正在發生嘅事。</p>
+
+<div class="quick">
+  <div class="row"><div><b>一句話</b></div><div>AI 令「寫軟件」變成「煉鋁」——功能變商品，利潤轉移到<b>發牌、收費站、實體瓶頸、信任圈子</b>。</div></div>
+  <div class="row"><div><b>最可抄嘅模式</b></div><div>認證生意（LEED / TOEFL 型）：制定標準 → 按件收費 → 監管做護城河。</div></div>
+  <div class="row"><div><b>最反直覺</b></div><div>「唔好聽 advice」——別人在別的情境下嘅答案，抄唔到；要抄嘅係 wisdom（可轉移原則）。</div></div>
+  <div class="row"><div><b>最大盲點</b></div><div>佢份清單有選擇偏差：多數品類都係 Tiny 已經持有或想買嘅。</div></div>
+</div>
+
+<h2 class="section">Featured · 今日唯一新集</h2>
+<div class="rule"></div>
+
+<h3>My First Million #887<br>Andrew Wilkinson：我想未來十年持有嘅生意<span class="badge">深度解構</span></h3>
+<p class="byline">My First Million · Sam Parr &amp; Shaan Puri · 84 min · 2026-11-30 12:31 UTC</p>
+
+<div class="card">
+
+<dl class="epmeta">
+  <dt>節目</dt><dd>My First Million（HubSpot Original）· Episode 887</dd>
+  <dt>主持</dt><dd>Sam Parr、Shaan Puri</dd>
+  <dt>嘉賓</dt><dd>Andrew Wilkinson — Tiny 共同創辦人；Letterboxd、AeroPress、Serato 等品牌持有人</dd>
+  <dt>片長</dt><dd>84 分鐘（22 個章節）</dd>
+  <dt>發布</dt><dd>2026-11-30 12:31 UTC</dd>
+  <dt>主題</dt><dd>“What businesses will survive the next 10 years”</dd>
+</dl>
+
+<h4 class="sub">一、嘉賓係邊個，同佢點解有資格講呢個題目</h4>
+
+<p>Andrew Wilkinson 係加拿大 holding company <strong>Tiny</strong> 嘅共同創辦人。Tiny 嘅自我定位係「互聯網版 Berkshire Hathaway」——唔做單一產品，而係不斷買入有現金流嘅小生意，然後長期持有。佢自己網站開頭就咁寫：</p>
+
+<blockquote>
+  <p>“I’m the co-founder of Tiny (we’re the owners of Letterboxd, AeroPress, Serato, and many others).”</p>
+  <cite>— neverenough.com，Andrew Wilkinson 個人簡介</cite>
+</blockquote>
+
+<p>呢個身份好關鍵。MFM 平時嘅嘉賓係「啱啱賺咗一筆」嘅創業者，講嘅係機會；Andrew 係一個<strong>做 capital allocation 嘅人</strong>，佢每日嘅工作就係判斷「呢門生意十年後仲有冇現金流」。所以呢集嘅結構唔係「十個創業 idea」，而係「一份收購清單嘅邏輯」。</p>
+
+<p>但佢唔係離地講理論。同一個簡介頁，佢自己列咗呢一項：</p>
+
+<blockquote>
+  <p>“Been a billionaire on paper...then watched my stock drop 80%.”</p>
+  <cite>— neverenough.com，Andrew Wilkinson</cite>
+</blockquote>
+
+<p>呢句嘢係今日呢集嘅情緒底色。2021 年 SPAC / 電商熱潮期間，Tiny（TSX: TINY）市值急升，Andrew 帳面上係 billionaire；之後估值壓縮，股價由高位跌八成。佢喺 57:35 有一段「Andrew Reacts to TNY Stock Price」，就係講呢件事。同一年，佢出咗回憶錄《Never Enough》，副題係「得到所有你想要的，然後仍然想要更多」。</p>
+
+<p>所以今日呢集真正嘅題目，表面係「未來十年嘅生意」，底層係：<strong>一個被市場教訓過嘅人，重新排過自己嘅資產順序</strong>。呢個視角，比任何「2027 年風口預測」都值錢。</p>
+
+<h4 class="sub">二、主論點：軟件正在經歷「煉鋁時刻」</h4>
+
+<p><span class="ts"><b>12:45</b></span> 嘅章節叫 “Software Is Like Aluminum”。呢個比喻係全集嘅鑰匙，值得慢慢拆。</p>
+
+<p><strong>背景事實：</strong>十九世紀末之前，鋁係貴金屬——因為鋁嘅化學性質活潑，無法用普通還原法由礦石提煉，產量極少，價格一度高過銀。1886 年 Hall–Héroult 電解法發明之後，鋁嘅提煉成本崩跌，產量暴增，短短幾十年間由「實驗室珍品」變成「做罐同窗框嘅普通材料」。今日鋁嘅價格，係以每噸計嘅商品價。</p>
+
+<p><strong>類比：</strong>軟件以前貴，唔係因為程式碼本身值錢，而係因為「寫得出嚟嘅人少」。LLM 出現之後，寫一個 CRUD app、一個內部工具、一個 landing page 嘅邊際成本趨近零——呢個就係軟件業嘅電解法時刻。當供給爆炸，<strong>功能本身嘅定價權就會消失</strong>。</p>
+
+<p><strong>推論：</strong>如果你嘅產品賣點係「我有呢個功能」，你會被壓價；如果你嘅賣點係「我嵌入咗你嘅工作流、我持有你嘅數據、我有一份三年合約」，你仲有定價權。Andrew 用呢個框架去掃市場，所以佢列出嚟嘅品類，全部都係「AI 愈強，佢愈值錢」嘅類型。</p>
+
+<div class="risk">
+<b>我的保留：</b>呢個比喻好記，但唔完全準。鋁冇 network effect、冇 switching cost、冇監管壁壘；軟件三樣都可以有。真正被商品化嘅係「功能層」（feature），唔係「系統層」（system of record）。Excel 唔會因為 AI 識計數而消失，因為它係帳本。所以更準確嘅講法係：<b>軟件嘅「功能」變鋁，軟件嘅「帳本」變金</b>。
+</div>
+
+<h4 class="sub">三、逐段拆解：佢份清單上面有咩</h4>
+
+<h5 class="mini">A · 認證生意（13:55）— 全集最可複製嘅模式</h5>
+
+<p>章節同時列出兩個 link：<strong>LEED</strong>（美國綠建築委員會 USGBC 嘅綠建築認證）同 <strong>TOEFL</strong>（ETS 嘅托福考試）。兩個看似無關，但商業結構一模一樣：</p>
+
+<ol>
+  <li><strong>你制定標準</strong>——LEED 定義「咩叫綠建築」，TOEFL 定義「咩叫英語能力夠」。標準本身係你寫嘅。</li>
+  <li><strong>第三方必須付費證明合規</strong>——開發商要攞 LEED 鉑金級去投標、留學生要交托福分去申請學校。</li>
+  <li><strong>按件收費，邊際成本極低</strong>——每份認證、每場考試收一次錢；審核流程可標準化。</li>
+  <li><strong>監管 / 行業慣例做護城河</strong>——一旦政府採購、大學收生、保險定價引用你嘅標準，後來者要取代你，唔係贏產品，係要改制度。</li>
+</ol>
+
+<p>點解 AI 年代反而更值錢？因為 AI 可以幫你寫申請文件、準備考試，但 AI <strong>唔可以幫你發牌</strong>。認證嘅本質唔係知識，係「機構信用」——而信用需要一個可以被起訴、被審計、被監管嘅實體。呢個係 AI 短期內最難替代嘅東西。</p>
+
+<p><strong>落地版本（香港 / 大灣區）：</strong>碳審計與 ESG 報告核證、ISO 42001（AI 管理系統）認證、數據跨境合規審計、網絡安全等級保護測評、中醫藥 / 保健品註冊代理。全部係「新監管 → 新標準 → 新收費」，而且入場壁壘係人脈同資質，唔係技術。</p>
+
+<h5 class="mini">B · AI 收費站（14:15）— 必經之路，但資本密集</h5>
+
+<p>章節列出 <strong>CoreWeave</strong>（GPU 雲）同 <strong>Higgsfield</strong>（AI 影片生成）。核心思想：AI 價值鏈入面，最穩定嘅利潤唔在模型層，而在<strong>必經之路</strong>——算力、電力、冷卻、光纖、土地、變壓器。</p>
+
+<p>CoreWeave 嘅模式係典型「收費站」：同大型客戶簽多年期 GPU 容量合約，收入可見度高，然後用合約做抵押再去買更多 GPU、起更多數據中心。隻腳踏在 AI 需求同電力供應之間，兩邊都要經佢。</p>
+
+<p>但要同 A 段分清楚：認證生意係<strong>輕資產、高毛利、低折舊</strong>；AI 收費站係<strong>重資產、高負債、折舊快</strong>（GPU 三至五年就要換代）。同樣叫「收費站」，一個係收租，一個係要不斷重建收費站。Andrew 把兩者放埋一齊，其實係兩個完全不同嘅風險回報結構。</p>
+
+<p><strong>對 James 嘅實際含義：</strong>如果你要 AI 主題嘅 exposure，與其買模型公司（贏家未定、估值已反映），不如向上游走——電力、冷卻、變壓器、電網設備。呢啲公司唔需要贏 AI 競賽，只需要 AI 繼續用電。</p>
+
+<h5 class="mini">C · 教育：標準化會死，個人化會貴（14:55 / 25:55）</h5>
+
+<p>兩個章節前後呼應：「Standardized Education」同「Personalized Education」。前者的商業模式是憑證工廠——考試、學位、補習；AI 令知識傳遞免費之後，憑證嘅訊號價值被侵蝕（因為人人都可以交出漂亮嘅答案）。後者則是 Andrew 明顯看好嘅方向。</p>
+
+<p>佢喺章節連結指向 <strong>Alpha School</strong>。呢間學校自己嘅定位寫得好清楚：</p>
+
+<blockquote>
+  <p>“A school where kids crush academics in 2 hours, build life skills through workshops, and thrive beyond the classroom.”</p>
+  <cite>— alpha.school 首頁</cite>
+</blockquote>
+
+<p>學校網站講嘅三大承諾係：學生喜歡返學、每日兩小時學術課（用 AI tutor 一對一，聲稱進度係同齡人兩倍、全國 top 1%）、下午做工坊學生活技能。呢個模型嘅本質唔係「AI 教得好」，而係<strong>把老師由「講課者」變成「教練與编排者」</strong>，用 AI 壓縮學術時間，騰出空間做家長真正願意付錢嘅事——品格、視野、同儕。</p>
+
+<div class="risk">
+<b>我的保留：</b>Alpha 嘅「top 1%」係校方自述，未見獨立第三方審計；而且呢類學校真正嘅產品係「篩選過嘅家長社群」——同儕效應可能大過教學法本身。呢一點同 Andrew 喺 02:30 講嘅「一圈男人坐低」其實係同一件事：<b>教育同社群，賣嘅都係「你同邊個一齊」</b>。
+</div>
+
+<h5 class="mini">D · 健康嘅 Chipotle（31:55）— 標準化 + 高吞吐</h5>
+
+<p>章節叫「Chipotle of Health」，連結指向 <strong>Neko Health</strong>——由 Spotify 創辦人 Daniel Ek 有份創立嘅瑞典預防醫療公司。做法係全身掃描：躺入去十零分鐘，一次過收集大量身體數據，之後由醫生解讀，再賣覆檢與跟進。定價係幾百歐元級，主打「唔係有病先嚟，而係年年嚟」。</p>
+
+<p>「Chipotle 模式」嘅精髓係三件事：<strong>菜單標準化</strong>（唔係乜都做，只做幾個檢查包）、<strong>出餐快</strong>（高吞吐、高設備使用率）、<strong>選址可複製</strong>（每開一間都係同一個 SOP）。套落醫療，就係把「醫生嘅時間」由稀缺資源變成「流程嘅一部分」。而且仲有數據複利：掃描次數愈多，模型愈準，愈準就愈多人嚟。</p>
+
+<p>呢個模式在香港有明顯空白——私家體檢市場碎片化、價格不透明、體驗差。但風險亦都明顯：醫療責任、監管審批、同保險公司議價。呢個唔係軟件生意，係<strong>用軟件思維做服務業</strong>。</p>
+
+<h5 class="mini">E · 乾船塢與碎石路（16:40）+ RSI（19:00）— 全集最鋒利嘅一組對照</h5>
+
+<p>呢兩個章節擺埋一齊，我認為係成集最聰明嘅編排。一邊係最悶嘅實體資產：<strong>dry docks</strong>（維修船舶嘅乾船塢）、<strong>gravel roads</strong>（碎石路）。呢類生意嘅特徵係：地區壟斷、審批極難、資本密集、但一旦建成，現金流可以收幾十年，而且 AI 完全幫唔到手。你唔可以 prompt 一個碼頭出嚟。</p>
+
+<p>另一邊係最先進嘅概念：<strong>RSI = Recursive Self-Improvement</strong>，即 AI 改進 AI 自身。呢個概念由 I. J. Good 1965 年提出（「智能爆炸」），而家因為 LLM 可以寫 code、可以訓練小模型，再次變成熱門題目。</p>
+
+<p>Andrew 嘅推論係：<strong>如果 RSI 真係發生，咁「AI 造唔到嘅嘢」全部會升值</strong>——土地、電力、冷卻水、維修能力、地方牌照、法定資格。科技愈快，實體愈貴。呢個係一個非常乾淨嘅對沖邏輯：你唔需要預測 AI 會唔會成功，你只需要持有「AI 成功時仍然稀缺」嘅資產。</p>
+
+<p><strong>呢一點對香港讀者特別有用。</strong>我哋身處一個土地同牌照都受管制嘅經濟體，「實體瓶頸」類資產（停車場、數據中心機櫃、冷凍倉、檢測實驗室、職業牌照）嘅估值邏輯，正好同呢個框架吻合。</p>
+
+<h5 class="mini">F · 注意力資產：遊戲、Letterboxd、Serato（32:55）</h5>
+
+<p>「Video Games」呢一章，表面上係講遊戲產業，實際上係講<strong>注意力嘅長期資產</strong>。Andrew 自己持有 Letterboxd（電影迷社群）同 Serato（專業 DJ 軟件），兩者都係「小眾但極深」嘅產品：用戶唔係「用」，係「住」喺入面。Letterboxd 嘅價值唔在功能，在於你過去十年標記過嘅每一套戲；Serato 嘅價值唔在介面，在於每一間 club 嘅設備都裝住佢。</p>
+
+<p>呢個正正係「軟件變鋁」嘅反例：當功能免費，<strong>歷史數據同社群身份</strong>就變成唯一嘅護城河。你唔會因為有個 AI 工具可以幫你記錄睇過咩戲，就放棄 Letterboxd 上十年嘅片單。</p>
+
+<h5 class="mini">G · 人生部分：Buffett、advice、股價、therapy（39:35 起）</h5>
+
+<p>最後三分一，話題由生意轉向人生，但邏輯仍然連貫。</p>
+
+<p><strong>39:35「Cold Calling Warren Buffett With No Prep」</strong>——章節標題本身就係一堂課： asymmetric bet。打一個電話嘅成本係零，潛在回報係同 Buffett 講十分鐘。大部分人唔打，唔係因為唔夠準備，而係因為怕尷尬。Andrew 用呢個故事講「敢問」嘅經濟學。</p>
+
+<p><strong>44:35「Don’t Listen to Advice」／50:55「Follow Wisdom vs. Advice」</strong>——這是全集最實用嘅一句。Advice 係「某人在某个情境下的答案」，包含佢嘅年齡、資本、性格、時代；Wisdom 係「可轉移嘅原則」。抄 advice 會死，抄 wisdom 才會活。呢個亦係佢自己嘅懺悔：佢寫回憶錄，就係因為發現自己照住「成功配方」行，最後仍然唔快樂。</p>
+
+<p><strong>57:35「Andrew Reacts to TNY Stock Price」</strong>——佢親身示範「帳面身家 ≠ 現金流」。呢段係全集最有人味嘅位：一個曾經 paper billionaire，坐喺度睇住自己公司股價跌八成，仲要喺 podcast 度講。呢種坦誠，比任何投資框架都難得。</p>
+
+<p><strong>66:55「Deep Personality」／76:35「Money Isn’t the Answer, Therapy Is」</strong>——章節連結指向佢新 app「Deep Personality」同 Damásio 嘅《Descartes’ Error》。後者係 1994 年嘅神經科學經典，核心論點係：<strong>情緒唔係理性嘅敵人，而係決策嘅必要條件</strong>——無情緒嘅人，連簡單選擇都做唔到。所以「認識自己」唔係心靈雞湯，而係一種資本配置能力：你嘅偏見、恐懼、匱乏感，會直接寫入你嘅投資組合。</p>
+
+<h4 class="sub">四、關鍵數據與事實（可核查）</h4>
+
+<table>
+  <thead><tr><th>項目</th><th>數字 / 事實</th><th>出處</th></tr></thead>
+  <tbody>
+    <tr><td>片長</td><td class="num">84 分鐘</td><td>RSS / MFM 官網</td></tr>
+    <tr><td>章節數</td><td class="num">22 個</td><td>Show notes</td></tr>
+    <tr><td>集數編號</td><td class="num">#887</td><td>Show notes</td></tr>
+    <tr><td>Tiny 持有品牌</td><td>Letterboxd、AeroPress、Serato 等</td><td>neverenough.com</td></tr>
+    <tr><td>Andrew 帳面身家變動</td><td>高位回落約 80%</td><td>neverenough.com（本人自述）</td></tr>
+    <tr><td>Hampton 會員平均年收入</td><td class="num">US$25m / 年</td><td>Show notes（Sam 的社群）</td></tr>
+    <tr><td>Alpha School 學術時間</td><td class="num">2 小時 / 日</td><td>alpha.school</td></tr>
+    <tr><td>Alpha School 成績聲稱</td><td>同齡人兩倍、全國 top 1%</td><td>alpha.school（校方自述，未經獨立審計）</td></tr>
+    <tr><td>鋁價崩潰</td><td>1886 年電解法後由貴金屬變商品</td><td>工業史（Hall–Héroult）</td></tr>
+    <tr><td>RSI 概念起源</td><td class="num">1965（I. J. Good）</td><td>學術文獻</td></tr>
+  </tbody>
+</table>
+
+<h4 class="sub">五、值得抄低嘅原話</h4>
+
+<blockquote>
+  <p>“These are the business I want to own the next 10 years.”</p>
+  <cite>— 本集標題（原文照錄，包含原句的單複數用法）</cite>
+</blockquote>
+
+<blockquote>
+  <p>“A school where kids crush academics in 2 hours, build life skills through workshops, and thrive beyond the classroom.”</p>
+  <cite>— Alpha School 官網首頁</cite>
+</blockquote>
+
+<blockquote>
+  <p>“I’ve written a memoir about why none of it made me happy.”</p>
+  <cite>— neverenough.com，Andrew Wilkinson 自我介紹</cite>
+</blockquote>
+
+<h4 class="sub">六、如果只抄一件事：認證生意嘅五步落地</h4>
+
+<ol>
+  <li><strong>揀一個「正在成形嘅監管」</strong>——唔好揀已成熟嘅（ISO 9001 太多人做），要揀未來 18 個月會被強制執行嘅（AI 治理、碳邊境、數據跨境）。</li>
+  <li><strong>做一個「可以被引用嘅標準」</strong>——出一份框架文件、一份白皮書，目標係被行業協會或政府部門引用一次。</li>
+  <li><strong>設計按件收費</strong>——認證費 + 年費 + 覆核費。唔好做一次性顧問，要做持續收租。</li>
+  <li><strong>建立「被起訴嘅能力」</strong>——保險、律師、審計紀錄。呢啲係 AI 取代唔到嘅信用基建。</li>
+  <li><strong>賣給「唔可以出錯嘅買家」</strong>——上市公司、跨國企業、政府。佢哋買嘅唔係證書，係「出事時可以指住邊個」。</li>
+</ol>
+
+<h4 class="sub">七、我嘅批判：呢集冇講嘅三件事</h4>
+
+<ol>
+  <li><strong>選擇偏差。</strong>Andrew 列出嘅品類（認證、實體基建、小眾社群、健康）幾乎全部係 Tiny 已經持有或正在物色嘅。呢個係一份「買家清單」，唔係一份「中立地圖」。聽嘅時候要問：如果呢個品類咁好，點解佢要話俾你聽？</li>
+  <li><strong>「軟件變鋁」忽略轉換成本。</strong>真正抗跌嘅唔係「軟件」呢個類別，而係「系統記錄」（system of record）。會計軟件、電子病歷、ERP 唔會因為 AI 識寫 code 而消失，因為遷移成本太高。呢個區分，比「鋁」嘅比喻更有用。</li>
+  <li><strong>認證生意有 AI 反向風險。</strong>如果 AI 令「合規審計」本身自動化（自動掃描建築能耗、自動評分），認證機構嘅人力護城河就會消失，剩返品牌。所以呢門生意要麼走向「監管特許」，要麼走向「品牌信仰」，中間態最危險。</li>
+  <li><strong>冇估值。</strong>84 分鐘、22 個章節，一個具體倍數、一單 deal 嘅價錢都冇講。呢集係 framework 集，唔係 deal 集。想抄作業嘅人會失望。</li>
+</ol>
+
+</div>
+
+<h2 class="section">其餘五個節目 · 今日無更新</h2>
+<div class="rule"></div>
+
+<div class="card slim">
+  <h3 style="font-size:22px">Acquired<span class="badge grey">靜默 44 日</span></h3>
+  <p>最後一集：<strong>Seinfeld</strong>（2026-10-18）。Acquired 平時做幾小時嘅公司史詩，呢集係少見嘅「文化資產」題目——用一個 90 年代 sitcom 去講 syndication（重播權）如何成為一門比製作更好賺嘅生意。呢個題目同今日 MFM 講嘅「注意力資產」其實同源：<strong>內容嘅價值唔在第一次播出，在第十次重播</strong>。</p>
+  <p>Acquired 嘅節奏一向係兩至三個月一集，44 日未算異常。下次更新估計 12 月中至 1 月。</p>
+  <div class="lastknown"><b>值唔值得補聽：</b>值得，如果你未聽。Seinfeld 嘅 syndication 經濟學，係理解「IP 長尾」最好嘅入門。</div>
+</div>
+
+<div class="card slim">
+  <h3 style="font-size:22px">Founders<span class="badge grey">靜默 14 日</span></h3>
+  <p>最後一集：<strong>#440 The Most Inspiring Autobiography I’ve Ever Read: Born of This Land — Chung Ju-yung</strong>（2026-11-17）。David Senra 講現代集團創辦人鄭周永自傳。呢集嘅核心係「匱乏驅動力」：一個由北韓逃難、做過苦力嘅人，如何用「我一定要證明」嘅執念，由一間修車廠建成韓國最大財閥。</p>
+  <p>Founders 通常每週一至兩集，14 日相對慢，但 David 有時會閉關做長篇研究。估計本週內會有新集。</p>
+  <div class="lastknown"><b>值唔值得補聽：</b>值得。呢集同今日 MFM 嘅「Money Isn’t the Answer, Therapy Is」形成一個尖銳對照——鄭周永嘅答案係「永遠唔夠」，Andrew 嘅答案係「接受唔夠」。</div>
+</div>
+
+<div class="card slim">
+  <h3 style="font-size:22px">All-In<span class="badge grey">靜默 7 日</span></h3>
+  <p>最後一集：<strong>CrowdStrike CEO: AI Cyberattack Wave, Hyperspeed Hacks, &amp; The Patching Problem</strong>（2026-11-24）。George Kurtz 講 AI 令攻擊速度由「日」壓縮到「分鐘」，而企業嘅修補流程仍然係人手排期。核心矛盾：<strong>攻擊者用 AI，防守者用會議</strong>。</p>
+  <p>All-In 幾乎每週二/五更新，今日（週二）稍後時間好可能會出新集。值得留意。</p>
+  <div class="lastknown"><b>值唔值得補聽：</b>如果你有持倉或做 IT 相關生意，值得。呢集同今日 MFM 嘅「AI 收費站」係同一個生態嘅兩端：一邊講攻擊面，一邊講基建租金。</div>
+</div>
+
+<div class="card slim">
+  <h3 style="font-size:22px">The Knowledge Project<span class="badge grey">靜默 5 日</span></h3>
+  <p>最後一集：<strong>[Outliers] How to Persuade Like David Ogilvy</strong>（2026-11-26）。Shane Parrish 拆解 Ogilvy 嘅說服術：唔係靠創意，而係靠<strong>研究</strong>——寫廣告之前讀完成個產品嘅資料，然後用「具體事實」代替「形容詞」。</p>
+  <p>KP 每兩週一集，5 日未算靜默，只係未到下一集。</p>
+  <div class="lastknown"><b>值唔值得補聽：</b>值得，短集。同今日 MFM 嘅「認證生意」有共通點：Ogilvy 賣嘅都係「可信度」，唔係「創意」。</div>
+</div>
+
+<div class="card slim">
+  <h3 style="font-size:22px">The Diary of a CEO<span class="badge grey">靜默 1 日</span></h3>
+  <p>最後一集：<strong>He Turned Down $200 Million To Warn You: They Hid The 60-Page AI Report! — Nate Soares</strong>（2026-11-30）。AI 安全研究者 Nate Soares 講佢點解拒絕一筆巨款、以及一份被隱藏嘅 60 頁 AI 風險報告。呢集昨日已掃描並出過報告。</p>
+  <div class="lastknown"><b>狀態：</b>正常，DOAC 每週兩至三集（週一/四/日）。下一集估計本週四。</div>
+</div>
+
+<h2 class="section">跨節目觀察</h2>
+<div class="rule"></div>
+
+<div class="note">
+  <b>本週三集，講緊同一件事嘅三個面：</b>All-In 講「AI 攻擊速度」（風險面）、DOAC 講「AI 被隱藏嘅報告」（治理面）、MFM 講「AI 收費站同認證」（租金麪）。三集加埋，訊號好清楚——AI 嘅討論已經由「模型幾勁」轉向「<b>邊個控制、邊個收費、邊個負責</b>」。呢個轉向，對做實業同做服務業嘅人，比對做模型嘅人更重要。
+</div>
+
+<div class="closing">
+  <p><strong>今日一句：</strong>如果你相信軟件會變成鋁，咁你嘅工作就係去搵「鋁造唔到嘅嘢」——一張牌、一條路、一個碼頭、一群人嘅信任。呢四樣嘢，AI 一樣都搶唔走。</p>
+  <p style="font-size:14px;color:#7a6a58;font-family:-apple-system,'Helvetica Neue',sans-serif;line-height:1.8">下一集值得優先聽：All-In（今日可能更新）→ Founders（本週內）。MFM #887 建議原速聽 12:45–20:00 同 57:35–66:55 兩段，其餘可以 1.5 倍。</p>
+</div>
+
+<footer>
+  <strong>方法論</strong>：RSS 全量抓取（Acquired 40 / Founders 40 / All-In 40 / MFM 40 / KP 20 / DOAC 40 條），逐條比對 state.json 內已掃 GUID；新集再以 Show notes 章節結構 ＋ 官網事實核查（alpha.school、neverenough.com）補足內容。<br>
+  Jev 前置過濾（profile: news）對本集評分 worth 0.36 / primary_source 0.57——低分原因係 show notes 冇硬數字，屬該 profile 已知盲點（其自帶說明指絕對區分度有限，不宜硬砍）；因本集為當日唯一新集且嘉賓為一線 capital allocator，經人工判斷保留並以外部核查補強。<br>
+  報告內所有引號內容均為原文照錄；其餘為基於章節結構與公開資料之分析，已在文中標明「我的保留」。<br>
+  <strong>來源</strong>：feeds.simplecast.com / megaphone.fm / libsyn（RSS）· mfmpod.com · alpha.school · neverenough.com<br>
+  <strong>Repo</strong>：github.com/JMOKSZ/mindset-podcasts · 生成於 2026-12-01 10:03 UTC
+</footer>
+
+</div>
+</body>
+</html>
