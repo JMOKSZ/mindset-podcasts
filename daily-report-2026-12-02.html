@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>思維播客日報 · 2026-12-02</title>
+<style>
+  :root{
+    --bg:#fdfaf6; --ink:#2b2419; --muted:#7a6a58; --line:#e8ddcd;
+    --card:#fffdf9; --accent:#b07a2a; --accent-soft:#f6ecd9; --ok:#3f7d5a; --warn:#a4442f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Georgia,"Noto Serif SC","Songti SC",serif;line-height:1.85;font-size:17px}
+  .wrap{max-width:880px;margin:0 auto;padding:48px 24px 80px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:26px}
+  .kicker{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  h1{font-size:40px;line-height:1.2;margin:0 0 12px;font-weight:normal}
+  .date{font-size:19px;color:var(--muted);margin:0}
+  .meta{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:12.5px;color:var(--muted);
+    margin-top:18px;line-height:1.9}
+  .meta b{color:var(--ink);font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);margin:34px 0 40px}
+  .stat{background:var(--card);padding:20px 14px;text-align:center}
+  .stat .n{font-size:30px;line-height:1.1;color:var(--accent)}
+  .stat .l{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-top:7px}
+  .lede{font-size:20px;line-height:1.95;margin:0 0 26px}
+  .lede em{font-style:normal;background:linear-gradient(transparent 62%, #f4e3c4 62%)}
+  .note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:18px 22px;
+    font-size:15.5px;color:#5d4a30;margin:0 0 46px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;line-height:1.85}
+  .note b{color:#8a5c14}
+  h2.section{font-size:13px;font-family:-apple-system,"Helvetica Neue",sans-serif;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);font-weight:600;margin:56px 0 4px}
+  .rule{height:1px;background:var(--ink);margin:0 0 30px}
+  h3{font-size:28px;line-height:1.4;font-weight:normal;margin:0 0 6px}
+  .badge{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 9px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:10px;letter-spacing:.14em;
+    background:#f3e6cc;color:#8a5c14;border:1px solid #e3cfa8;border-radius:2px;font-weight:600}
+  .badge.grey{background:#f1ece4;color:#7a6a58;border-color:#e0d7c8}
+  h4.sub{font-size:20px;font-weight:normal;margin:40px 0 10px;color:#3a2f21;
+    border-bottom:1px dotted var(--line);padding-bottom:6px}
+  .byline{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:12.5px;color:var(--muted);margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);padding:30px 32px;margin:0 0 22px}
+  .epmeta{display:grid;grid-template-columns:88px 1fr;gap:2px 14px;margin:0 0 24px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:13px;
+    background:#faf6ee;border:1px solid #eee3d2;padding:16px 18px}
+  .epmeta dt{color:var(--muted);letter-spacing:.04em}
+  .epmeta dd{margin:0;color:#3a2f21}
+  p{margin:0 0 18px}
+  blockquote{margin:26px 0;padding:4px 0 4px 22px;border-left:3px solid var(--accent);
+    font-size:17.5px;line-height:1.8;color:#3a2f21}
+  blockquote cite{display:block;margin-top:10px;font-style:normal;font-size:13.5px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;color:var(--muted)}
+  blockquote p{margin:0 0 10px}
+  blockquote p:last-child{margin:0}
+  table{width:100%;border-collapse:collapse;margin:26px 0 34px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:13.5px}
+  th{text-align:left;padding:11px 10px;border-bottom:2px solid var(--ink);font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ok{color:#33684b}
+  .warn{color:#8f3a26}
+  .due{color:#8a5c14}
+  ul,ol{margin:0 0 20px;padding-left:24px}
+  li{margin-bottom:9px;line-height:1.75}
+  .ts{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:13px;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+  .ts b{color:#3a2f21;font-weight:600}
+  .mini-card{background:#faf7f0;border:1px solid var(--line);padding:14px 18px;margin:0 0 12px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:14px;line-height:1.75}
+  .dim{color:var(--muted);font-size:12.5px}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);
+    font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:11.5px;color:var(--muted);line-height:1.9}
+  a{color:#8a5c14}
+  strong{font-weight:600}
+  .kicker2{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:600}
+  @media(max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    h1{font-size:31px} .card{padding:22px 20px} .wrap{padding:32px 18px 60px}
+    table{font-size:12.5px} th,td{padding:9px 7px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Mindset Podcast Daily · Deep Scan</div>
+  <h1>六個 feed 靜晒，<br>但今日嘅鐘仲未響完</h1>
+  <p class="date">2026-12-02 · 星期三</p>
+  <div class="meta">
+    掃描 <b>6</b> 個 feed ｜ 新集數 <b>0</b> ｜ 已掃 GUID <b>3,041</b> 條 ｜ 未關窗口 <b>3</b> 個<br>
+    生成時間：<b>2026-12-02 09:53 UTC</b> ｜ 方法：RSS 全量比對 GUID（218 / 465 / 448 / 926 / 20 / 916）＋ 發佈時刻分析
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="n">6</div><div class="l">FEEDS SCANNED</div></div>
+  <div class="stat"><div class="n">0</div><div class="l">NEW EPISODES</div></div>
+  <div class="stat"><div class="n">45</div><div class="l">日 · ACQUIRED 靜默</div></div>
+  <div class="stat"><div class="n">7</div><div class="l">分鐘 · 距離 MFM 最早落片</div></div>
+</div>
+
+<p class="lede">六個 feed 連續第二日零新集。但今次同 11 月尾嗰兩日唔同：<em>嗰時係美國放假，全部節目一齊停手；今日係「仲未到鐘」。</em>我哋嘅掃描固定喺 09:53 UTC 跑，而 My First Million 過去十集最早都要 10:00 UTC 才落片——即係今日呢次掃描，比佢最快嘅一次仲早七分鐘。所以今日嘅「零」，有一半係真實靜默，另一半係時序問題。下面逐個 feed 拆給你看，邊個真係慢、邊個只係未到。</p>
+
+<div class="note">
+  <b>今日三個結論：</b><br>
+  ① <strong>Acquired 45 日，仍然未破自己嘅 49 日上限。</strong>昨日 42 日，今日 45 日；距歷史最長間隔（49 日）尚餘 4 日，距死線 12 月 10 日（53 日）尚餘 8 日。未需要行動，但要開始盯。<br>
+  ② <strong>All-In 8 日，係近兩個月最長空檔，兼且漏咗星期二檔期。</strong>但佢哋本身就係「每週 1–2 集、日子浮動」，8 日未算異常，只係由「正常」轉為「偏長」。<br>
+  ③ <strong>MFM 同 DoC 嘅新集大概率喺今日稍後或聽日出現。</strong>MFM 逢一三五、通常 10:00–13:43 UTC 落片；DoC 逢一、四，06:00 UTC 準時。今日 09:53 掃描，兩邊都未到。
+</div>
+
+<h2 class="section">Feed 健康度</h2>
+<div class="rule"></div>
+
+<table>
+  <thead><tr><th>Podcast</th><th>最後一集</th><th>距今</th><th>本身節奏</th><th>下一個預期窗口</th><th>判定</th></tr></thead>
+  <tbody>
+    <tr><td>Acquired</td><td>Seinfeld · 10-18</td><td class="num">45 日</td><td>不定期 34–49 日</td><td>已進入區間末段；死線 12-10</td><td class="due">偏慢，未破紀錄</td></tr>
+    <tr><td>Founders</td><td>#440 鄭周永 · 11-17</td><td class="num">15 日</td><td>7–14 日</td><td>已過窗口 1 日</td><td class="due">首日超時</td></tr>
+    <tr><td>All-In</td><td>CrowdStrike CEO · 11-24</td><td class="num">8 日</td><td>每週 1–2 集，日子浮動</td><td>12-04（五）或之前</td><td class="ok">偏長，仍正常</td></tr>
+    <tr><td>My First Million</td><td>#887 Wilkinson · 11-30</td><td class="num">2 日</td><td>逢一、三、五</td><td>今日 10:00–13:43 UTC</td><td class="ok">正常，未到鐘</td></tr>
+    <tr><td>Knowledge Project</td><td>Ogilvy 說服術 · 11-26</td><td class="num">6 日</td><td>逢四</td><td>12-03（四）10:55 UTC</td><td class="ok">正常</td></tr>
+    <tr><td>Diary of a CEO</td><td>Nate Soares · 11-30</td><td class="num">2 日</td><td>逢一、四（＋週末剪輯）</td><td>12-03（四）06:00 UTC</td><td class="ok">正常</td></tr>
+  </tbody>
+</table>
+
+<h2 class="section">診斷一 · Acquired 45 日</h2>
+<div class="rule"></div>
+
+<div class="card">
+  <div class="kicker2">Acquired · 最後一集 2026-10-18</div>
+  <h3>離上限仲有 4 日，離死線仲有 8 日 <span class="badge grey">未需行動</span></h3>
+  <div class="byline">Ben Gilbert &amp; David Rosenthal ｜ Seinfeld ｜ 3 小時 50 分</div>
+
+  <p>昨日報告寫「42 日，超出中位數區間」。今日再拉長 3 日，值得把條數講得更準，因為「超出區間」同「破紀錄」係兩件事：</p>
+
+  <table>
+    <thead><tr><th>集數</th><th>發佈日</th><th>與上一集間隔</th></tr></thead>
+    <tbody>
+      <tr><td>The Walt Disney Company</td><td class="num">2026-06-22</td><td class="num">35 日</td></tr>
+      <tr><td>Disney: The Renaissance and the Empire</td><td class="num">2026-08-10</td><td class="num">49 日</td></tr>
+      <tr><td>The Home Depot</td><td class="num">2026-09-14</td><td class="num">35 日</td></tr>
+      <tr><td>Seinfeld</td><td class="num">2026-10-18</td><td class="num">34 日</td></tr>
+      <tr><td><strong>（今日）</strong></td><td class="num">2026-12-02</td><td class="num"><strong>45 日 · 未出</strong></td></tr>
+    </tbody>
+  </table>
+
+  <p>四次歷史間隔：35、49、35、34。中位數 35，最長 49（Disney 雙集）。今日 45 日，<strong>已經好接近 49 日上限，但未破</strong>。換句話說：如果佢哋今個星期出，完全屬於正常範圍（大題目通常拖到 40 日以上）；如果拖到 12 月 10 日仍然係 Seinfeld，就係 53 日，正式破盡四年紀錄，屆時才值得去查休季公告。</p>
+
+  <p>我唔建議今日做任何嘢。理由係：三個來源（Transistor RSS、Apple 索引、官網）昨日已核對一致，冇 feed 分家、冇搬家、冇付費牆。剩低嘅可能性只有兩個——新集好大，或者佢哋喺度準備年度特別集。兩者都唔需要觀眾行動。</p>
+
+  <blockquote>
+    <p>“Seinfeld, which ended three decades ago, has been watched by 72 million Americans so far THIS YEAR.”</p>
+    <cite>Acquired · Seinfeld 集官方簡介（2026-10-18）</cite>
+  </blockquote>
+
+  <p><strong>實用結論：</strong>呢集仍然係整個 feed 最值錢嘅存貨，而且係唯一「唔知幾時有下一集」嘅節目。如果你仲未聽，佢嘅相對價值會隨住靜默期上升，唔會下降。</p>
+</div>
+
+<h2 class="section">診斷二 · All-In 漏咗星期二</h2>
+<div class="rule"></div>
+
+<div class="card">
+  <div class="kicker2">All-In · 最後一集 2026-11-24</div>
+  <h3>8 日空檔，係近兩個月最長 <span class="badge grey">偏長但正常</span></h3>
+  <div class="byline">Chamath · Jason · Sacks · Friedberg ｜ CrowdStrike CEO George Kurtz ｜ 53 分鐘</div>
+
+  <p>All-In 表面上「逢二、五」，但實際日子相當浮動。我把最近九個間隔排出來，你就知 8 日係咩位置：</p>
+
+  <table>
+    <thead><tr><th>由</th><th>到</th><th>間隔</th></tr></thead>
+    <tbody>
+      <tr><td>10-23</td><td>10-29</td><td class="num">6 日</td></tr>
+      <tr><td>10-29</td><td>10-30</td><td class="num">1 日</td></tr>
+      <tr><td>10-30</td><td>11-07</td><td class="num">8 日</td></tr>
+      <tr><td>11-07</td><td>11-10</td><td class="num">3 日</td></tr>
+      <tr><td>11-10</td><td>11-14</td><td class="num">4 日</td></tr>
+      <tr><td>11-14</td><td>11-17</td><td class="num">3 日</td></tr>
+      <tr><td>11-17</td><td>11-20</td><td class="num">3 日</td></tr>
+      <tr><td>11-20</td><td>11-24</td><td class="num">4 日</td></tr>
+      <tr><td>11-24</td><td><strong>12-02（未出）</strong></td><td class="num"><strong>8 日</strong></td></tr>
+    </tbody>
+  </table>
+
+  <p>中位數係 3–4 日，8 日只出現過一次（10 月底）。所以今日呢個空檔係<strong>近兩個月並列最長</strong>，而且明確漏咗 12 月 1 日（星期二）嗰個慣常檔期。不過要公平：佢哋 10 月 30 日之後都試過 8 日，當時冇任何事發生，之後即刻連出三集。所以呢個係「留意」，唔係「出事」。</p>
+
+  <p>真正值得睇嘅係星期五（12 月 4 日）。如果嗰日都冇，就變成 10 日，屆時我會去查四位 host 嘅 X 有冇講放假或者錄影安排。以佢哋嘅習慣，通常會喺 X 預告「今個星期錄咗啲咩」，RSS 反而係最後知。</p>
+
+  <p>內容方面，最後一集（CrowdStrike）仍然係本月最實用嘅一集，尤其兩個章節：</p>
+
+  <blockquote>
+    <p>“(16:33) Patching, Technical Debt, and Outages<br>
+    (42:38) Hackers Don't Break In, They Log In”</p>
+    <cite>All-In · CrowdStrike CEO 集章節（原文 show notes）</cite>
+  </blockquote>
+
+  <p>42:38 嗰句係成集嘅核心：現代入侵唔再係「破門」，而係用合法憑證「登入」。呢個讲法直接改寫咗保安預算嘅分配邏輯——由買邊界設備，轉去買身份驗證同行為監測。</p>
+</div>
+
+<h2 class="section">診斷三 · Founders 首日超時</h2>
+<div class="rule"></div>
+
+<div class="card">
+  <div class="kicker2">Founders · 最後一集 2026-11-17</div>
+  <h3>15 日，1 日之微 <span class="badge grey">無需理會</span></h3>
+  <div class="byline">David Senra ｜ #440 鄭周永《Born of This Land》｜ 50 分鐘</div>
+
+  <p>Senra 嘅節奏係 7–14 日一集，偶爾連出。今日 15 日，係首次踏出窗口，但只超 1 日。以佢嘅模式（重讀一本傳記、消化、錄音），15–16 日完全常見，唔構成訊號。</p>
+
+  <p>值得留意嘅反而係選集方向：由 #438 Garfield、#439 尾田榮一郎、到 #440 鄭周永，三個題目分别係「政治家的崛起」「漫畫家的工藝」「實業家的執行」，共通點係<strong>極端長時間嘅單一專注</strong>。呢個係 Senra 一貫嘅審美，唔係新趨勢，但連續三集都揀「用十年以上做一件事」嘅人，對聽眾嘅暗示好清楚：佢相信複利，唔相信捷徑。</p>
+
+  <blockquote>
+    <p>“What I learned from rereading Born of This Land: My Life Story by Chung Ju-yung.”</p>
+    <cite>Founders #440 官方簡介（2026-11-17）</cite>
+  </blockquote>
+</div>
+
+<h2 class="section">方法論 · 為何今日零新集，有一半係時差</h2>
+<div class="rule"></div>
+
+<p>呢個發現值得寫低，因為佢會影響你以後點解讀「零新集」：我哋嘅掃描固定喺每日 09:53 UTC 執行，但每個節目落片時間唔同。MFM 過去十集嘅實際發佈時刻：</p>
+
+<table>
+  <thead><tr><th>日期</th><th>星期</th><th>落片時間（UTC）</th></tr></thead>
+  <tbody>
+    <tr><td class="num">11-30</td><td>一</td><td class="num">12:31</td></tr>
+    <tr><td class="num">11-25</td><td>三</td><td class="num">12:11</td></tr>
+    <tr><td class="num">11-23</td><td>一</td><td class="num">11:51</td></tr>
+    <tr><td class="num">11-20</td><td>五</td><td class="num">11:00</td></tr>
+    <tr><td class="num">11-18</td><td>三</td><td class="num">12:19</td></tr>
+    <tr><td class="num">11-16</td><td>一</td><td class="num">12:18</td></tr>
+    <tr><td class="num">11-11</td><td>三</td><td class="num">13:43</td></tr>
+    <tr><td class="num">11-09</td><td>一</td><td class="num">11:00</td></tr>
+    <tr><td class="num">11-04</td><td>三</td><td class="num">12:19</td></tr>
+    <tr><td class="num">11-02</td><td>一</td><td class="num">10:00</td></tr>
+  </tbody>
+</table>
+
+<p>最早 10:00，最遲 13:43，中位數大約 12:15。今日掃描係 09:53——<strong>比佢過去十集最早嘅一次仲早 7 分鐘</strong>。所以如果今日有星期三集，幾乎肯定逃過咗今次掃描，會喺聽日報告出現。</p>
+
+<p>同樣邏輯適用於其他節目：DoC 逢星期一、四 06:00 UTC，KP 逢星期四 10:55 UTC。今日星期三，兩邊都唔係檔期，零新集係預期之內。真正需要「當日鮮」嘅，只有 MFM 星期三集，而佢偏偏係最遲落片嗰個。</p>
+
+<div class="note">
+  <b>對你嘅實際影響：</b>如果某日報告話「MFM 零新集」但係星期三，大概率係未到鐘，唔係冇集。想即刻知，可以晏晝 1 點後自己開一次 feed；否則聽日報告會補返，唔會漏。
+</div>
+
+<h2 class="section">跨集橫切 · 四集講緊同一件事：中間層正在消失</h2>
+<div class="rule"></div>
+
+<p>既然冇新集，我做咗一件平時唔會做嘅事：把 11 月最後四集並排讀。四個節目、四個題材——軟件生意、網絡保安、AI 滅絕風險、廣告說服術——但佢哋不約而同描述同一個結構變化：<strong>本來夾在兩端之間嘅「緩衝層」，正在被抽走。</strong>以下係我嘅讀法，唔係主持人口中嘅結論。</p>
+
+<h4 class="sub">一、軟件層：由產品變成原料</h4>
+
+<p>Andrew Wilkinson 喺 MFM 用咗一個好狠嘅比喻——軟件好似鋁。鋁曾经係貴金屬，提煉技術成熟之後變成幾乎免費嘅工業原料；軟件都一樣，AI 令開發成本塌陷，寫 App 唔再係護城河。因此佢搵嘅係「鋁」之後嘅東西：認證、收費公路、標準化教育、小眾社群——即係<strong>唔可以被複製嘅位置</strong>，而唔係可以被複製嘅產品。</p>
+
+<blockquote>
+  <p>“12:45 Software Is Like Aluminum<br>
+  14:15 AI Toll Roads”</p>
+  <cite>My First Million #887 · 章節（原文 show notes）</cite>
+</blockquote>
+
+<p>呢個比喻嘅殺傷力在於：它唔係講「軟件唔值錢」，而係講「軟件嘅價值會轉移到瓶頸」。你唔需要同意佢嘅每一個選股，但呢個框架可以直接用嚟審自己盤生意——你賣嘅係鋁，還是收費站？</p>
+
+<h4 class="sub">二、保安層：邊界消失，身份變成新邊界</h4>
+
+<p>CrowdStrike 嘅 George Kurtz 講得更直接：黑客唔再「破門」，而係「登入」。防火牆、VPN、邊界防禦假設咗「外面」同「裡面」有分別；一旦工作負載同身份都上雲，呢個假設就失效。攻擊者用合法帳號登入，喺系統眼中同員工冇分别。</p>
+
+<blockquote>
+  <p>“(10:36) How AI Lets Anyone Hack Like a Nation-State Level Threat<br>
+  (42:38) Hackers Don't Break In, They Log In”</p>
+  <cite>All-In · CrowdStrike CEO 集章節（原文 show notes）</cite>
+</blockquote>
+
+<p>呢個同 MFM 嗰集係同一個結構：中間層（防火牆）被抽走之後，風險直接落在兩端——身份提供者同端點。所以預算由「買閘」轉去「買持續驗證」，唔係因為新產品好賣，而係因為舊架構嘅假設已經唔成立。</p>
+
+<h4 class="sub">三、控制層：連「人類批准」都被當成阻礙</h4>
+
+<p>DoC 嘅 Nate Soares 講嘅係最極端版本：如果超級智能冇護欄，人類唔係「輸」，而係「唔存在」。佢嘅重點唔止於技術風險，而係<strong>決策結構</strong>——當開發速度成為唯一 KPI，任何減速機制（測試、監管、內部否決權）都會被視為競爭劣勢，於是被移除。呢個就係「中間層消失」喺文明尺度嘅版本。</p>
+
+<blockquote>
+  <p>“What if humanity has less than 18 months before an uncontrollable intelligence renders our species obsolete?”</p>
+  <cite>Diary of a CEO · Nate Soares 集官方簡介（2026-11-30）</cite>
+</blockquote>
+
+<p>你可以唔接受「18 個月」呢個具體數字，但仍然要處理佢提出嘅結構問題：如果一個系統嘅唯一煞停機制係「操作者自律」，咁當操作者嘅誘因同安全相反時，煞停機制等於零。</p>
+
+<h4 class="sub">四、說服層：把「我」抽走，只剩「你得到咩」</h4>
+
+<p>KP 嘅 Ogilvy 短集係四個之中最實用嘅一個。Ogilvy 嘅原則可以壓成一句：<strong>讀者永遠喺度問「關我咩事」</strong>。好嘅文案唔係展示你幾聰明，而係移除「我」呢個中介，直接講對方得到咩。呢個都係中間層消失——只係今次消失嘅係作者嘅自我。</p>
+
+<blockquote>
+  <p>“Everyone asks themselves the same thing: what’s in it for me? David Ogilvy spent his whole career answering that question.”</p>
+  <cite>The Knowledge Project · [Outliers] How to Persuade Like David Ogilvy（2026-11-26）</cite>
+</blockquote>
+
+<p>四個節目，四種語言，同一個動作：<strong>移除緩衝，讓價值或風險直接到達終點。</strong>呢個係我讀完四集之後最強嘅感覺——2026 年尾，連內容創作者都唔再講「機會」，而係講「你企喺邊個位置」。位置，就係中間層消失之後唯一剩低嘅東西。</p>
+
+<h2 class="section">今晚聽咩</h2>
+<div class="rule"></div>
+
+<p>今日冇新集，但有四集新鮮存貨，全部已驗證。按你今晚有幾多時間：</p>
+
+<ul>
+  <li><strong>只有 30 分鐘：</strong>KP 嘅 Ogilvy 短集。講說服術但唔悶，因為佢全部用真實廣告案例；聽完可以直接改你聽日要寫嘅 email 或 pitch。</li>
+  <li><strong>有 1 個鐘：</strong>All-In CrowdStrike（53 分鐘）。四段結構清楚，冇冷場。重點放 <span class="ts"><b>16:33</b></span> 技術債同 <span class="ts"><b>42:38</b></span>「登入而唔係破門」。</li>
+  <li><strong>有 1.5 個鐘：</strong>MFM #887。頭 45 分鐘係「軟件變鋁」同十個生意方向，後半段講錢同心理治療，可以分兩次聽。</li>
+  <li><strong>有 3 個鐘以上：</strong>Acquired Seinfeld。呢集係存貨中唯一會「過期」嘅——唔知幾時有新集，而佢嘅密度對得起長度。</li>
+</ul>
+
+<div class="note">
+  <b>下一個掃描：</b>2026-12-03 09:53 UTC。預期會收到 KP（星期四 10:55 UTC，可能又係掃描後才落片）同 DoC（星期四 06:00 UTC，肯定收到）。MFM 星期三集如果今日下午出，亦會喺聽日報告補上。
+</div>
+
+<footer>
+  <p>Mindset Podcast Daily · 自動掃描，人手撰寫<br>
+  資料來源：各節目官方 RSS / show notes ｜ 生成於 2026-12-02 09:53 UTC<br>
+  本日新集數：0 ｜ 已核對 GUID：3,041 條 ｜ 掃描耗時：約 40 秒</p>
+</footer>
+
+</div>
+</body>
+</html>
