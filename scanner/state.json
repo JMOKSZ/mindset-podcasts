@@ -1,5 +1,5 @@
 {
- "lastScan": "2026-12-02T09:53:00Z",
+ "lastScan": "2026-12-03T09:55:00Z",
  "scannedEpisodes": {
   "acquired": [
    "465fbb3b-6d71-49ed-a233-de82bc41b034",
@@ -2094,7 +2094,8 @@
    "5f945ae6-e484-11f1-a2f6-affe0abeba32",
    "4426ba30-e734-11f1-a6ec-1b5abb616868",
    "55b0430c-e8c9-11f1-a4bb-5f13c1f36661",
-   "ed3f0354-ecb9-11f1-a273-8ba9ef53acde"
+   "ed3f0354-ecb9-11f1-a273-8ba9ef53acde",
+   "49d16b78-ee47-11f1-b17e-77fb9131eda5"
   ],
   "knowledge-project": [
    "https://fs.blog/?post_type=podcast&p=81515",
@@ -3052,7 +3053,8 @@
    "flightcast:01M6ZMGD93HSQPW18CPDQCPKWB",
    "flightcast:01M73NYBZWRP2M8SXW5W2ZHVSP",
    "flightcast:01M83ZS5JCXBDPHD85G438F2NR",
-   "flightcast:01M8ATTNEJNH9PEBAS9ZJASH81"
+   "flightcast:01M8ATTNEJNH9PEBAS9ZJASH81",
+   "flightcast:01M87H5QX3WK0M1TQ5RXJB5502"
   ]
  },
  "lastScanResult": {

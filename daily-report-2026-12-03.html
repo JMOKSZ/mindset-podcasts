@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>思維播客日報 · 2026-12-03</title>
+<style>
+  :root{
+    --bg:#fdfaf6; --ink:#2b2419; --muted:#7a6a58; --line:#e8ddcd;
+    --card:#fffdf9; --accent:#b07a2a; --accent-soft:#f6ecd9; --ok:#3f7d5a; --warn:#a4442f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Georgia,"Noto Serif SC","Songti SC",serif;line-height:1.85;font-size:17px}
+  .wrap{max-width:880px;margin:0 auto;padding:48px 24px 80px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:26px}
+  .kicker{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  h1{font-size:40px;line-height:1.2;margin:0 0 12px;font-weight:normal}
+  .date{font-size:19px;color:var(--muted);margin:0}
+  .meta{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:12.5px;color:var(--muted);
+    margin-top:18px;line-height:1.9}
+  .meta b{color:var(--ink);font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);margin:34px 0 40px}
+  .stat{background:var(--card);padding:20px 14px;text-align:center}
+  .stat .n{font-size:30px;line-height:1.1;color:var(--accent)}
+  .stat .l{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-top:7px}
+  .lede{font-size:20px;line-height:1.95;margin:0 0 26px}
+  .lede em{font-style:normal;background:linear-gradient(transparent 62%, #f4e3c4 62%)}
+  .note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:18px 22px;
+    font-size:15.5px;color:#5d4a30;margin:0 0 46px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;line-height:1.85}
+  .note b{color:#8a5c14}
+  h2.section{font-size:13px;font-family:-apple-system,"Helvetica Neue",sans-serif;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);font-weight:600;margin:56px 0 4px}
+  .rule{height:1px;background:var(--ink);margin:0 0 30px}
+  h3{font-size:28px;line-height:1.4;font-weight:normal;margin:0 0 6px}
+  .badge{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 9px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:10px;letter-spacing:.14em;
+    background:#f3e6cc;color:#8a5c14;border:1px solid #e3cfa8;border-radius:2px;font-weight:600}
+  .badge.grey{background:#f1ece4;color:#7a6a58;border-color:#e0d7c8}
+  h4.sub{font-size:21px;font-weight:normal;margin:40px 0 10px;color:#3a2f21;
+    border-bottom:1px dotted var(--line);padding-bottom:6px}
+  .byline{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:12.5px;color:var(--muted);margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);padding:30px 32px;margin:0 0 22px}
+  .epmeta{display:grid;grid-template-columns:88px 1fr;gap:2px 14px;margin:0 0 24px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:13px;
+    background:#faf6ee;border:1px solid #eee3d2;padding:16px 18px}
+  .epmeta dt{color:var(--muted);letter-spacing:.04em}
+  .epmeta dd{margin:0;color:#3a2f21}
+  p{margin:0 0 18px}
+  blockquote{margin:26px 0;padding:4px 0 4px 22px;border-left:3px solid var(--accent);
+    font-size:17.5px;line-height:1.8;color:#3a2f21}
+  blockquote cite{display:block;margin-top:10px;font-style:normal;font-size:13.5px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;color:var(--muted)}
+  blockquote p{margin:0 0 10px}
+  blockquote p:last-child{margin:0}
+  table{width:100%;border-collapse:collapse;margin:26px 0 34px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:13.5px}
+  th{text-align:left;padding:11px 10px;border-bottom:2px solid var(--ink);font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ok{color:#33684b}
+  .warn{color:#8f3a26}
+  .due{color:#8a5c14}
+  ul,ol{margin:0 0 20px;padding-left:24px}
+  li{margin-bottom:9px;line-height:1.75}
+  .ts{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:13px;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+  .ts b{color:#3a2f21;font-weight:600}
+  .mini-card{background:#faf7f0;border:1px solid var(--line);padding:14px 18px;margin:0 0 12px;
+    font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:14px;line-height:1.75}
+  .dim{color:var(--muted);font-size:12.5px}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);
+    font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:11.5px;color:var(--muted);line-height:1.9}
+  a{color:#8a5c14}
+  strong{font-weight:600}
+  .kicker2{font-family:-apple-system,"Helvetica Neue",sans-serif;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:600}
+  @media(max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    h1{font-size:31px} .card{padding:22px 20px} .wrap{padding:32px 18px 60px}
+    table{font-size:12.5px} th,td{padding:9px 7px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Mindset Podcast Daily · Deep Scan</div>
+  <h1>有錢人開始用<br>別人的錢賭 AI</h1>
+  <p class="date">2026-12-03 · 星期四</p>
+  <div class="meta">
+    掃描 <b>6</b> 個 feed ｜ 新集數 <b>2</b> ｜ 總長 <b>2 小時 51 分</b> ｜ 已掃 GUID <b>3,041</b> 條<br>
+    生成時間：<b>2026-12-03 09:55 UTC</b> ｜ 方法：RSS 全量比對 GUID（218 / 465 / 448 / 927 / 20 / 917）＋ 官方轉錄逐字稿深度萃取
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="n">2</div><div class="l">NEW EPISODES</div></div>
+  <div class="stat"><div class="n">171</div><div class="l">分鐘 · 新內容</div></div>
+  <div class="stat"><div class="n">3.5×</div><div class="l">AI CAPEX 佔 GDP 貢獻</div></div>
+  <div class="stat"><div class="n">6–8×</div><div class="l">EBITDA · 現金流生意估值</div></div>
+</div>
+
+<p class="lede">今日兩集，表面上一个講宏觀、一个講創業，實際上係同一個問題嘅兩面：<em>當 AI 嘅錢由「自己賺的」變成「借回來的」，邊個環節仍然有現金流？</em>J.P. Morgan 嘅 Michael Cembalest 用 38 年從業經驗講清楚泡沫係點形成；Jesse Pujji 則用六間已經收錢嘅公司，示範泡沫以外嘅賺錢位。兩集加埋，剛好是一張「AI 週期生存地圖」。</p>
+
+<div class="note">
+  <b>今日三個核心結論：</b><br>
+  ① <strong>Cembalest 嘅真正警號唔係「AI 太大」，而係「融資方式變了」。</strong>超大型科技公司由全部用內部現金，轉為用債務市場融資——這是他 38 年未見過的轉折，也是 2026 年多次波動的主因。<br>
+  ② <strong>他唔係叫你不要碰 AI，而係叫你把 80% 倉位降到 50%。</strong>而且明確講：2027 年標普「好彩的話」5–8%，未來十年回報減半。<br>
+  ③ <strong>Pujji 嘅六個 idea，共通點係「AI 只做後台，現金流即日開始」。</strong>冇一個係賣模型、賣 API、賣前沿科技——全部係用 AI 壓縮人力工時，向一個本來已經有預算嘅行業收費。這正係 Cembalest 講嘅「資本變貴」環境下，最合理嘅生意結構。
+</div>
+
+<h2 class="section">Feed 健康度</h2>
+<div class="rule"></div>
+
+<table>
+  <thead><tr><th>Podcast</th><th>狀態</th><th>最後一集</th><th>距今</th><th>本身節奏</th></tr></thead>
+  <tbody>
+    <tr><td>Acquired</td><td class="due">靜默</td><td>Seinfeld · 10-18</td><td class="num">46 日</td><td>不定期 34–49 日</td></tr>
+    <tr><td>Founders</td><td class="due">靜默</td><td>#440 鄭周永 · 11-17</td><td class="num">16 日</td><td>7–14 日</td></tr>
+    <tr><td>All-In</td><td class="due">靜默</td><td>CrowdStrike CEO · 11-24</td><td class="num">9 日</td><td>每週 1–2 集</td></tr>
+    <tr><td>My First Million</td><td class="ok">新集</td><td>#888 Jesse Pujji · 12-02</td><td class="num">1 日</td><td>逢一、三、五</td></tr>
+    <tr><td>Knowledge Project</td><td class="ok">正常</td><td>Ogilvy 說服術 · 11-26</td><td class="num">7 日</td><td>逢四</td></tr>
+    <tr><td>Diary of a CEO</td><td class="ok">新集</td><td>Michael Cembalest · 12-03</td><td class="num">今日</td><td>逢一、四（＋週末）</td></tr>
+  </tbody>
+</table>
+
+<p>兩個新集都係「大件」：DOAC 1 小時 58 分，MFM 53 分。其餘四個 feed 靜默，但全部仍在各自歷史上出現過的間隔之內，未有異常。Acquired 46 日，距離自己 49 日上限只差 3 日，下星期值得留意。</p>
+
+<h2 class="section">深度一 · The Diary of a CEO</h2>
+<div class="rule"></div>
+
+<div class="card">
+  <div class="kicker2">Diary of a CEO · 2026-12-03 06:00 UTC</div>
+  <h3>The Savings Expert: The AI Financial Meltdown Is Coming! <span class="badge">NEW · 118 分鐘</span></h3>
+  <div class="byline">Steven Bartlett × Michael Cembalest ｜ Chairman of Market and Investment Strategy, J.P. Morgan Asset &amp; Wealth Management</div>
+
+  <dl class="epmeta">
+    <dt>嘉賓</dt><dd>Michael Cembalest，J.P. Morgan 資產及財富管理市場與投資策略主席。1980–90 年代管理新興市場資金，之後成為華爾街最受信任的策略師之一；過去 21 年撰寫《Eye on the Market》，每週消化 1,500–2,000 頁研究。</dd>
+    <dt>形式</dt><dd>Steven 提問、Cembalest 用圖表逐項解說，中段有廣告，全長約 1 小時 58 分。</dd>
+    <dt>一句話</dt><dd>AI 本身唔係泡沫；<strong>用債務去養 AI</strong> 才是。</dd>
+  </dl>
+
+  <h4 class="sub">1. 开场即定调：这是他 38 年未见过的转折</h4>
+
+  <p>Cembalest 一開場就給出整集最重的一句話，也是全文最值錢的觀察：</p>
+
+  <blockquote>
+    <p>“I've worked in the financial system for 38 years, and right now we're in the midst of the capital spending booms in terms of the amount of money that is being spent on AI. … I've never seen a sector go from being the most profitable companies in the entire market to all of a sudden financing it at the same pace, if not faster, with other people's money. And I'm nervous about the speed with which this is going to adjust.”</p>
+    <cite>Michael Cembalest · 開場 00:00–00:26</cite>
+  </blockquote>
+
+  <p>注意他的措辭：他沒有說「AI 是泡沫」，也沒有說「估值太高」。他說的是<strong>融資結構的突變</strong>。過去兩三年， hyperscalers（Google、Microsoft、Amazon、Meta）的 AI 資本開支全部來自自身自由現金流；最近幾個月，自由現金流被資本開支吃光甚至轉負，於是開始<strong>向債券市場借錢</strong>。</p>
+
+  <blockquote>
+    <p>“Because once your free cash flow goes down or negative, that means you're borrowing in the debt markets. … People underappreciate the risk of what happens when the largest companies in the entire market all of a sudden start going from using their money to using other people's money.”</p>
+    <cite>Michael Cembalest · 約 05:40</cite>
+  </blockquote>
+
+  <p>他解釋為何這件事比 dot-com 更難讀：dot-com 年代，燒錢的是 Pets.com 這類沒有盈利的公司；今次燒錢的是<strong>企業史上最賺錢的一批公司</strong>。正因為底子太厚，市場會誤以為「佢哋借得起」，而忽略債務市場本身會改變行為——「debt markets bring out the worst in everyone because they try to hide things」。他點名幾個機制：向退休基金、保險公司借、做結構性信貸、把部分資產放在資產負債表外。</p>
+
+  <h4 class="sub">2. 規模：不是「很大」，是「大過鐵路」</h4>
+
+  <p>Steven 要求把數字講清楚，Cembalest 給了一組很具體的對比：</p>
+
+  <table>
+    <thead><tr><th>指標</th><th>幾年前</th><th>現在</th><th>意義</th></tr></thead>
+    <tbody>
+      <tr><td>科技資本開支對 GDP 增長的貢獻</td><td class="num">3–4%</td><td class="num">約三分之一</td><td>三年內由「唔值得討論」變成最大單一動力</td></tr>
+      <tr><td>軟件＋硬件支出佔 GDP</td><td class="num">1999 年峰值</td><td class="num">已超越</td><td>比 dot-com 更高</td></tr>
+      <tr><td>數據中心空置率</td><td class="num">—</td><td class="num">1%</td><td>不是「閒置產能」，與 2001 年光纖 95% 未使用完全相反</td></tr>
+      <tr><td>标普 500 回撤（截至訪問前週五）</td><td class="num">—</td><td class="num">-12%</td><td>半導體 -40%、neoclouds -70%、hyperscalers -40%</td></tr>
+    </tbody>
+  </table>
+
+  <blockquote>
+    <p>“We're in the midst of a capital spending boom, the likes of which hasn't really occurred since the 1880s. This is now bigger than anything since the railroads.”</p>
+    <cite>Michael Cembalest · 約 02:20</cite>
+  </blockquote>
+
+  <p>他特別提醒：<strong>不要用 dot-com 做類比</strong>。2001 年，95% 鋪落地的光纖根本未接駁（unlit）；今日數據中心空置率只有 1%。也就是說，今次不是「起了沒人用的基建」，而是「真係有人用，但用的人未必付得起」。這是更難判斷的地方。</p>
+
+  <h4 class="sub">3. 真正的風險：2027 年還有很多鞋未掉下來</h4>
+
+  <p>他沒有預測「幾時爆」，而是列出幾個未解的問題，並說這些問題會在 2027 年陸續有答案：</p>
+
+  <ul>
+    <li><strong>Neoclouds</strong>——買 GPU、建數據中心的公司，盈利深度負數，必須「增長到脫離虧損」。問題是：它們有無機會走到那一步？</li>
+    <li><strong>開源 vs 閉源模型</strong>——Anthropic 與 OpenAI 正全力收窄護城河，讓 J.P. Morgan 這類企業更難用 open-weight 模型。這會直接影響企業 AI 成本。</li>
+    <li><strong>信貸息差</strong>——這些公司借得越多，credit spread 越高。他用最白話的方式解釋：十年期國債 5%，Meta 要 6.5%，中間 150 點子就是息差；息差上升等於「企業版信用卡加息」，直接壓縮利潤、推高全經濟的資金成本。</li>
+  </ul>
+
+  <blockquote>
+    <p>“As those spreads have been going up and up and up, which essentially is the corporate equivalent of rising credit card interest rates as it relates to consumers. It makes things more expensive, reduces their profits and drives up the cost of capital for other sectors and industries.”</p>
+    <cite>Michael Cembalest · 約 08:50</cite>
+  </blockquote>
+
+  <p>這裡有一個很重要的推論，他沒有明講但貫穿全集：<strong>AI 資本開支會「擠走」其他行業的資金</strong>。當最大的幾間公司同時在債市吸水，中小企業、地產、基建的借貸成本都會被推高。這也解釋了為何他後來看好「security and resilience investing」——那是政策驅動、不靠廉價資金的行業。</p>
+
+  <h4 class="sub">4. 需求真相：token 消費不是企業利潤</h4>
+
+  <p>這是整集最尖銳、也最容易被忽略的一段。Steven 問：這些驚人的 token 使用量，是否代表真實需求？Cembalest 的回答是「不是 fake，但也不是 organic」：</p>
+
+  <blockquote>
+    <p>“These token consumption charts that you're seeing that look so amazing, it's not fake, but it's not organic corporate demand from going-concern companies deciding to spend that money from the money they make.”</p>
+    <cite>Michael Cembalest · 約 01:02:00</cite>
+  </blockquote>
+
+  <p>他的意思是：目前大部分 AI 使用量，來自<strong>創投支持的初創公司燒投資人的錢</strong>，而不是成熟企業用利潤去買。初創公司為了講增長故事，會大量買 token；一旦融資環境收緊，這部分需求會急速消失。這就是他所講「brutal reset」的燃料。</p>
+
+  <p>他還用一個很好用的對照：軟件業在 2026 年 3 月因為一篇 Citrini 的 agentic AI 報告而暴跌，軟件公司換手率之高，是 2001 年以來未見過。J.P. Morgan 趁機<strong>增持</strong>軟件，因為他問大型企業「你有幾多 vendor relationship 正在被 vibe coding 取代？」答案通常是<strong>單位數，有時是零</strong>。那些系統建了 15–20 年，連著 IRS、SEC、客戶，不是說換就換。</p>
+
+  <blockquote>
+    <p>“Some of this is going to happen faster than people think. Particularly aerospace, defense. … But other things are going to take longer to do.”</p>
+    <cite>Michael Cembalest · 約 01:00:30</cite>
+  </blockquote>
+
+  <p><strong>我的讀法：</strong>他其實在說一個「不對稱」——AI 對<strong>國防、航空航天</strong>的滲透會極快（因為出錯成本由國家承擔、且沒有工會與監管阻力），對<strong>醫療、航空管制、法律</strong>則會極慢（因為出錯成本是幾何級數上升）。這個框架比「AI 會唔會取代人」有用得多：你要問的不是「AI 做不做得到」，而是「出錯的代價由誰承擔」。</p>
+
+  <h4 class="sub">5. 五個預測＋一個 bonus</h4>
+
+  <p>Steven 把預測逐張卡拿出來。以下是他的原話與我的整理：</p>
+
+  <table>
+    <thead><tr><th>#</th><th>預測</th><th>關鍵數字／機制</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>AI 股會復原，但不會回到之前的高速增長</td><td>2027 年標普「好彩」5–8%；未來十年回報由 11–14% <strong>減半</strong></td></tr>
+      <tr><td class="num">2</td><td>資金轉向「安全與韌性」投資（SRI）</td><td>航空、國防、農業、航運、API 原料藥、電網；美國造船佔全球 <strong>&lt;1%</strong></td></tr>
+      <tr><td class="num">3</td><td>醫療股繼續持有</td><td>一年前醫療估值是 1980 年代末以來最低；MRSA 每年殺約 <strong>1 萬</strong>美國人，AI 已找到幾個候選分子</td></tr>
+      <tr><td class="num">4</td><td>2027 年 AI 相關債務問題陸續浮現</td><td>Neoclouds、open-weight 競爭、信貸息差</td></tr>
+      <tr><td class="num">5</td><td>體育博彩的社會成本會促使監管收緊</td><td>2018 年合法化後：汽車盜竊、破產、投資下降、體重上升、家暴、離婚、抗抑鬱藥使用全部上升</td></tr>
+      <tr><td class="num">6</td><td>（Bonus）美國 2031 年債務清算</td><td>2030–31 年，<strong>全部聯邦稅收</strong>被福利支出＋債務利息吃光</td></tr>
+    </tbody>
+  </table>
+
+  <p>第 6 個預測是他花最多時間講的，也是整集最「重」的部分。他的推演順序很清楚：</p>
+
+  <ol>
+    <li><strong>先出現債市火車相撞。</strong>不是因為通脹，而是因為國內外買家減少；十年期國債息率抽升 1–1.5 厘。</li>
+    <li><strong>股市先跌 10–15%。</strong>然後評級機構威脅降級，給政府 6–9 個月處理赤字。</li>
+    <li><strong>被迫削減福利＋加稅。</strong>非國防 discretionary spending 過去 15 年已被削多次，冇乜可以再削；所以一定要動 Medicare、Social Security，並向富人開刀：means testing、提高共付額、限制高收入者 401(k) 稅前供款、向市政債券徵 5–7% 稅、設定 payroll tax「甜甜圈洞」（13 萬以下照收，13–40 萬免收，40 萬以上再收）。</li>
+  </ol>
+
+  <blockquote>
+    <p>“By 2031 or 2030, all of U.S. federal government revenue will be consumed by entitlement spending and interest on the debt. … A country can't just spend all of its money on entitlements and interest and expect everything to turn out okay.”</p>
+    <cite>Michael Cembalest · 約 00:35:20</cite>
+  </blockquote>
+
+  <p>他亦很坦白地承認：「There's no evidence this is happening right now.」這一點很重要——他不是在預言明天爆，而是在描述一個<strong>已經鎖定的會計路徑</strong>：只要現行法律不變，2030–31 的交叉點是算術，不是觀點。差別只在於「用危機解決」還是「用提前改革解決」。</p>
+
+  <h4 class="sub">6. 對普通人的具體建議</h4>
+
+  <p>這是全集最實用的部分，也是我最建議 James 直接採用的三條：</p>
+
+  <p><strong>（一）退休供款由 3% 提高到 5–7%。</strong>他做了一個大型研究，結論是：3% 自動供款＋公司 1.5% match，<strong>只有在「人生唔出事」的前提下</strong>才夠退休。而人生一定會出事——阿茲海默、離婚、子女出問題、車禍。所以要把稅前收入的 5–7% 放入去，代價是「習慣用 93% 收入生活，而不是 95%」。</p>
+
+  <blockquote>
+    <p>“A 3% savings rate with a 1.5% company match won't be enough money in retirement. … You should be saving somewhere between 5% and 7% of your pre-tax income in order to really prepare for an uncertain future.”</p>
+    <cite>Michael Cembalest · 約 01:48:30</cite>
+  </blockquote>
+
+  <p><strong>（二）現金優先於長債。</strong>他的理由不是「現金會升」，而是「你買長債沒有得到額外補償」：曲線平坦，extend maturity 卻没有更高息率，不如留在現金等價物。這是相對配置，不是絕對預測。</p>
+
+  <p><strong>（三）把 AI 倉位由 80% 降到 50%，分散到醫療、電力基建、國防。</strong>他沒有叫你不要買 AI，而是叫你不要<strong>全部</strong>買 AI。原話很直接：「If you're an average Joe, that's probably all you've been doing. So what I'm telling you is you should probably cut your 80% exposure to that closer to 50.」</p>
+
+  <p>如果只有 1 萬美元，他的答案是：不要再用「AI 組合」——2023 至 2025 年那個「買 AI 就贏」的窗口已經關了。應該建立一個更多元、更沉悶的組合，並且接受它會更波動。</p>
+
+  <h4 class="sub">7. 我嘅批判：哪些話要打折</h4>
+
+  <p>這集資訊量極高，但有四點要留意：</p>
+
+  <ul>
+    <li><strong>「2031 年全部稅收被吃光」是現行法律下的算術，不是必然結果。</strong>它假設國會完全不改法例。歷史上每次接近懸崖都會有某種調整（1983 年社會保障改革就是例子）。把它當成「方向」而非「日期」來用。</li>
+    <li><strong>他的 2027 年 5–8% 回報預測，與其說是預測，不如說是「估值回歸的數學」。起點估值高，長期回報自然低。這不需要水晶球。</strong></li>
+    <li><strong>他在 J.P. Morgan 的角色，決定了他會偏向「分散、持有、不要恐慌」。</strong>這不一定錯，但要知道他的激勵結構。</li>
+    <li><strong>他自認「preemptive positioning 大約 50-50」。換句話說，他的擇時能力沒有他選股／選行業的能力強。真正值錢的是他的框架，不是他的點位。</strong></li>
+  </ul>
+
+  <blockquote>
+    <p>“I think it's important for investors to realize that the best time to invest is usually after something is broken. … The equity markets tend to bottom, and you have to be willing to buy when the next several months is going to be all bad news about the thing that drove the decline.”</p>
+    <cite>Michael Cembalest · 約 01:43:30</cite>
+  </blockquote>
+
+  <p><strong>對 James 嘅一句話：</strong>如果你手上有一籃子 AI 股，這集給你的不是「賣」的訊號，而是「把倉位由信仰改成配置」的訊號。真正要記住的是那條 5–7% 的供款線——它與市場預測無關，純粹是數學，而且今日就可以改。</p>
+</div>
+
+<h2 class="section">深度二 · My First Million #888</h2>
+<div class="rule"></div>
+
+<div class="card">
+  <div class="kicker2">My First Million · 2026-12-02 12:11 UTC</div>
+  <h3>6 businesses ideas I'd write a check for today <span class="badge">NEW · 53 分鐘</span></h3>
+  <div class="byline">Sam Parr × Jesse Pujji ｜ Gateway X（St. Louis）｜ Episode 888</div>
+
+  <dl class="epmeta">
+    <dt>嘉賓</dt><dd>Jesse Pujji：聖路易斯出身，26 歲創業，做過 Ampush（Facebook 廣告技術代理，bootstrap 十年後賣出），之後創辦 Growth Assistant、Aux；現管理 5,000 萬美元基金 Gateway X，專門做「seedstrapping」——只融一輪，目標盡快盈利。</dd>
+    <dt>形式</dt><dd>Sam 同 Jesse 逐個 idea 拆，講已投資的四間、未投資的兩間，外加投資框架與權力法則的批評。全長 53 分。</dd>
+    <dt>一句話</dt><dd>AI 時代最賺錢的不是模型，是<strong>把一個本來要 50 小時的人類工作，壓到 10 小時，然後照樣收 50 小時的錢</strong>。</dd>
+  </dl>
+
+  <h4 class="sub">1. 先講清楚「seedstrapping」係咩</h4>
+
+  <p>Jesse 的基金只有一個 thesis：<strong>只融一輪，然後靠收入養活自己</strong>。他不否認自己想做大，只是拒絕「為融資而融資」的路徑。他用一組數據開場，這組數據值得完整記錄：</p>
+
+  <blockquote>
+    <p>“88% of venture-backed startup founders walked away with nothing according to a study of nearly 250,000 founders. And researchers from Wharton and the University of Zurich analyzed 150,000 US startups and 250,000 founders from 1987 [to] 2025. And the top 1% captured 80% of all the value. And 12% of founders who did get paid received a median of $5 million.”</p>
+    <cite>Jesse Pujji · 約 02:45（引述 Unusual Whales 整理的研究）</cite>
+  </blockquote>
+
+  <p>他的結論不是「創投好黑暗」，而是很務實的一句：如果 88% 的人拿到零，而你可以用 50 萬至 100 萬美元做到「幾千萬甚至幾億美元收入」，並且<strong>自己持有大部分股權</strong>，那麼對創辦人個人而言，這條路的期望值可能更高，生活也更好。</p>
+
+  <blockquote>
+    <p>“You could build a company that gets to tens of millions or even hundreds of millions of dollars of revenue raising $500,000, a million dollars, something like that, which is significantly more easy than raising 10 or $30 million. And potentially, if you do it the first way, you're going to make a lot more money personally and probably have a better lifestyle.”</p>
+    <cite>Jesse Pujji · 約 03:10</cite>
+  </blockquote>
+
+  <p>他給的標準交易結構：<strong>50 萬美元先付，達到里程碑再給 50 萬</strong>，然後創辦人進入 12 週 fellowship 或聖路易斯 residency。第一批收到接近 200 份申請。</p>
+
+  <h4 class="sub">2. 六個 idea，逐個拆</h4>
+
+  <table>
+    <thead><tr><th>#</th><th>公司</th><th>做什麼</th><th>經濟模型</th><th>狀態</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Belong Law</td><td>AI 移民律師，專攻 E2／L1 小商業簽證</td><td>每單約 $10,000；市場每年 10 萬單</td><td class="ok">已收錢，料下月盈利</td></tr>
+      <tr><td class="num">2</td><td>Sequin</td><td>AI B2B 晚餐代理，由名單、邀約、場地到 ROI 全包</td><td>向企業收費；潛在 5,000 萬–1 億美元生意</td><td class="ok">已辦多場，Gamma 為首客</td></tr>
+      <tr><td class="num">3</td><td>Credo／Bread Roll</td><td>手機遊戲現金回贈＋短視頻流量入口</td><td>遊戲公司 CAC 約 $10／安裝，回贈 30%，賺差價</td><td class="ok">11 月單月 10 萬美元收入</td></tr>
+      <tr><td class="num">4</td><td>OrgAcuity</td><td>AI 組織網絡分析（ONA），幫 PE 找出「誰真正重要」</td><td>McKinsey 收 100 萬，他收 5–10 萬</td><td class="ok">已有收入，不願披露</td></tr>
+      <tr><td class="num">5</td><td>（未命名）Context Layer</td><td>為每個行業建「公司大腦」，接通 email／Slack／通話紀錄</td><td>tech-enabled service，按月收費</td><td class="due">孵化中，先做營銷代理</td></tr>
+      <tr><td class="num">6</td><td>Neon Canvas</td><td>牙齒矯正醫生專屬營銷代理（網站＋CRM＋EDM／SMS）</td><td>每年數百萬美元 EBITDA</td><td class="ok">已成熟，Jesse 受邀入董事會</td></tr>
+    </tbody>
+  </table>
+
+  <h4 class="sub">Idea 1 · Belong Law：找到一個「沉睡的簽證」</h4>
+
+  <p>這是最完整的一個案例，也是全集的教學核心。E2 與 L1 是發給「條約國」小型商業主的簽證——加拿大、土耳其、韓國等。申請人只要有 10–20 萬美元，想開一間 nail salon 或 McDonald's，就可以申請；<strong>每年約 10 萬個名額，沒有上限</strong>。</p>
+
+  <p>但整個流程極度人力密集：律師要花 50 小時以上，寫商業計劃書、做財務賬目、整理資金證明。創辦人自己走過一次，於是做了一個 AI harness，把 50 小時壓到 10 小時——「It absorbs what's in your inbox. It makes a business plan for you. It gets your proof of funds.」</p>
+
+  <p>經濟模型簡單到可以用手指算：</p>
+
+  <ul>
+    <li>每年 10 萬個簽證 × 每單 1 萬美元 = 10 億美元市場</li>
+    <li>做到 1%（1,000 單）= 1,000 萬美元生意</li>
+    <li>做到 10%（10,000 單）= 1 億美元生意</li>
+    <li>目前完全碎片化，全是小型律師樓，<strong>冇人做品牌、冇人做市場營銷</strong></li>
+  </ul>
+
+  <blockquote>
+    <p>“His genius was he found a visa that's kind of like a sleepy one that most smart people don't know, and there's no competition. I mean, he has zero people who are competing with that for the E2 visa.”</p>
+    <cite>Jesse Pujji · 約 10:50</cite>
+  </blockquote>
+
+  <p>Jesse 還有一個很重要的觀察：這個市場的需求是<strong>被壓抑的</strong>，不是「分餅」。土耳其、韓國等地的中小企老闆根本不知道有這條路；一旦有人告訴他們「有方法去美國」，需求會憑空出現。他用 Shopify 做類比：當你把一件事變得足夠容易，會把一批本來不在市場的人拉進來。</p>
+
+  <p>目前做了大約 10 單。Sam 給的評分是 8–9 分（10 分制）。</p>
+
+  <h4 class="sub">Idea 2 · Sequin：把「搞飯局」變成可購買的服務</h4>
+
+  <p>Jesse 的框架是：B2B 晚餐是最高 ROI 的銷售方式——把所有買家放在同一個房間，你作為連接者提供價值，之後約會議，幾乎所有人都會答應。問題是「搞一頓飯好煩」：要知誰識誰、要訂場、要追出席、要證明 ROI。</p>
+
+  <p>Sequin 做的是「mini Hark」：接你的 LinkedIn，自動建議邀請名單（「你最近同呢個人互動過」「你 VP 識呢個人」），自動配對最適合的場地與房間大小，發出邀請，用 QR code 追蹤出席，再對接 CRM 追蹤「有冇成交」。</p>
+
+  <p>最聰明的是<strong>每人一個專屬 landing page</strong>：同一個飯局，你同 Sam 收到的頁面不一樣，各自看到「仲有邊個出席、你應該同佢傾咩」。這是一個產品思維的細節，也是它不像「活動策劃公司」的原因。</p>
+
+  <p>第一個客戶是 Gamma（a16z 投資的 AI PPT 獨角獸）——Jesse 說「聖路易斯根本冇人知 Gamma 係咩」，於是說服 Sequin 去聖路易斯辦幾場飯局，之後 Gamma 就叫他在中西部再辦十場。這條「幫沿海 AI 公司打入中部市場」的路，本身就是一個可複製的 go-to-market。</p>
+
+  <p>Jesse 對它的判斷很克制：「Does this unicorn? No. But can it be like a 50 to $100 million business? It's like absolutely.」</p>
+
+  <h4 class="sub">Idea 3 · Credo／Bread Roll：把「現金回贈」搬去手機遊戲</h4>
+
+  <p>這是全集最「離譜」但數字最硬的一個。先講原理：Rakuten 的創新是「讓每個消費者做自己的 affiliate」——你本來要付給博客 4% 佣金，不如直接回贈給買家，轉換率更高。同樣邏輯搬到手機遊戲：遊戲公司為一個安裝付約 10 美元 CAC；Freecash 把其中 30% 回贈給玩家，自己賺差價。</p>
+
+  <blockquote>
+    <p>“Gaming companies pay a CAC, right? So they'll pay $10 for an install. So he's effectively taking that 10 bucks and he's giving 30% of it back to the user. … The math is if I can get a user to come to my site for $4, I can give them three of the dollars I'm getting and I'm getting 10 and I pocket the delta.”</p>
+    <cite>Jesse Pujji · 約 20:35</cite>
+  </blockquote>
+
+  <p>Freecash 這間公司：<strong>1 億美元 EBITDA、3 億美元收入、創辦人 21 歲、約 5 年歷史、市場以 6–8 倍 EBITDA 交易</strong>。Jesse 用這個數字反駁「現金流生意沒有 enterprise value」的說法：就算只做到 500 萬 EBITDA，6 倍賣出，對 500 萬美元的投資仍然是不錯的結果，更不用說過程中有現金分配。</p>
+
+  <p>Jesse 投資的那組人（由印度搬到聖路易斯）做的是 V2：<strong>Bread Roll</strong>——一個短視頻／微短劇 feed，每看三四條就彈「你賺了 50 美分」，要拿到錢就要下載遊戲並玩到某個等級。這是把「內容流量」與「遊戲分發」綁在一起，用現金回贈做轉換。</p>
+
+  <p>數字：兩個月由零做到 10 萬美元（11 月單月），媒體投放由每日 200 美元加到 2,000 美元，年底目標 5,000 美元／日，維持約 30% 加價率。母公司在印度、團隊搬去聖路易斯。</p>
+
+  <p>Jesse 的評語很誠實：「I don't know if there's going to be significant enterprise value here, but it seems like there would be a lot of cash flow.」</p>
+
+  <h4 class="sub">Idea 4 · OrgAcuity：把 100 萬美元的顧問報告變成 5 萬</h4>
+
+  <p>創辦人 Craig Starbuck 是 people analytics 領域的專家，寫過《The Fundamentals of People Analytics》，待過 Chime、Robinhood。他做的是<strong>組織網絡分析（ONA）</strong>：不問「你上司幾分」（人人都答 9 分），而是問「過去一年誰對你職涯幫助最大」這類開放式問題，然後畫出真正的人才網絡。</p>
+
+  <p>關鍵應用場景不是 HR，而是<strong>併購</strong>：PE 買一間公司，最想知道「邊個真正重要、邊個可以走」。傳統做法是 McKinsey 收 100 萬美元做訪談；OrgAcuity 用 AI 把成本降到 5–10 萬美元一次。</p>
+
+  <blockquote>
+    <p>“McKinsey used to get paid, you know, a million bucks to do these things. He's used AI and some of his own smarts that he can sell it to PE for 50 to 100K a pop.”</p>
+    <cite>Jesse Pujji · 約 28:55</cite>
+  </blockquote>
+
+  <p>Jesse 認為單是 M&A 這條線，就可以做到 5,000 萬美元 topline，因為成本結構極輕：基本上只有銷售與產品。這也是一個典型的「AI native service」——不是賣軟件，而是賣一個<strong>本來由顧問做的結論</strong>，只是用 AI 把交付成本壓低。</p>
+
+  <p>Sam 在這裡插了一個 Carl Icahn 的故事：Icahn 買下一間公司，看不懂 12 層樓的 500 個人在做什麼，最後問前線工程師，得到的答案是「他們阻住我哋做嘢」，於是把整層炒掉，三個月後發現運作更好。這個故事的作用不是鼓吹裁員，而是說明「組織真實運作」與「org chart」之間的巨大落差——那正是 ONA 想量化的東西。</p>
+
+  <h4 class="sub">Idea 5 · Context Layer：每一間公司都會有一個「大腦」</h4>
+
+  <p>這是 Jesse 正在孵化、未命名的一個。他的觀察是：現在每間公司都有一兩個人特別擅長用 AI，生產力遠超其他人；老闆會問「點解其他人做唔到」。瓶頸不是模型，而是<strong>上下文</strong>——AI 不知道你的客戶是誰、付多少錢、上次投訴什麼、邊個同事負責什麼。</p>
+
+  <p>所以「context layer」就是把 email、Slack、通話紀錄、CRM、campaign 結果全部接通，讓任何員工都可以用自然語言查詢。Jesse 自己建了一個叫「The Hill」的內部系統，接上 Claude，可以即時回答「我們同 Sam Parr 的關係如何？」——它知道 Sam 是 LP、識了幾久、通過幾多封 email。</p>
+
+  <blockquote>
+    <p>“I think that's going to be a huge business opportunity for every single—every company will have a context layer in 5 years.”</p>
+    <cite>Jesse Pujji · 約 36:40</cite>
+  </blockquote>
+
+  <p>他第一個要做的垂直是<strong>營銷代理</strong>：把客戶名單、費用、campaign 成效、email 往來、Slack 討論全部接通，讓 CEO 可以即時知道「邊個客唔滿意、應該由邊個去跟、email 已經幫你草擬好」。這是一個「tech-enabled service」而不是 SaaS——按月收費，幫你做結論。</p>
+
+  <h4 class="sub">Idea 6 · Neon Canvas：最沉悶、最賺錢的那種</h4>
+
+  <p>Jesse 用這個做結尾，因為它證明「AI 機會」不等於「AI 公司」。Neon Canvas 是一間<strong>牙齒矯正醫生專屬的營銷代理</strong>：幫醫生做網站、CRM、email、SMS，每年賺數百萬美元 EBITDA。創辦人一個是矯正醫生、一個是營銷人。</p>
+
+  <p>Jesse 的論點是：有了 AI，你可以把任何一個垂直切片重新做一次——「I'll run AI ads for lawyers」、「我朋友做珠寶公司，殺到飛起」。這些生意不需要改變世界，但可以做到 500 萬–1,000 萬美元 EBITDA，對創辦人而言已經是「改變三代人命運」級別的回報。</p>
+
+  <blockquote>
+    <p>“With AI you can lock in for like four or five years and you could change three generations of your family. Like that is absolutely true right now.”</p>
+    <cite>Jesse Pujji · 約 46:55</cite>
+  </blockquote>
+
+  <h4 class="sub">3. 他的投資框架：兩個圈的交集</h4>
+
+  <p>Jesse 把篩選條件畫成一個 Venn diagram：</p>
+
+  <ul>
+    <li><strong>圈一：AI native service</strong>——不是賣軟件，而是用 AI 交付一個服務，收服務費。</li>
+    <li><strong>圈二：高杠杆的營銷能力</strong>——因為他自己最懂這個，而營銷是唯一可以「不燒大錢」建立分發的路。</li>
+    <li><strong>交集：</strong>Sequin 在正中間（賣給營銷人、本身是 AI native service）；Belong Law 與 OrgAcuity 是純 AI native service；Credo 則是「營銷生意用 AI 加速」。</li>
+  </ul>
+
+  <p>他承銷的兩個硬條件：</p>
+
+  <ol>
+    <li><strong>3–5 年內能否做到 1,000 萬美元 EBITDA？</strong>不是「TAM 很大」，而是「具體怎樣收錢」。</li>
+    <li><strong>Go-to-market 是否不需要大量燒錢？</strong>要麼 B2B 銷售／人脈，要麼付費媒體的經濟模型本身站得住。他特別提到 churn：如果客戶不斷流失，生意永遠做不大——這就是他否決「CEO 社交媒體代寫」的原因。</li>
+  </ol>
+
+  <h4 class="sub">4. 他對「權力法則」的批評</h4>
+
+  <p>這是全集思想密度最高的一段，也是對創投業最不客氣的一段。傳統創投相信 power law：40 間公司，39 間可以歸零，只要一間變成 500 億美元，基金就贏。Jesse 說，這個<strong>觀察</strong>後來被創投變成<strong>強制執行的策略</strong>：</p>
+
+  <blockquote>
+    <p>“That was a rule people observed but now VCs try to force it to take place. … I got to push everyone to grow super fast because I don't care which one has the big outcome, one of them has to have it. I don't care if the rest of them go out of business.”</p>
+    <cite>Jesse Pujji · 約 38:50</cite>
+  </blockquote>
+
+  <p>他的替代方案是：把命中率由 5% 提高到 20–25%，用「lower middle market private equity」的經濟學，而不是「賭一間獨角獸」。代價是回報上限較低；好處是<strong>創辦人不會被逼上「要么獨角獸、要么死」的軌道</strong>。</p>
+
+  <p>Sam 也貢獻了一個很真實的數字：他做過近 60 單天使投資，「one will pay for every dollar I've invested times literally 50」，其餘九成歸零。這說明 power law 是真的；但 Jesse 的論點是：<strong>你可以選擇不玩那個遊戲</strong>。</p>
+
+  <h4 class="sub">5. 我嘅批判：哪些數要自己驗</h4>
+
+  <ul>
+    <li><strong>「88% 創辦人拿零」是二手整理。</strong>Jesse 自己都說「I haven't verified how truly accurate this is」。數字方向應該沒錯（創投回報高度集中是已知事實），但具體百分比不宜當精確統計引用。</li>
+    <li><strong>Freecash 的「1 億 EBITDA／3 億收入」是 Jesse 口述，沒有公開財報佐證。</strong>這類現金回贈生意，收入與 GMV 常常混用，讀的時候要保留。</li>
+    <li><strong>「AI native service」的護城河問題，他沒有真正回答。</strong>如果 Belong Law 的 AI harness 三個月可以複製，為什麼客戶不自己做大？他的答案其實是「市場營銷＋品牌＋碎片化市場的先行者優勢」，而不是技術。這一點要聽清楚。</li>
+    <li><strong>Context layer 的「每間公司五年內都會有」是一個很強的斷言。</strong>更可能的現實是：大公司自建、中小公司買垂直方案，中間會有大量倒閉的通用型產品。</li>
+  </ul>
+
+  <p><strong>對 James 嘅一句話：</strong>這集最值錢的不是六個 idea 本身（大部分需要美國本地網絡），而是那個<strong>篩選公式</strong>：找一個「人類要做 50 小時、AI 可以做 10 小時、客戶本來就願意付錢、市場碎片化」的環節。用這個公式去掃你熟悉的行業，比直接抄他的 idea 實際得多。</p>
+</div>
+
+<h2 class="section">跨集橫切 · 兩個嘉賓，同一個結論</h2>
+<div class="rule"></div>
+
+<p>把兩集並排讀，會發現一個很整齊的張力：Cembalest 從宏觀講「AI 的錢是借來的」，Pujji 從微觀講「AI 的錢應該點賺」。表面矛盾，實際上互為註腳。</p>
+
+<h4 class="sub">一、資本變貴 → 現金流生意變得更值錢</h4>
+
+<p>Cembalest 的核心機制是：AI 資本開支擠走其他行業的資金，推高全經濟的資金成本。Pujji 的整個 thesis 則是：只融一輪、盡快盈利、不靠下一輪生存。把兩者放在一起，結論很清楚——<strong>在資金變貴的世界，Pujji 那種生意結構不只是「生活方式選擇」，而是策略優勢。</strong>當競爭對手要靠 C 輪才有錢燒，你靠客戶付款就有彈藥。</p>
+
+<h4 class="sub">二、模型層在燒錢，應用層在收錢</h4>
+
+<p>Cembalest 說，token 消費看來驚人，但大部分是創投支持的初創在燒錢，不是成熟企業用利潤購買。Pujji 的六個 idea，沒有一個是賣 token、賣模型、賣 API；全部是<strong>用 AI 壓縮一個既有人力流程，然後向本來就有預算的客戶收費</strong>。Belong Law 收的是律師費、Sequin 收的是活動費、OrgAcuity 收的是顧問費、Neon Canvas 收的是營銷費。</p>
+
+<p>換句話說：<strong>模型層是成本中心，應用層是利潤中心。</strong>這不是新道理，但在 2026 年的資本環境下，它第一次變成「生存問題」而不只是「策略偏好」。</p>
+
+<h4 class="sub">三、兩人都同意：不要買「故事」，要買「已發生的事」</h4>
+
+<p>Cembalest 說最好的投資時機是「something is broken」之後，而且你要在壞消息仍然滿天飛的時候買。Pujji 說他只看「已經收錢」的公司，pre-revenue 的他會投，但那是因為他親自陪跑 12 週，不是因為簡報好聽。</p>
+
+<p>兩個人都把「敘事」與「現金流」分得很開。這可能是今日最值得帶走的一句：<strong>2023–2025 年是敘事定價的年代；2026 年開始，現金流重新定價。</strong></p>
+
+<h2 class="section">其餘四個 feed · 靜默但正常</h2>
+<div class="rule"></div>
+
+<div class="mini-card">
+  <strong>Acquired</strong> · 最後一集：Seinfeld（2026-10-18，3 小時 50 分）· 46 日<br>
+  歷史上四次間隔：35、49、35、34 日。46 日已接近上限但未破。距 12 月 10 日（53 日）尚有 7 日；若屆時仍未更新，才需要查休季安排。目前無需行動。
+</div>
+
+<div class="mini-card">
+  <strong>Founders</strong> · 最後一集：#440《Born of This Land》鄭周永（2026-11-17）· 16 日<br>
+  節奏 7–14 日，首次超出窗口 2 日。以 Senra 的習慣（重讀傳記、消化、錄音），16 日完全常見。連續三集（Garfield、尾田榮一郎、鄭周永）都围绕「用十年以上做一件事」，選題方向一致，不構成異常。
+</div>
+
+<div class="mini-card">
+  <strong>All-In</strong> · 最後一集：CrowdStrike CEO George Kurtz（2026-11-24）· 9 日<br>
+  近兩個月最長空檔之一（10 月底也出現過 8 日，之後連出三集）。已錯過 12 月 1 日（星期二）慣常檔期，下一個觀察點是 12 月 4 日（星期五）。若星期五仍無，才需要看四位 host 的 X 有無放假公告。
+</div>
+
+<div class="mini-card">
+  <strong>Knowledge Project</strong> · 最後一集：[Outliers] How to Persuade Like David Ogilvy（2026-11-26）· 7 日<br>
+  逢星期四更新，今日星期四但未見新集；以 10:55 UTC 的慣常時間，今次 09:55 掃描可能未到鐘。明日報告會補上。這一集本身仍然值得聽——Ogilvy 的說服術框架（具體、可信、帶情緒的細節）與今日 MFM 的「營銷即分發」主題可以直接對接。
+</div>
+
+<h2 class="section">今日行動清單</h2>
+<div class="rule"></div>
+
+<ol>
+  <li><strong>如果你只有 30 分鐘：</strong>聽 DOAC 的 00:00–12:00（資本開支與債務轉向）＋ 01:45:28–01:51:35（1 萬美元點放）。這兩段已經包含整集的 80% 決策價值。</li>
+  <li><strong>如果你對創業有興趣：</strong>聽 MFM 的 03:55–14:00（Belong Law）＋ 37:45–40:30（權力法則批評）。這是一條完整的「由 idea 到承銷」的思路。</li>
+  <li><strong>今日可以改的一件事：</strong>把退休供款由 3% 調到 5%。不需要等市場預測，這是純數學。</li>
+  <li><strong>今日可以記下的一個公式：</strong>「人類 50 小時 → AI 10 小時 → 客戶本來已付錢 → 市場碎片化」。用它掃你熟悉的行業，列出三個候選。</li>
+  <li><strong>下週要留意：</strong>Acquired 是否在 12 月 10 日前更新；All-In 星期五有無新集；KP 今日稍後應有新集。</li>
+</ol>
+
+<footer>
+  報告由 Vee Mok 自動生成 · 2026-12-03 09:55 UTC<br>
+  資料來源：Diary of a CEO 官方 RSS 轉錄（flightcast VTT，逐字稿 1,561 段）／My First Million 官方 RSS＋YouTube 字幕（1,672 段）／Apple Podcasts 簡介<br>
+  所有引用均取自上述轉錄原文；數字為嘉賓口述，未經獨立審計。投資內容僅供思考，不構成建議。<br>
+  <span class="dim">Scan: 6 feeds · 218 / 465 / 448 / 927 / 20 / 917 entries · 2 new · GUID state 3,041</span>
+</footer>
+
+</div>
+</body>
+</html>
