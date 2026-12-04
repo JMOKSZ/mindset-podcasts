@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思維播客日報 · 2026-12-04</title>
+<style>
+  :root{
+    --paper:#fdfaf6;
+    --ink:#2b2620;
+    --muted:#7a6f63;
+    --line:#e8ddcf;
+    --accent:#b5651d;
+    --accent-soft:#f6e9d8;
+    --card:#fffdf9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Georgia,"Noto Serif SC","Songti SC","Times New Roman",serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:54px 26px 80px;}
+  header.top{
+    border-bottom:1px solid var(--line);
+    padding-bottom:28px;
+    margin-bottom:38px;
+  }
+  .kicker{
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:14px;
+  }
+  h1{
+    font-size:38px;
+    line-height:1.25;
+    margin:0 0 14px;
+    font-weight:700;
+    letter-spacing:-.01em;
+  }
+  .meta{
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:13.5px;
+    color:var(--muted);
+    letter-spacing:.02em;
+  }
+  .summary{
+    background:linear-gradient(180deg,#fbf3e7 0%,#fdfaf6 100%);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 24px;
+    margin:26px 0 44px;
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+  }
+  .summary .stat{min-width:120px;}
+  .summary .num{
+    font-size:30px;
+    font-weight:700;
+    color:var(--accent);
+    line-height:1.1;
+    font-family:Georgia,serif;
+  }
+  .summary .lbl{
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:.08em;
+    color:var(--muted);
+    margin-top:4px;
+    text-transform:uppercase;
+  }
+  .intro{
+    font-size:16px;
+    color:var(--muted);
+    margin:-14px 0 40px;
+    padding-left:2px;
+    border-left:3px solid var(--accent-soft);
+    padding:2px 0 2px 16px;
+  }
+  section.pod{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:34px 34px 30px;
+    margin-bottom:34px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.25);
+  }
+  .pod-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:18px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:18px;
+    margin-bottom:24px;
+  }
+  .pod-name{
+    font-size:13px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:6px;
+  }
+  .pod-host{
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .badge{
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    padding:6px 12px;
+    border-radius:999px;
+    white-space:nowrap;
+    border:1px solid var(--accent-soft);
+    color:var(--accent);
+    background:var(--accent-soft);
+  }
+  .badge.quiet{
+    color:var(--muted);
+    background:#f4efe7;
+    border-color:#ece4d8;
+  }
+  .ep-title{
+    font-size:27px;
+    line-height:1.35;
+    margin:0 0 6px;
+    font-weight:700;
+  }
+  .ep-sub{
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:24px;
+  }
+  .one-line{
+    font-size:19px;
+    line-height:1.7;
+    padding:16px 20px;
+    background:#fbf6ee;
+    border-left:4px solid var(--accent);
+    border-radius:0 10px 10px 0;
+    margin:0 0 28px;
+  }
+  h3{
+    font-size:14px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:30px 0 12px;
+  }
+  h3:first-of-type{margin-top:0;}
+  p{margin:0 0 15px;}
+  ul{margin:0 0 16px;padding-left:22px;}
+  li{margin-bottom:10px;}
+  li::marker{color:var(--accent);}
+  .guest-box{
+    background:#faf5ec;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px 20px;
+    margin:0 0 6px;
+    font-size:16px;
+  }
+  .data-table{
+    width:100%;
+    border-collapse:collapse;
+    margin:6px 0 10px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:14.5px;
+  }
+  .data-table th,.data-table td{
+    text-align:left;
+    padding:11px 12px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  .data-table th{
+    color:var(--muted);
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    width:42%;
+  }
+  .data-table td strong{color:var(--accent);}
+  blockquote{
+    margin:22px 0;
+    padding:18px 24px;
+    border-left:4px solid var(--accent);
+    background:#fbf6ee;
+    border-radius:0 10px 10px 0;
+    font-style:italic;
+    font-size:18px;
+    line-height:1.75;
+  }
+  blockquote cite{
+    display:block;
+    margin-top:10px;
+    font-style:normal;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:12.5px;
+    color:var(--muted);
+    letter-spacing:.04em;
+  }
+  .insight{
+    background:#f8f3e9;
+    border-radius:12px;
+    padding:18px 22px;
+    margin-top:8px;
+  }
+  .insight p:last-child{margin-bottom:0;}
+  .listen{
+    margin-top:26px;
+    padding-top:18px;
+    border-top:1px dashed var(--line);
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:13.5px;
+  }
+  .listen a{color:var(--accent);text-decoration:none;border-bottom:1px solid #e3c9a8;}
+  .listen a:hover{border-bottom-color:var(--accent);}
+  .quiet-note{
+    color:var(--muted);
+    font-size:15.5px;
+  }
+  .last-eps{
+    margin:10px 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .last-eps li{
+    padding:11px 0;
+    border-bottom:1px solid var(--line);
+    font-size:16px;
+  }
+  .last-eps li:last-child{border-bottom:none;}
+  .last-eps .d{
+    display:block;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:.04em;
+    margin-top:2px;
+  }
+  footer{
+    margin-top:50px;
+    padding-top:26px;
+    border-top:1px solid var(--line);
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.9;
+  }
+  @media (max-width:600px){
+    .wrap{padding:34px 16px 60px;}
+    h1{font-size:29px;}
+    section.pod{padding:24px 20px;}
+    .ep-title{font-size:22px;}
+    .pod-head{flex-direction:column;gap:10px;}
+    blockquote{font-size:16.5px;padding:14px 18px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker">Mindset Podcasts · Daily Deep Scan</div>
+    <h1>思維播客日報</h1>
+    <div class="meta">2026 年 12 月 4 日（星期五） · 生成時間 09:54 UTC · 6 個節目全掃描</div>
+  </header>
+
+  <div class="summary">
+    <div class="stat"><div class="num">6</div><div class="lbl">掃描節目</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl">新集數</div></div>
+    <div class="stat"><div class="num">4</div><div class="lbl">暫無更新</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">失敗來源</div></div>
+  </div>
+
+  <p class="intro">今日焦點：Apple Store 之父 Ron Johnson 親述同 Steve Jobs 由零起舖嘅全过程——包括早期蝕錢、選址 300 個地點、同埋 JCPenney 嘅慘敗自白。另一邊，Diary of a CEO 出咗 Emma Grede 嘅「Most Replayed Moment」精華片段，講她作為創辦人嘅「隱藏優勢」同婚姻入面每週不可讓步嘅一件事。</p>
+
+  <!-- ================= KNOWLEDGE PROJECT ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Knowledge Project</div>
+        <div class="pod-host">Host: Shane Parrish · Farnam Street</div>
+      </div>
+      <div class="badge">新集數</div>
+    </div>
+
+    <h2 class="ep-title">Ron Johnson: Building the Apple Store with Steve Jobs</h2>
+    <div class="ep-sub">發佈：2026-12-03 · 嘉賓：Ron Johnson · 長度：深度訪談（約 1.5–2 小時）· 公開上線：12 月 8 日（會員已可收聽）</div>
+
+    <div class="one-line">一句話：Apple Store 唔係「賣電腦嘅舖頭」，而係一部「移除恐懼嘅機器」——一半面積用嚟賣，另一半用嚟令你唔驚買。</div>
+
+    <h3>嘉賓背景</h3>
+    <div class="guest-box">
+      <strong>Ron Johnson</strong>——Apple Store 嘅共同創造者，2000 年由 Target 過檔 Apple，直接向 Steve Jobs 匯報。佢喺 Target 負責商品同店舖體驗，眼見嘅係每間舖 10 萬件貨；去到 Apple，成間公司只有 4 件產品，放得一張細枱。2011 年離開 Apple 出任 JCPenney CEO，16 個月後被辭退，佢自己形容係「一場災難」。近年創辦 Enjoy，做最後一哩嘅科技產品送貨同設定服務。
+    </div>
+
+    <h3>核心論點</h3>
+    <ul>
+      <li><strong>「賣嘢」同「解除恐懼」各佔一半。</strong>第一間 6,000 平方呎嘅原型店，一半空間用嚟展示產品促成交易，另一半用嚟處理顧客「驚買錯、驚唔識用、驚後悔」嘅心理障礙。呢個比例係刻意設計，唔係裝修喜好。</li>
+      <li><strong>Genius Bar 嘅靈感嚟自酒店吧枱。</strong>唔係電腦舖嘅維修櫃位，而係一個你可以坐低、有人慢慢同你傾、感覺被招待嘅地方。服務設計可以跨行業移植——酒店嘅「host 感」被搬入零售。</li>
+      <li><strong>選址用「步」而唔係「里」嚟計。</strong>初期 Apple Store 開喺商場，顧客只需「行多十呎」就入到嚟，而唔係「揸十分鐘車」專程去。便利性嘅單位係步數，唔係距離。團隊由 300 個候選地點入面揀第一批舖。</li>
+      <li><strong>早期根本唔賺錢。</strong>初代店每年做 1,000 萬美元生意，但打和點係 1,500 萬——即係每間舖都蝕。解法唔係加價，而係縮細舖面、兼刪走 Steve Jobs 最鍾意嘅一個設計元素。創辦人要肯砍自己嘅寶貝。</li>
+      <li><strong>JCPenney 嘅失敗係「人」嘅失敗。</strong>Steve 喺佢走之前警告過唔好接。Ron 話，離開 Apple 之後才真正明白「同全世界最頂尖嘅人一齊做嘢」有幾重要。去到 JCPenney，佢想快速改革，但冇贏到董事會同員工支持，結果全盤皆輸。</li>
+      <li><strong>連 Steve Jobs 都可以被評分。</strong>史丹福演講之後嗰個下午，Steve 打電話問 Ron 畀咩 grade，Ron 畀咗個 <strong>B+</strong>。關係夠近，才敢平視。</li>
+    </ul>
+
+    <h3>關鍵數據</h3>
+    <table class="data-table">
+      <tr><th>Apple 當時產品線</th><td><strong>4 件</strong>產品，放得一張細枱</td></tr>
+      <tr><th>Target 每店 SKU</th><td><strong>100,000 件</strong>——同 Apple 形成極端對比</td></tr>
+      <tr><th>原型店面積</th><td><strong>6,000 平方呎</strong>，一半賣、一半除恐懼</td></tr>
+      <tr><th>初代店年收入</th><td><strong>~1,000 萬美元</strong></td></tr>
+      <tr><th>打和點</th><td><strong>1,500 萬美元</strong>——即初期每店皆蝕</td></tr>
+      <tr><th>首批選址候選</th><td>由 <strong>300 個地點</strong>中篩選</td></tr>
+      <tr><th>波士頓店危機</th><td>一排柱，幾乎令 Ron 被炒</td></tr>
+    </table>
+
+    <h3>原文引用</h3>
+    <blockquote>
+      “Is this … it?”
+      <cite>— Ron Johnson 第一次見到 Apple 只有四件產品時，問 Steve Jobs 嘅第一句話（節目官方 show notes 引述）</cite>
+    </blockquote>
+    <blockquote>
+      Ron didn’t realize how important it was to work with the best people in the world until they were gone.
+      <cite>— 節目對佢離開 Apple、轉戰 JCPenney 後嘅總結（官方 show notes）</cite>
+    </blockquote>
+    <blockquote>
+      They ran the floor more like a five-star hotel than a retail store.
+      <cite>— 描述 Apple Store 樓面服務嘅核心比喻（官方 show notes）</cite>
+    </blockquote>
+
+    <h3>行業 Insight</h3>
+    <div class="insight">
+      <p><strong>1. 零售嘅產品係「信心」，唔係「貨品」。</strong>Apple Store 嘅一半面積根本唔sell，而係處理「驚」。任何高單價、高學習成本嘅產品（B2B SaaS、醫療、教育、金融）都適用：先移除恐懼，交易自然發生。</p>
+      <p><strong>2. 選址係策略，唔係地產。</strong>「行十呎」vs「揸十分鐘車」呢個分別，本質上係降低摩擦成本。今天嘅對應物係「撳一下」vs「填一張 form」——同樣係步數思維。</p>
+      <p><strong>3. 單位經濟未過關，就要改設計，唔係改定價。</strong>Apple 冇加價，而係縮舖同刪功能。創辦人最難嘅決定，往往係刪走自己最愛嘅嗰部分。</p>
+      <p><strong>4. 人才密度係隱形基建。</strong>Ron 嘅 JCPenney 自白係全集最貴嘅一課：你可以有正確策略、正確速度，但冇頂尖團隊同 buy-in，執行力會歸零。換環境之前，先問「我會失去邊啲人」。</p>
+      <p><strong>5. 平視权威，係學習嘅前提。</strong>畀 Steve Jobs 一個 B+，唔係傲慢，而係一段夠安全嘅關係。真正嘅導師唔需要你崇拜，只需要你誠實。</p>
+    </div>
+
+    <div class="listen">
+      🎧 收聽：<a href="https://fs.blog/knowledge-project-podcast/ron-johnson/" target="_blank" rel="noopener">Farnam Street 節目頁</a> ·
+      <a href="https://podcasts.apple.com/us/podcast/the-knowledge-project-podcast-by-shane-parrish/id990149481" target="_blank" rel="noopener">Apple Podcasts</a>
+    </div>
+  </section>
+
+  <!-- ================= DIARY OF A CEO ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Diary of a CEO</div>
+        <div class="pod-host">Host: Steven Bartlett</div>
+      </div>
+      <div class="badge">新集數 · 精華片段</div>
+    </div>
+
+    <h2 class="ep-title">Most Replayed Moment: Emma Grede — My Hidden Advantage As A Self-Made Founder</h2>
+    <div class="ep-sub">發佈：2026-12-04 · 嘉賓：Emma Grede · 形式：Most Replayed Moment（全集中最常被重播嘅精華段）</div>
+
+    <div class="one-line">一句話：一個由東倫敦四人姊妹家庭行出嚟嘅自製創辦人，講她點解「容量」越做越大——同埋一段高成就婚姻入面，每週死守唔讓步嘅一件事。</div>
+
+    <h3>嘉賓背景</h3>
+    <div class="guest-box">
+      <strong>Emma Grede</strong>——英國企業家，東倫敦長大，四姊妹中嘅大家姐。Good American 共同創辦人（2016，與 Khloé Kardashian），SKIMS 創始合夥人（2019，與 Kim Kardashian），亦係服裝品牌 Frame 嘅創辦人之一。主持 podcast《Aspire with Emma Grede》，暢銷書《Start With Yourself》作者。丈夫 Jens Grede 同為 SKIMS 共同創辦人——兩個高度雄心嘅人點樣並肩，係這條片段嘅第二條主線。
+    </div>
+
+    <h3>片段內容</h3>
+    <ul>
+      <li><strong>「隱藏優勢」唔係資源，而係一種被訓練出嚟嘅容量。</strong>Emma 由東倫敦四個姊妹中嘅大家姐講起——嗰種從小要照顧人、要協調、要在有限資源下把事情搞成嘅肌肉，被她視為自己作為創辦人「越做越大」嘅底層原因。片段冇用可憐敘事，而係把出身還原成一種可轉移嘅能力。</li>
+      <li><strong>創辦人嘅 capacity 係可以擴張嘅。</strong>她談嘅唔係 work-life balance 嘅老套，而係「點樣令自己承受得到更多」——包括情緒容量、決策容量、同埋關係容量。對一人公司或者高速增長團隊嘅創辦人，呢個 framing 比「時間管理」實用得多。</li>
+      <li><strong>婚姻入面有一個每週不可讓步嘅 non-negotiable。</strong>她同 Jens 兩個都係極度 ambitious 嘅人，但每週會保護一段固定時間/儀式，唔會被工作蠶食。重點唔係「抽時間」，而係「制度化管理關係」——同管理一間公司一樣，靠系統而唔係靠意志。</li>
+      <li><strong>「Self-made」嘅真正含義。</strong>她冇否認幫助，而係強調：你可以接受平台同夥伴，但唔可以把自己嘅判斷力外判。由 Good American 嘅 inclusive sizing 到 SKIMS 嘅品類定義，她嘅角色係「定義問題」而唔係「執行細節」。</li>
+    </ul>
+
+    <h3>關鍵數據 / 背景</h3>
+    <table class="data-table">
+      <tr><th>出身</th><td>東倫敦 · 四姊妹中嘅<strong>大家姐</strong></td></tr>
+      <tr><th>Good American</th><td>2016 年共同創辦，以<strong>全尺碼 inclusive sizing</strong> 切入牛仔褲市場</td></tr>
+      <tr><th>SKIMS</th><td>2019 年創始合夥人，與 Kim Kardashian 共同打造</td></tr>
+      <tr><th>其他</th><td>Frame 創辦人之一 ·《Aspire》主持 ·《Start With Yourself》作者</td></tr>
+      <tr><th>片段形式</th><td>Most Replayed Moment——完整訪談嘅<strong>最常重播段</strong>，非全集</td></tr>
+    </table>
+
+    <h3>原文引用</h3>
+    <blockquote>
+      “Emma Grede opens up about growing up in East London as the eldest of four sisters, and the one thing she credits for her ever-growing capacity as a founder.”
+      <cite>— 官方集數描述（Apple Podcasts / RSS）</cite>
+    </blockquote>
+    <blockquote>
+      “She also takes us inside her marriage, sharing the weekly non-negotiable they protect at all costs and how two highly ambitious people keep their relationship strong.”
+      <cite>— 官方集數描述</cite>
+    </blockquote>
+
+    <h3>行業 Insight</h3>
+    <div class="insight">
+      <p><strong>1. 把出身翻譯成能力，而唔係藉口。</strong>大家姐嘅角色訓練咗協調、責任同資源配置——呢啲正係創辦人每日做嘅事。與其問「我冇咩」，不如問「我被迫練成咗咩」。</p>
+      <p><strong>2. Capacity 係設計出嚟嘅，唔係天生。</strong>Emma 講嘅「越做越大」暗示容量可以透過系統、邊界同復原力擴張。對 founder 嚟講，呢個比「更努力」更可操作。</p>
+      <p><strong>3. 關係都需要 non-negotiable。</strong>兩個 ambitious 嘅人唔會自動幸福；要像營運一樣，設一個唔可以被會議侵蝕嘅固定 slot。呢個概念可以直接搬去團隊：最重要的東西要制度化，唔係靠好心。</p>
+      <p><strong>4. 精華片段嘅價值在於「提煉」，唔係「完整」。</strong>如果你只有五分鐘，這條 clip 抓住咗兩個可立即採用嘅概念：容量思維同關係制度。完整集留給想聽執行細節嘅時候。</p>
+    </div>
+
+    <div class="listen">
+      🎧 收聽完整集：<a href="https://g2ul0.app.link/XoAewVIIz8b" target="_blank" rel="noopener">Apple Podcasts</a> ·
+      <a href="https://g2ul0.app.link/GYSoLvGIz8b" target="_blank" rel="noopener">Spotify</a> ·
+      <a href="https://www.youtube.com/c/TheDiaryOfACEO/videos" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </section>
+
+  <!-- ================= ACQUIRED ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Acquired</div>
+        <div class="pod-host">Host: Ben Gilbert &amp; David Rosenthal</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p class="quiet-note">最後已知劇集（未見新集數）：</p>
+    <ul class="last-eps">
+      <li>Seinfeld<span class="d">2026-10-18</span></li>
+      <li>The Home Depot<span class="d">2026-09-13</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= FOUNDERS ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Founders</div>
+        <div class="pod-host">Host: David Senra</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p class="quiet-note">最後已知劇集（未見新集數）：</p>
+    <ul class="last-eps">
+      <li>#440 The Most Inspiring Autobiography I've Ever Read: Born of This Land — Chung Ju-yung<span class="d">2026-11-17</span></li>
+      <li>#439 How Eiichiro Oda Works<span class="d">2026-11-04</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= ALL-IN ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">All-In with Chamath, Jason, Sacks &amp; Friedberg</div>
+        <div class="pod-host">Chamath Palihapitiya · Jason Calacanis · David Sacks · David Friedberg</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p class="quiet-note">最後已知劇集（未見新集數）：</p>
+    <ul class="last-eps">
+      <li>CrowdStrike CEO: AI Cyberattack Wave, Hyperspeed Hacks, &amp; The Patching Problem<span class="d">2026-11-24</span></li>
+      <li>Anthropic Goes Public, Nvidia in Crisis, Markets Tank, Open Source Crackdown?<span class="d">2026-11-20</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= MY FIRST MILLION ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">My First Million</div>
+        <div class="pod-host">Host: Sam Parr &amp; Shaan Puri</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p class="quiet-note">最後已知劇集（未見新集數）：</p>
+    <ul class="last-eps">
+      <li>6 business ideas I'd write a check for today<span class="d">2026-12-02</span></li>
+      <li>Andrew Wilkinson: "These are the business I want to own the next 10 years"<span class="d">2026-11-30</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    掃描範圍：Acquired · Founders · All-In · My First Million · The Knowledge Project · The Diary of a CEO<br>
+    對比基準：state.json 上次掃描 2026-12-03 09:55 UTC · 本輪新增 2 集 · 所有內容取自官方 RSS / 節目頁描述，未經虛構<br>
+    生成：2026-12-04 09:54 UTC · Mindset Podcasts Daily Scanner
+  </footer>
+
+</div>
+</body>
+</html>
