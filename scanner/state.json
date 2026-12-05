@@ -1,5 +1,5 @@
 {
- "lastScan": "2026-12-04T09:54:38Z",
+ "lastScan": "2026-12-05T09:55:59Z",
  "scannedEpisodes": {
   "acquired": [
    "465fbb3b-6d71-49ed-a233-de82bc41b034",
@@ -1142,7 +1142,8 @@
    "8acea033-ba08-4e5a-ab7c-b543bc7e486f",
    "22b845c5-e5be-4dd1-b4dd-7f3843120d12",
    "87f8e24a-476f-4565-88fb-9e5ee7549ece",
-   "0211081a-5243-4c18-ac57-e7ece5cac75d"
+   "0211081a-5243-4c18-ac57-e7ece5cac75d",
+   "72ae24ca-c363-47c7-bd64-0c6e7239605a"
   ],
   "my-first-million": [
    "008875e2-1b94-11f0-88fe-3312f0cbe7a3",
@@ -2095,7 +2096,8 @@
    "4426ba30-e734-11f1-a6ec-1b5abb616868",
    "55b0430c-e8c9-11f1-a4bb-5f13c1f36661",
    "ed3f0354-ecb9-11f1-a273-8ba9ef53acde",
-   "49d16b78-ee47-11f1-b17e-77fb9131eda5"
+   "49d16b78-ee47-11f1-b17e-77fb9131eda5",
+   "8f02a2ee-ef77-11f1-8d49-231411344393"
   ],
   "knowledge-project": [
    "https://fs.blog/?post_type=podcast&p=81515",
@@ -3060,20 +3062,25 @@
   ]
  },
  "lastScanResult": {
-  "date": "2026-11-30",
-  "new": 1,
+  "date": "2026-12-05",
+  "new": 2,
   "podcasts": 6,
-  "noUpdate": 5,
+  "noUpdate": 4,
   "episodes": [
    {
-    "podcast": "diary-of-a-ceo",
-    "guid": "flightcast:01M8ATTNEJNH9PEBAS9ZJASH81",
-    "title": "He Turned Down $200 Million To Warn You: They Hid The 60-Page AI Report! | Nate Soares"
+    "podcast": "all-in",
+    "guid": "72ae24ca-c363-47c7-bd64-0c6e7239605a",
+    "title": "Jensen Grilled, Nvidia Under Fire, Encryption Panic, Warren Buffett's Legacy"
+   },
+   {
+    "podcast": "my-first-million",
+    "guid": "8f02a2ee-ef77-11f1-8d49-231411344393",
+    "title": "The untold stories of Warren Buffett (told by his student) ft. Mohnish Pabrai"
    }
   ]
  },
- "lastRun": "2026-11-30T09:56:47Z",
- "lastReport": "daily-report-2026-11-30.html",
+ "lastRun": "2026-12-05T09:55:59Z",
+ "lastReport": "daily-report-2026-12-05.html",
  "feedAudit": {
   "checkedAt": "2026-11-15T09:58:00Z",
   "knowledge-project": {
@@ -3095,5 +3102,5 @@
    "note": "job-sheet feed allinpodcast.co unused; libsyn feed healthy"
   }
  },
- "lastScanNote": "2026-11-29: 0 new (6/6 feeds HTTP 200); cross-checked Apple index; Acquired 42d silent"
+ "lastScanNote": "2026-12-05: 2 new (6/6 feeds HTTP 200); All-In Jensen/Nvidia hearings + crypto panic; MFM 889 Pabrai on Buffett. Acquired silent 48d; Founders 18d."
 }
