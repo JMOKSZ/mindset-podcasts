@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思維播客日報 · 2026-12-06</title>
+<style>
+  :root{
+    --paper:#fdfaf6;
+    --ink:#2b2620;
+    --muted:#7a6f63;
+    --line:#e8ddcf;
+    --accent:#b5651d;
+    --accent-soft:#f6e9d8;
+    --card:#fffdf9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Georgia,"Noto Serif SC","Songti SC","Times New Roman",serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:54px 26px 80px;}
+  header.top{
+    border-bottom:1px solid var(--line);
+    padding-bottom:28px;
+    margin-bottom:38px;
+  }
+  .kicker{
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:14px;
+  }
+  h1{
+    font-size:38px;
+    line-height:1.25;
+    margin:0 0 14px;
+    font-weight:700;
+    letter-spacing:-.01em;
+  }
+  .meta{
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:13.5px;
+    color:var(--muted);
+    letter-spacing:.02em;
+  }
+  .summary{
+    background:linear-gradient(180deg,#fbf3e7 0%,#fdfaf6 100%);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 24px;
+    margin:26px 0 44px;
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+  }
+  .summary .stat{min-width:120px;}
+  .summary .num{
+    font-size:30px;
+    font-weight:700;
+    color:var(--accent);
+    line-height:1.1;
+    font-family:Georgia,serif;
+  }
+  .summary .lbl{
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:.08em;
+    color:var(--muted);
+    margin-top:4px;
+    text-transform:uppercase;
+  }
+  .intro{
+    font-size:16px;
+    color:var(--muted);
+    margin:-14px 0 40px;
+    padding-left:2px;
+    border-left:3px solid var(--accent-soft);
+    padding:2px 0 2px 16px;
+  }
+  section.pod{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:34px 34px 30px;
+    margin-bottom:34px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.25);
+  }
+  .pod-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:18px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:18px;
+    margin-bottom:24px;
+  }
+  .pod-name{
+    font-size:13px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:6px;
+  }
+  .pod-host{
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .badge{
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    padding:6px 12px;
+    border-radius:999px;
+    white-space:nowrap;
+    border:1px solid var(--accent-soft);
+    color:var(--accent);
+    background:var(--accent-soft);
+  }
+  .badge.quiet{
+    color:var(--muted);
+    background:#f4efe7;
+    border-color:#ece4d8;
+  }
+  .ep-title{
+    font-size:27px;
+    line-height:1.35;
+    margin:0 0 6px;
+    font-weight:700;
+  }
+  .ep-sub{
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:24px;
+  }
+  .one-line{
+    font-size:19px;
+    line-height:1.7;
+    padding:16px 20px;
+    background:#fbf6ee;
+    border-left:4px solid var(--accent);
+    border-radius:0 10px 10px 0;
+    margin:0 0 28px;
+  }
+  h3{
+    font-size:14px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:30px 0 12px;
+  }
+  h3:first-of-type{margin-top:0;}
+  p{margin:0 0 15px;}
+  ul{margin:0 0 16px;padding-left:22px;}
+  li{margin-bottom:10px;}
+  li::marker{color:var(--accent);}
+  .guest-box{
+    background:#faf5ec;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px 20px;
+    margin:0 0 6px;
+    font-size:16px;
+  }
+  .data-table{
+    width:100%;
+    border-collapse:collapse;
+    margin:6px 0 10px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:14.5px;
+  }
+  .data-table th,.data-table td{
+    text-align:left;
+    padding:11px 12px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  .data-table th{
+    color:var(--muted);
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    width:42%;
+  }
+  .data-table td strong{color:var(--accent);}
+  blockquote{
+    margin:22px 0;
+    padding:18px 24px;
+    border-left:4px solid var(--accent);
+    background:#fbf6ee;
+    border-radius:0 10px 10px 0;
+    font-style:italic;
+    font-size:18px;
+    line-height:1.75;
+  }
+  blockquote cite{
+    display:block;
+    margin-top:10px;
+    font-style:normal;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:12.5px;
+    color:var(--muted);
+    letter-spacing:.04em;
+  }
+  .insight{
+    background:#f8f3e9;
+    border-radius:12px;
+    padding:18px 22px;
+    margin-top:8px;
+  }
+  .insight p:last-child{margin-bottom:0;}
+  .listen{
+    margin-top:26px;
+    padding-top:18px;
+    border-top:1px dashed var(--line);
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:13.5px;
+  }
+  .listen a{color:var(--accent);text-decoration:none;border-bottom:1px solid #e3c9a8;}
+  .listen a:hover{border-bottom-color:var(--accent);}
+  .quiet-note{
+    color:var(--muted);
+    font-size:15.5px;
+  }
+  .last-eps{
+    margin:10px 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .last-eps li{
+    padding:11px 0;
+    border-bottom:1px solid var(--line);
+    font-size:16px;
+  }
+  .last-eps li:last-child{border-bottom:none;}
+  .last-eps .d{
+    display:block;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:.04em;
+    margin-top:2px;
+  }
+  footer{
+    margin-top:50px;
+    padding-top:26px;
+    border-top:1px solid var(--line);
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.9;
+  }
+  @media (max-width:600px){
+    .wrap{padding:34px 16px 60px;}
+    h1{font-size:29px;}
+    section.pod{padding:24px 20px;}
+    .ep-title{font-size:22px;}
+    .pod-head{flex-direction:column;gap:10px;}
+    blockquote{font-size:16.5px;padding:14px 18px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker">Mindset Podcasts · Daily Deep Scan</div>
+    <h1>思維播客日報</h1>
+    <div class="meta">2026 年 12 月 6 日（星期日） · 生成時間 2026-12-06 09:53 UTC · 6 個節目全掃描</div>
+  </header>
+
+  <div class="summary">
+    <div class="stat"><div class="num">6</div><div class="lbl">掃描節目</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">新集數</div></div>
+    <div class="stat"><div class="num">6</div><div class="lbl">無新更新</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">失敗來源</div></div>
+  </div>
+
+  <p class="intro">今日六個 feed 全部冇新集——唔係掃描失敗，係真係靜。昨日（12/5）的報告已經覆蓋 All-In 的 Jensen／Buffett 一集同 MFM 的 Mohnish Pabrai 一集，所以今日唔重複拆。今日真正值得你留意的一件事，係 <strong>Founders 已經 18 日冇更新</strong>，超出它近期 9–12 日的節奏；其餘五個都準時。下面每個節目列出最後已知劇集同下次應該幾時再望。</p>
+
+  <h2 style="font-size:22px;margin:10px 0 6px;">節奏觀察</h2>
+  <p class="quiet-note" style="margin-bottom:18px;">「近期間隔」＝ feed 內最近四次發佈之間的日數，由新到舊。</p>
+  <table class="data-table">
+    <tr><th>節目</th><th>最後更新</th><th>距今</th><th>近期間隔</th><th>判斷</th></tr>
+    <tr><td>Acquired</td><td>10-19</td><td>48 日</td><td>35 / 34 / 48</td><td>正常（月更）</td></tr>
+    <tr><td><strong>Founders</strong></td><td>11-17</td><td><strong>18 日</strong></td><td>12 / 9 / 12</td><td><strong>偏慢，值得留意</strong></td></tr>
+    <tr><td>All-In</td><td>12-05</td><td>1 日</td><td>10 / 3 / 3</td><td>正常（週更）</td></tr>
+    <tr><td>My First Million</td><td>12-04</td><td>1 日</td><td>1 / 1 / 5</td><td>正常（每週 2–3 集）</td></tr>
+    <tr><td>Knowledge Project</td><td>12-03</td><td>2 日</td><td>7 / 7 / 14</td><td>正常（逢週四）</td></tr>
+    <tr><td>Diary of a CEO</td><td>12-04</td><td>2 日</td><td>1 / 3 / 3</td><td>正常（每週約 3 集）</td></tr>
+  </table>
+
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Acquired</div>
+        <div class="pod-host">Host: Ben Gilbert &amp; David Rosenthal</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">Seinfeld</h2>
+    <div class="ep-sub">發佈 2026-10-19 04:00 UTC · 長度 3:50:20 · 距今 48 日</div>
+
+    <p class="quiet-note">Acquired 係月更節目，唔係脫更。對上三次間隔分別係 35、34、48 日——今次 48 日啱啱踩在上限，但仍在歷史範圍內（6 月 21 日 Disney 上集去 8 月 9 日下集，同樣係 49 日）。以佢哋一集動輒 3–4 小時、要讀完幾百頁資料的製作方式，呢個節奏正常。下次出新集大約在 12 月中至月底。</p>
+
+    <h3>最後已知劇集</h3>
+    <ul class="last-eps">
+      <li>Seinfeld<span class="d">2026-10-19 · 3:50:20</span></li>
+      <li>The Home Depot<span class="d">2026-09-14 · 3:35:02</span></li>
+      <li>Disney: The Renaissance and the Empire<span class="d">2026-08-10 · 4:32:56</span></li>
+      <li>The Walt Disney Company<span class="d">2026-06-22 · 4:31:29</span></li>
+    </ul>
+
+    <div class="listen">收聽／節目頁：<a href="https://www.acquired.fm/episodes">acquired.fm/episodes</a></div>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Founders</div>
+        <div class="pod-host">Host: David Senra</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">#440 The Most Inspiring Autobiography I've Ever Read: Born of This Land: Chung Ju-yung</h2>
+    <div class="ep-sub">發佈 2026-11-17 19:10 UTC · 長度 49:32 · 距今 18 日</div>
+
+    <p class="quiet-note">六個節目入面，Founders 係今日唯一「節奏明顯偏離」的一個。對上三次間隔係 12、9、12 日（大約每週兩集），今次已經 18 日，超出近期節奏約 50%。我今日重新 fetch 咗三次確認：feed 本身只去到 #440，唔係我方抓取失敗。可能係 David Senra 做資料搜集（佢每集要讀完主角的傳記同大量一手資料），亦可能係 feed 延遲。建議呢兩日再掃一次確認。</p>
+
+    <h3>最後已知劇集</h3>
+    <ul class="last-eps">
+      <li>#440 Born of This Land: Chung Ju-yung<span class="d">2026-11-17 · 49:32</span></li>
+      <li>#439 How Eiichiro Oda Works<span class="d">2026-11-04 · 32:30</span></li>
+      <li>#438 James Garfield's Extraordinary Rise<span class="d">2026-10-26 · 38:08</span></li>
+      <li>#437 The Tycoons: Carnegie, Rockefeller, Gould &amp; Morgan<span class="d">2026-10-13 · 54:11</span></li>
+    </ul>
+
+    <div class="listen">收聽／節目頁：<a href="https://www.founderspodcast.com/">founderspodcast.com</a></div>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">All-In with Chamath, Jason, Sacks &amp; Friedberg</div>
+        <div class="pod-host">Host: Chamath Palihapitiya · Jason Calacanis · David Sacks · David Friedberg</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">Jensen Grilled, Nvidia Under Fire, Encryption Panic, Warren Buffett's Legacy</h2>
+    <div class="ep-sub">發佈 2026-12-05 00:24 UTC · 長度 1:26:40 · 距 1 日</div>
+
+    <p class="quiet-note">昨日（12 月 5 日）的報告已經完整拆解呢集：Buffett 的制度遺產、Jensen Huang 的國會聽證、「AI 拆密碼學」三段。今日冇新集，唔重複。按近期節奏（11/24、11/20、11/17），下一集大約 12 月 12 日星期六。</p>
+
+    <h3>最後已知劇集</h3>
+    <ul class="last-eps">
+      <li>Jensen Grilled, Nvidia Under Fire, Encryption Panic, Warren Buffett's Legacy<span class="d">2026-12-05 · 1:26:40</span></li>
+      <li>CrowdStrike CEO: AI Cyberattack Wave, Hyperspeed Hacks, &amp; The Patching Problem<span class="d">2026-11-24 · 53:28</span></li>
+      <li>Anthropic Goes Public, Nvidia in Crisis, Markets Tank, Open Source Crackdown?<span class="d">2026-11-21 · 1:16:41</span></li>
+      <li>Databricks CEO: AGI Is Already Here<span class="d">2026-11-18 · 1:02:06</span></li>
+    </ul>
+
+    <div class="listen">收聽／節目頁：<a href="https://allin.com/">allin.com</a></div>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">My First Million</div>
+        <div class="pod-host">Host: Sam Parr &amp; Shaan Puri</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">The untold stories of Warren Buffett (told by his student) ft. Mohnish Pabrai</h2>
+    <div class="ep-sub">發佈 2026-12-04 11:00 UTC · 長度 1:23:38 · 距 1 日</div>
+
+    <p class="quiet-note">昨日報告已經用完整篇幅拆解呢集（Pabrai 講 Buffett 的個人作業系統）。MFM 每週 2–3 集，對上節奏係 12/02、11/30、11/25，下一集通常星期二，即 12 月 8 日。</p>
+
+    <h3>最後已知劇集</h3>
+    <ul class="last-eps">
+      <li>The untold stories of Warren Buffett (told by his student) ft. Mohnish Pabrai<span class="d">2026-12-04 · 1:23:38</span></li>
+      <li>6 businesses ideas I'd write a check for today<span class="d">2026-12-02 · 52:56</span></li>
+      <li>Andrew Wilkinson: "These are the business I want to own the next 10 years"<span class="d">2026-11-30 · 1:24:29</span></li>
+      <li>we need to talk about Jensen<span class="d">2026-11-25 · 51:42</span></li>
+    </ul>
+
+    <div class="listen">收聽／節目頁：<a href="https://www.mfmpod.com/episodes/">mfmpod.com/episodes</a></div>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Knowledge Project</div>
+        <div class="pod-host">Host: Shane Parrish</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">Ron Johnson: Building the Apple Store with Steve Jobs</h2>
+    <div class="ep-sub">發佈 2026-12-03 10:55 UTC · 長度：feed 未標示 · 距 2 日</div>
+
+    <p class="quiet-note">KP 係每週四更新，非常準時（11/26、11/19 都係星期四，只有 11/05 隔了兩週）。12 月 3 日呢集 Ron Johnson 值得留意：佢係 Apple Store 的建造者、後來做過 JCPenney CEO——一個「由零建零售體驗」再「在巨型組織裡改革失敗」的完整對照。長度 feed 冇標，KP 慣常 1.5–2 小時。下一集預計 12 月 10 日。</p>
+
+    <h3>最後已知劇集</h3>
+    <ul class="last-eps">
+      <li>Ron Johnson: Building the Apple Store with Steve Jobs<span class="d">2026-12-03 · 未標示</span></li>
+      <li>[Outliers] How to Persuade Like David Ogilvy<span class="d">2026-11-26 · 未標示</span></li>
+      <li>Bing Gordon: Learning From Bezos, Jobs, and Spielberg<span class="d">2026-11-19 · 未標示</span></li>
+      <li>Jon McNeill: How Elon Musk Makes Decisions<span class="d">2026-11-05 · 未標示</span></li>
+    </ul>
+
+    <div class="listen">收聽／節目頁：<a href="https://fs.blog/knowledge-project/">fs.blog/knowledge-project</a></div>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Diary of a CEO with Steven Bartlett</div>
+        <div class="pod-host">Host: Steven Bartlett</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">Most Replayed Moment: Emma Grede - My Hidden Advantage As A Self-Made Founder</h2>
+    <div class="ep-sub">發佈 2026-12-04 06:00 UTC · 長度 18:20 · 距 2 日</div>
+
+    <p class="quiet-note">要分清楚：12 月 4 日呢集係「Most Replayed Moment」精華重播，18 分鐘剪輯，唔係新訪談。最後一集全新訪談係 12 月 3 日「Are You Ready For The AI Financial Meltdown Coming In 2027?」（1:58:35）。DOAC 通常週一、週四出全新集，所以下一個真正的新內容大約 12 月 7 日（星期一）。</p>
+
+    <h3>最後已知劇集</h3>
+    <ul class="last-eps">
+      <li>Most Replayed Moment: Emma Grede (精華重播)<span class="d">2026-12-04 · 18:20</span></li>
+      <li>Are You Ready For The AI Financial Meltdown Coming In 2027?<span class="d">2026-12-03 · 1:58:35</span></li>
+      <li>He Turned Down $200 Million To Warn You: They Hid The 60-Page AI Report! — Nate Soares<span class="d">2026-11-30 · 2:03:16</span></li>
+      <li>Most Replayed Moment: The Parts of Success You Don't See — Tom Aspinall<span class="d">2026-11-27 · 21:42</span></li>
+    </ul>
+
+    <div class="listen">收聽／節目頁：<a href="https://thediaryofaceo.com/">thediaryofaceo.com</a></div>
+  </section>
+
+
+  <h2 style="font-size:22px;margin:44px 0 12px;">下一個值得開耳機的時點</h2>
+  <ul>
+    <li><strong>12 月 7 日（一）</strong> —— Diary of a CEO 全新訪談（週一慣例）。</li>
+    <li><strong>12 月 8 日（二）</strong> —— My First Million 下一集。</li>
+    <li><strong>12 月 10 日（四）</strong> —— Knowledge Project 下一集。</li>
+    <li><strong>12 月 12 日（六）</strong> —— All-In 每週圓桌。</li>
+    <li><strong>隨時</strong> —— Founders（已 18 日，可能今週內補上）；Acquired 月更，預期 12 月中至月底。</li>
+  </ul>
+
+  <footer>
+    資料來源：6 個官方 RSS feed 直接抓取（HTTP 200，共 2,997 條 entry），逐條 GUID 對比 state.json 內 2,000+ 條已掃記錄，新集數 0。<br>
+    Founders feed 已重覆抓取三次確認只到 #440，非抓取異常。<br>
+    生成時間：2026-12-06 09:53 UTC ｜ Scanner: mindset-podcasts/scanner ｜ Repo: github.com/JMOKSZ/mindset-podcasts
+  </footer>
+
+</div>
+</body>
+</html>
