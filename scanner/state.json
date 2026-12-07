@@ -1,5 +1,5 @@
 {
- "lastScan": "2026-12-06T09:53:00Z",
+ "lastScan": "2026-12-07T09:56:03Z",
  "scannedEpisodes": {
   "acquired": [
    "465fbb3b-6d71-49ed-a233-de82bc41b034",
@@ -220,7 +220,8 @@
    "242a738f9c0c4acf81edc6b22287a95c",
    "c42b01bab0f14dfc8ed136c3066bbffc",
    "0c20089b-5bd7-490f-bf8a-31361cf1a073",
-   "9c3ce276-af3c-49a3-9d45-94b784b9c6a5"
+   "9c3ce276-af3c-49a3-9d45-94b784b9c6a5",
+   "e64dae75-e910-4ac1-995d-d2766fcd27a2"
   ],
   "founders": [
    "003e4b4f-74ab-425b-b789-f4d16a7a94c0",
@@ -3058,7 +3059,8 @@
    "flightcast:01M83ZS5JCXBDPHD85G438F2NR",
    "flightcast:01M8ATTNEJNH9PEBAS9ZJASH81",
    "flightcast:01M87H5QX3WK0M1TQ5RXJB5502",
-   "flightcast:01M8YG2PP1DQSWETJ5HTGBDAZA"
+   "flightcast:01M8YG2PP1DQSWETJ5HTGBDAZA",
+   "flightcast:01M7SAGPTR0DJK5916F3AQRGZT"
   ]
  },
  "lastScanResult": {
