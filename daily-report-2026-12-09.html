@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思維播客日報 · 2026-12-09</title>
+<style>
+  :root{
+    --paper:#fdfaf6; --ink:#2b2620; --muted:#7a6f63; --line:#e8ddcf;
+    --accent:#b5651d; --accent-soft:#f6e9d8; --card:#fffdf9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Noto Serif SC","Songti SC","Times New Roman",serif;
+    line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:880px;margin:0 auto;padding:54px 26px 80px;}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:34px;}
+  .kicker{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  h1{font-size:38px;line-height:1.25;margin:0 0 14px;font-weight:700;letter-spacing:-.01em;}
+  .meta{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;
+    color:var(--muted);letter-spacing:.02em;}
+  .summary{background:linear-gradient(180deg,#fbf3e7 0%,#fdfaf6 100%);
+    border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:26px 0 30px;
+    display:flex;gap:30px;flex-wrap:wrap;}
+  .summary .stat{min-width:118px;}
+  .summary .num{font-size:30px;font-weight:700;color:var(--accent);line-height:1.1;font-family:Georgia,serif;}
+  .summary .lbl{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.08em;color:var(--muted);margin-top:4px;text-transform:uppercase;}
+  .intro{font-size:16px;color:var(--muted);margin:0 0 34px;
+    border-left:3px solid var(--accent-soft);padding:2px 0 2px 16px;}
+  table.next{width:100%;border-collapse:collapse;margin:8px 0 44px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14.5px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  table.next th{text-align:left;padding:12px 14px;background:#f7efe4;color:var(--accent);
+    font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;}
+  table.next td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;}
+  table.next td:last-child{color:var(--muted);}
+  section.pod{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:34px 34px 28px;margin-bottom:34px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.25);}
+  .pod-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px;}
+  .pod-name{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .pod-host{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);}
+  .badge{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;
+    white-space:nowrap;border:1px solid var(--accent-soft);color:var(--accent);background:var(--accent-soft);}
+  .badge.quiet{color:var(--muted);background:#f4efe7;border-color:#ece4d8;}
+  .ep-title{font-size:27px;line-height:1.38;margin:0 0 6px;font-weight:700;}
+  .ep-sub{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);margin-bottom:22px;}
+  .status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;
+    margin:0 0 26px;}
+  .status-grid > div{background:#faf5ec;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .status-grid .k{display:block;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .status-grid .v{display:block;font-size:14.5px;line-height:1.6;}
+  h3{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:30px 0 12px;}
+  h4{font-size:18.5px;margin:26px 0 8px;line-height:1.45;}
+  p{margin:0 0 15px;}
+  blockquote{margin:20px 0 24px;padding:16px 22px;background:#fbf6ee;
+    border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    font-size:19px;font-style:italic;line-height:1.7;}
+  blockquote cite{display:block;margin-top:10px;font-size:13px;font-style:normal;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--muted);}
+  .point{background:#fcf7f0;border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px 8px;margin:0 0 16px;}
+  .point .tagline{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+  .point h4{margin:6px 0 8px;}
+  .point .means{font-size:15px;color:var(--muted);border-top:1px dashed var(--line);
+    padding-top:10px;margin-top:4px;}
+  .point .means strong{color:var(--ink);}
+  table.tl{width:100%;border-collapse:collapse;margin:10px 0 16px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px;}
+  table.tl td{padding:7px 10px;border-bottom:1px dashed var(--line);vertical-align:top;}
+  table.tl td.t{color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;width:74px;}
+  table.tl tr:last-child td{border-bottom:none;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 8px;}
+  .grid2 .box{background:#faf5ec;border:1px solid var(--line);border-radius:10px;padding:14px 16px;}
+  .grid2 .box .n{font-size:26px;font-weight:700;color:var(--accent);line-height:1.15;}
+  .grid2 .box .d{font-size:13.5px;color:var(--muted);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.55;}
+  ul.ep-list{list-style:none;padding:0;margin:0 0 6px;font-size:15.5px;}
+  ul.ep-list li{padding:9px 0;border-bottom:1px dashed var(--line);line-height:1.6;}
+  ul.ep-list li:last-child{border-bottom:none;}
+  ul.ep-list .d{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    color:var(--muted);margin-right:10px;white-space:nowrap;}
+  .tag{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent-soft);background:var(--accent-soft);
+    padding:2px 7px;border-radius:999px;margin-left:6px;}
+  .verdict{background:#f7efe4;border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;margin:24px 0 0;}
+  .verdict .vt{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .src{margin:18px 0 0;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;}
+  .src a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft);}
+  footer{margin-top:20px;padding-top:26px;border-top:1px solid var(--line);
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;color:var(--muted);}
+  footer p{margin:0 0 8px;}
+  footer a{color:var(--accent);text-decoration:none;}
+  @media (max-width:640px){
+    .wrap{padding:34px 18px 60px;}
+    h1{font-size:28px;}
+    section.pod{padding:24px 20px 22px;}
+    .ep-title{font-size:22px;}
+    .summary{gap:18px;}
+    .grid2{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker">Mindset Podcast Daily Scan · 六個節目 · 為 James 而設</div>
+    <h1>一個新集：兩個拳王講嘅，其實係「達成之後」</h1>
+    <div class="meta">生成時間：2026-12-09 09:54 UTC · 掃描窗口：對上一次掃描 2026-12-08 09:58 UTC</div>
+  </header>
+
+  <div class="summary">
+    <div class="stat"><div class="num">6</div><div class="lbl">RSS Feed</div></div>
+    <div class="stat"><div class="num">1</div><div class="lbl">新集數</div></div>
+    <div class="stat"><div class="num">72:59</div><div class="lbl">新內容時長</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">靜音節目</div></div>
+  </div>
+
+  <p class="intro">六個 feed 全部抓取成功、零錯誤。今日只有一集新內容：Diary of a CEO 趁禮拜五 Cardiff 的 Fury vs Joshua 大戰前，把兩個人放在同一間房，錄了 73 分鐘。表面上這是拳賽宣傳，實際上是我近年聽過最直白的一份「目標達成之後怎麼辦」的一手口述材料——一個講自己登上珠峰之後精神崩潰，一個講自己一直把冠軍當「臨時座位」。下面把整集拆開，並交代另外五個節目為何靜音。</p>
+
+  <table class="next">
+    <thead><tr><th>節目</th><th>狀態</th><th>最後一集</th><th>下一集預計</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Diary of a CEO</strong></td><td>🟢 1 集新內容</td><td>2026-12-09（今日）</td><td>2026-12-11（週四）</td></tr>
+      <tr><td>Acquired</td><td>靜音</td><td>2026-12-06 LEGO</td><td>約 2027-01 上旬</td></tr>
+      <tr><td>Founders</td><td>靜音 · 已超期</td><td>2026-11-17 #440</td><td>隨時（已 22 日）</td></tr>
+      <tr><td>All-In</td><td>靜音</td><td>2026-12-05</td><td>2026-12-12（週六）</td></tr>
+      <tr><td>My First Million</td><td>靜音</td><td>2026-12-04 Pabrai</td><td>2026-12-10（週三）</td></tr>
+      <tr><td>The Knowledge Project</td><td>靜音</td><td>2026-12-03 Ron Johnson</td><td>2026-12-10（週四）</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============ DOAC ============ -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Diary of a CEO with Steven Bartlett</div>
+        <div class="pod-host">Host: Steven Bartlett</div>
+      </div>
+      <div class="badge">新集 · 深度拆解</div>
+    </div>
+
+    <h2 class="ep-title">Tyson Fury vs Anthony Joshua: Face to Face Before the Fight</h2>
+    <div class="ep-sub">發佈：2026-12-09 08:00 UTC · 長度 72 分 59 秒 · 嘉賓：Tyson Fury、Anthony Joshua</div>
+
+    <div class="status-grid">
+      <div><span class="k">主題</span><span class="v">目標、身份、創傷與對手</span></div>
+      <div><span class="k">類型</span><span class="v">一對二對談（非典型商業訪談）</span></div>
+      <div><span class="k">場景</span><span class="v">Cardiff 大戰前夕，週五開打</span></div>
+      <div><span class="k">推手</span><span class="v">HE Turki Alalshikh 促成；The Ring × Netflix 出品</span></div>
+    </div>
+
+    <h3>為什麼這一集值得你的時間</h3>
+    <p>如果只看標題，你會以為這是賽前嘴炮。不是。Steven Bartlett 這次問的其實是三個創業者、運動員、任何「曾經贏過」的人都要回答的問題：</p>
+    <p>（一）當你一生只有一個目標，達到之後你是誰？（二）你可不可以把情緒「存起來」，等退休再處理？（三）一段長達十六年的宿敵關係，究竟是消耗，還是資產？</p>
+    <p>Fury 和 Joshua 剛好是兩個極端樣本。Fury 是「從出生就被安排去打拳」的人——赢下 Klitschko 那一刻，他說自己整個人生意義被抽空，然後崩潰。Joshua 是「十八歲才第一次戴拳套」的人——他用「我只係坐喺熱凳上面」的心態保護自己，代價是他從來沒有真正拥有過那些榮耀。兩種防禦機制，兩種賬單。</p>
+
+    <h3>五個核心論點（逐一拆）</h3>
+
+    <div class="point">
+      <div class="tagline">論點 01 · 珠峰陷阱</div>
+      <h4>「達到你嘅珠穆朗瑪峰」本身可以係危險嘅事</h4>
+      <p>Fury 自小被塑造成拳手，打敗 Wladimir Klitschko（2015 年，德國杜塞爾多夫）是他「一生的執念」。節目的說法是：這個執念一旦完成，他賴以存在的目的感同時被抽走，直接觸發精神崩潰。之後幾年，他退出拳壇、體重暴漲、公開談抑鬱與成癮——那不是「贏完之後鬆懈」，而是目標與身份綁得太死，目標一消失，人就失去座標。</p>
+      <p class="means"><strong>對 James 的意思：</strong>創辦人賣掉公司之後的空心感，是同一個機制。如果你的自我價值 100% 掛在「把公司做到 X」上面，X 一達成，你就會同時失去方向感與解釋自己存在的語言。解法不是再找一個更大的 X，而是提早建立「與成就無關的身份」（關係、技藝、信仰、身體）。</p>
+    </div>
+
+    <div class="point">
+      <div class="tagline">論點 02 · 抽離陷阱</div>
+      <h4>Joshua 把冠軍當「臨時座位」，保護了自己，也凍結了自己</h4>
+      <p>Joshua 的說法很誠實：他一路都把冠軍身份看成一個「hot seat」——一個不屬於他、隨時要交還的位子。這樣想，光環退去時他不會崩。但同一個機制也讓他無法真正享受、無法把成就內化。這是一種高級的心理保險：保住了不受傷，也保住了不投入。</p>
+      <p class="means"><strong>對 James 的意思：</strong>「我隨時可以被取代」是很好的風險意識，但作為長期自我敘事，它會讓你一直用租客的心態住自己的房子。適度抽離用來抗壓，長期抽離會讓你贏完之後覺得「好似唔關我事」。</p>
+    </div>
+
+    <div class="point">
+      <div class="tagline">論點 03 · 情緒停車場</div>
+      <h4>Joshua 承認：傷痛同壓力，他打算「退休之後才處理」</h4>
+      <p>這是全集最重的一段。Joshua 直認自己拒絕在賽季中處理悲傷與壓力，打算全部「泊車」，等退休再算。Fury 的反應是過來人的警告：把痛楚壓住，你的腦袋會變成一支搖晃過的香檳——表面冇事，一開就爆。Fury 自己就是爆過一次的人，所以這段不是說教，是病歷。</p>
+      <p class="means"><strong>對 James 的意思：</strong>「等呢個 project 完咗先」是最貴的一句拖延。情緒唔會排隊，佢會計複利：先食睡眠，再食判斷力，最後食關係。真正可持續的高壓操作，不是無限延後處理，而是建立低成本的即時排放口（寫、講、運動、專業支援）。</p>
+    </div>
+
+    <div class="point">
+      <div class="tagline">論點 04 · 回歸的荒謬觸發點</div>
+      <h4>令 Fury 復出的，不是錢，是一段 2010 年的舊 sparring 片</h4>
+      <p>兩人十六年前在 Finchley 練拳房對練過，那段片後來在網上瘋傳。Fury 說，聽到 Joshua 2025 年身邊發生的悲劇，再看到那段舊片，令他想起生命有幾脆弱，直接促使他重返擂台。也就是說：一個「宣傳素材」，意外成為一個人重新站起來的扳機。</p>
+      <p class="means"><strong>對 James 的意思：</strong>你過去的低成本產出（舊文、舊片、舊 project）會在你不知道的時候變成別人的扳機，也可能變成你自己的。留下作品，比留下記憶可靠。</p>
+    </div>
+
+    <div class="point">
+      <div class="tagline">論點 05 · 藍圖與心理戰</div>
+      <h4>Fury 公開 19 石 7 磅的前腳 KO 計劃；Joshua 請來 Fury 前教練 Ben Davison</h4>
+      <p>Fury 把自己的體重與戰術講到出口：19 stone 7（約 273 磅／124 公斤），前腳推進、尋求早早收工。另一邊，Joshua 請了 Fury 的前教練 Ben Davison——這是本集最有趣的商業隱喻：你要破解一個人的欺騙，最直接的方法是把最了解他謊言結構的人買過來。知識轉移，比忠誠更值錢。</p>
+      <p class="means"><strong>對 James 的意思：</strong>招聘時，「喺對手陣營做過」的人帶來的不是忠誠，是 tacit knowledge——對手點開會、點講數、點隱瞞。這種知識的邊際價值，遠高於多一個人手。</p>
+    </div>
+
+    <h3>章節時間軸（可以跳住聽）</h3>
+    <table class="tl">
+      <tr><td class="t">00:00</td><td>開場：十幾年期待，終於面對面</td></tr>
+      <tr><td class="t">03:40</td><td>Fury 六歲時躲在衣櫃裡——童年的恐懼原點</td></tr>
+      <tr><td class="t">06:03</td><td>訓練作為 Fury 的抗抑鬱藥</td></tr>
+      <tr><td class="t">08:44</td><td>Joshua：打拳之前，他差點入獄</td></tr>
+      <tr><td class="t">12:27</td><td>1 磅重的早產嬰兒，被命名為 Mike Tyson</td></tr>
+      <tr><td class="t">14:07</td><td>「講到成真」：兩條完全不同的重量級冠軍路</td></tr>
+      <tr><td class="t">18:15</td><td>Joshua 的悲劇，如何令 Fury 決定復出</td></tr>
+      <tr><td class="t">20:31</td><td><strong>Fury 警告 Joshua 不要壓抑創傷（香檳比喻）</strong></td></tr>
+      <tr><td class="t">23:06</td><td>十六年前 Finchley 的那次對練</td></tr>
+      <tr><td class="t">26:53</td><td><strong>「我為打敗 Klitschko 可以去死」——珠峰之後的空洞</strong></td></tr>
+      <tr><td class="t">29:38</td><td>這場比賽是否只為錢</td></tr>
+      <tr><td class="t">32:00</td><td>Joshua 講名氣與「金童」壓力</td></tr>
+      <tr><td class="t">36:06</td><td>兩人之間到底有冇真仇恨</td></tr>
+      <tr><td class="t">38:48</td><td>Fury 求神讓他回到拳壇的那一刻</td></tr>
+      <tr><td class="t">43:05</td><td><strong>Fury 回憶被 Wilder 擊倒時的片段</strong></td></tr>
+      <tr><td class="t">45:21</td><td>Joshua 第二次輸給 Usyk 之後為何失控</td></tr>
+      <tr><td class="t">52:29</td><td>有冇人可以擊倒 Fury 並令他起唔返身</td></tr>
+      <tr><td class="t">56:27</td><td>致電 Turki Alalshikh——促成這場比賽的人</td></tr>
+      <tr><td class="t">1:04:22</td><td>如果這場比賽發生在 2017 年會怎樣</td></tr>
+      <tr><td class="t">1:05:42</td><td>Fury：反吉普賽種族歧視至今仍被接受</td></tr>
+      <tr><td class="t">1:06:34</td><td>週五誰贏？兩人的預測</td></tr>
+      <tr><td class="t">1:08:31</td><td>Joshua 換訓練營、Fury 的比賽體重</td></tr>
+      <tr><td class="t">1:11:21</td><td><strong>兩人各自寫給對方的一條問題</strong></td></tr>
+    </table>
+
+    <h3>關鍵數字</h3>
+    <div class="grid2">
+      <div class="box"><div class="n">19 st 7 lb</div><div class="d">Fury 自報比賽體重，約 273 磅 / 124 公斤——比他 2015 年擊敗 Klitschko 時重超過 20 磅，明顯是為「前腳壓迫、早早 KO」而增重。</div></div>
+      <div class="box"><div class="n">16 年</div><div class="d">由 2010 年 Finchley 對練到 2026 年正式交手。一段宿敵關係的複利，長過大部分公司的生命周期。</div></div>
+      <div class="box"><div class="n">3 年</div><div class="d">Joshua 18 歲才戴拳套，3 年後（2012 倫敦）拿奧運金牌。極端晚起步 + 極端壓縮成長。</div></div>
+      <div class="box"><div class="n">72:59</div><div class="d">全集長度，但真正有結構的內容在 03:40–1:11:21；前後是廣告與宣傳。</div></div>
+    </div>
+
+    <h3>原文引用</h3>
+    <blockquote>
+      “Tyson reveals how achieving his lifelong obsession of beating Wladimir Klitschko stripped away his purpose and triggered a mental breakdown.”
+      <cite>官方 show notes · 論點一（珠峰陷阱）</cite>
+    </blockquote>
+    <blockquote>
+      “Tyson warns from firsthand experience that bottling up pain turns your mind into a shaken champagne bottle waiting to explode.”
+      <cite>官方 show notes · 論點三（情緒停車場）</cite>
+    </blockquote>
+    <blockquote>
+      “Anthony opens up about viewing his championship run as a temporary ‘hot seat’ in order to shield his identity once the glory and fame faded.”
+      <cite>官方 show notes · 論點二（抽離陷阱）</cite>
+    </blockquote>
+
+    <h3>批判性閱讀：呢集要打幾多折</h3>
+    <p>要老實講：這是一集宣傳品。兩人禮拜五在 Cardiff 開打，這場對談本身就是 PPV 的前置內容，The Ring 與 Netflix 是出品方，Turki Alalshikh 是促成者。所有「坦誠」都在一個個安全的話題框架內發生：童年、抑鬱、對手尊重——不會碰合約、不會碰推廣權糾紛（場外 Eddie Hearn 與 TKO 的製作權爭議，這集完全沒有提及）。</p>
+    <p>另外，DOAC 的訪談風格是共情式、非對抗式，Steven 不會追問。所以你要把它當成「兩個當事人的自述」，而不是「經過核實的傳記」。Fury 講自己「為 Klitschko 可以去死」，這是他的主觀真實，不是臨床診斷。聽的時候，把事實層（年份、體重、教練人選、賽程）與敘事層（意義、創傷、救贖）分開。</p>
+    <p>還有一點值得留意：Joshua 的「2025 年悲劇」在全集被當成一個情緒支點，但 show notes 沒有交代細節，節目中也只是點到即止。這既是尊重，也是敘事策略——一個未完全展開的傷口，比一個講清楚的傷口更有張力。</p>
+
+    <h3>如果你只有 20 分鐘</h3>
+    <p>聽這四段就夠：<strong>20:31</strong>（香檳比喻，全集最鋒利）、<strong>26:53</strong>（珠峰之後的空洞）、<strong>43:05</strong>（Wilder 擊倒回憶，講恐懼與身體記憶）、<strong>1:11:21</strong>（兩人互寫一條問題——這是全集唯一無法綵排的部分，通常最真）。</p>
+
+    <div class="verdict">
+      <div class="vt">值唔值得聽 · 給 James 的判斷</div>
+      <p style="margin:0;">值得，但要帶住「這是宣傳品」的意識去聽。它不是商業課，卻精準命中兩個你會遇到的題目：<strong>目標達成後的身份真空</strong>，以及<strong>把情緒延期處理的代價</strong>。如果你正在做一個「完成後就點算」的長項目，聽 20:31 與 26:53 兩段，比聽任何 productivity 內容都直接。</p>
+    </div>
+
+    <div class="src">來源：<a href="https://podcasts.apple.com/us/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644">Apple Podcasts · The Diary of a CEO</a> · RSS 原始 show notes（2026-12-09）</div>
+  </section>
+
+  <!-- ============ ACQUIRED ============ -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Acquired</div>
+        <div class="pod-host">Ben Gilbert &amp; David Rosenthal</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p style="margin-top:0;">最後一集發佈於 3 日前（12-06），是 4 小時 1 分的 <strong>LEGO</strong> 大長篇。以 Acquired 的節奏，這種旗艦集之後通常會休 3–6 週，下一集大概率落在 2027 年 1 月上旬。LEGO 那集如果你還未聽，它是近期最值得補的一集：家族控股、幾乎不上市、IP 授權與實體製造的極端案例。</p>
+    <ul class="ep-list">
+      <li><span class="d">12-06</span>LEGO <span class="tag">4h 01m</span></li>
+      <li><span class="d">10-18</span>Seinfeld <span class="tag">3h 50m</span></li>
+      <li><span class="d">09-13</span>The Home Depot <span class="tag">3h 35m</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ FOUNDERS ============ -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Founders</div>
+        <div class="pod-host">David Senra</div>
+      </div>
+      <div class="badge quiet">最近無更新 · 已超期</div>
+    </div>
+    <p style="margin-top:0;">已經 22 日冇更新。Founders 平日大約每 10–14 日一集，今次明顯落後，隨時會出。最新一集 #440 講韓國現代集團創辦人 <strong>Chung Ju-yung</strong> 的自傳《Born of This Land》——由赤貧、逃難、修車廠做到造船與汽車帝國，是 Senra 口中「讀過最勵志的自傳」。49 分鐘，適合通勤聽。</p>
+    <ul class="ep-list">
+      <li><span class="d">11-17</span>#440 Born of This Land: Chung Ju-yung <span class="tag">49m</span></li>
+      <li><span class="d">11-04</span>#439 How Eiichiro Oda Works <span class="tag">32m</span></li>
+      <li><span class="d">10-26</span>#438 James Garfield's Extraordinary Rise <span class="tag">38m</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ ALL-IN ============ -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">All-In with Chamath, Jason, Sacks &amp; Friedberg</div>
+        <div class="pod-host">Chamath Palihapitiya · Jason Calacanis · David Sacks · David Friedberg</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p style="margin-top:0;">12-05 那集 1 小時 26 分，題目是 <strong>Jensen Grilled, Nvidia Under Fire, Encryption Panic, Warren Buffett's Legacy</strong>——四條線：Nvidia 的增長質疑、加密與監管恐慌、巴菲特退場後的形象定調。All-In 通常週六出，下一集預計 12-12。</p>
+    <ul class="ep-list">
+      <li><span class="d">12-05</span>Jensen Grilled, Nvidia Under Fire, Encryption Panic <span class="tag">1h 26m</span></li>
+      <li><span class="d">11-24</span>CrowdStrike CEO: AI Cyberattack Wave <span class="tag">53m</span></li>
+      <li><span class="d">11-20</span>Anthropic Goes Public, Nvidia in Crisis <span class="tag">1h 16m</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ MFM ============ -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">My First Million</div>
+        <div class="pod-host">Sam Parr &amp; Shaan Puri</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p style="margin-top:0;">12-04 的 <strong>Mohnish Pabrai 講 Warren Buffett 不為人知的故事</strong>（1 小時 23 分）仍然是本週最實用的一集——Pabrai 是 Buffett 的學生兼午餐拍賣常客，講的是「Buffett 如何思考」而非「Buffett 買了什麼」。MFM 固定週三出，下一集預計明日 12-10。</p>
+    <ul class="ep-list">
+      <li><span class="d">12-04</span>The untold stories of Warren Buffett ft. Mohnish Pabrai <span class="tag">1h 23m</span></li>
+      <li><span class="d">12-02</span>6 businesses ideas I'd write a check for today <span class="tag">53m</span></li>
+      <li><span class="d">11-30</span>Andrew Wilkinson: businesses I want to own <span class="tag">1h 24m</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ KP ============ -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Knowledge Project</div>
+        <div class="pod-host">Shane Parrish</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p style="margin-top:0;">12-03 的 <strong>Ron Johnson：與 Steve Jobs 一起建造 Apple Store</strong>，是近期最「商業實戰」的一集——由 Target 到 Apple 到 JCPenney 的成與敗，講零售體驗如何被設計出來。KP 逢週四更新，下一集預計明日 12-10。</p>
+    <ul class="ep-list">
+      <li><span class="d">12-03</span>Ron Johnson: Building the Apple Store with Steve Jobs</li>
+      <li><span class="d">11-26</span>[Outliers] How to Persuade Like David Ogilvy</li>
+      <li><span class="d">11-19</span>Bing Gordon: Learning From Bezos, Jobs, and Spielberg</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>掃描方式：直接抓取六個 RSS feed，以 episode GUID 對比 <code>scanner/state.json</code> 的已掃記錄。今日 6/6 feed 成功，0 錯誤；新集數 1 集，已寫入 state。</p>
+    <p>報告產生：2026-12-09 09:54 UTC · 下一次掃描：2026-12-10 09:54 UTC</p>
+    <p><a href="https://jmoksz.github.io/mindset-podcasts/">jmoksz.github.io/mindset-podcasts</a> · 歷史報告在 repo 根目錄</p>
+  </footer>
+
+</div>
+</body>
+</html>
