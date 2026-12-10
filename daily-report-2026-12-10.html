@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思維播客日報 · 2026-12-10</title>
+<style>
+  :root{
+    --paper:#fdfaf6; --ink:#2b2620; --muted:#7a6f63; --line:#e8ddcf;
+    --accent:#b5651d; --accent-soft:#f6e9d8; --card:#fffdf9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Noto Serif SC","Songti SC","Times New Roman",serif;
+    line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:880px;margin:0 auto;padding:54px 26px 80px;}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:34px;}
+  .kicker{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  h1{font-size:37px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:-.01em;}
+  .meta{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;
+    color:var(--muted);letter-spacing:.02em;}
+  .summary{background:linear-gradient(180deg,#fbf3e7 0%,#fdfaf6 100%);
+    border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:26px 0 30px;
+    display:flex;gap:30px;flex-wrap:wrap;}
+  .summary .stat{min-width:118px;}
+  .summary .num{font-size:30px;font-weight:700;color:var(--accent);line-height:1.1;font-family:Georgia,serif;}
+  .summary .lbl{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.08em;color:var(--muted);margin-top:4px;text-transform:uppercase;}
+  .intro{font-size:16px;color:var(--muted);margin:0 0 34px;
+    border-left:3px solid var(--accent-soft);padding:2px 0 2px 16px;}
+  section.pod{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:34px 34px 28px;margin-bottom:34px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.25);}
+  .pod-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px;}
+  .pod-name{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .pod-host{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);}
+  .badge{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;
+    white-space:nowrap;border:1px solid var(--accent-soft);color:var(--accent);background:var(--accent-soft);}
+  .badge.quiet{color:var(--muted);background:#f4efe7;border-color:#ece4d8;}
+  .ep-title{font-size:27px;line-height:1.38;margin:0 0 6px;font-weight:700;}
+  .ep-sub{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);margin-bottom:22px;}
+  .one-line{background:#fbf6ee;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:14px 18px;margin:0 0 22px;font-size:16.5px;line-height:1.75;}
+  .quiet-note{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);background:#f7f2ea;border:1px solid var(--line);border-radius:10px;
+    padding:12px 15px;margin:0 0 24px;line-height:1.65;}
+  .status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;
+    margin:0 0 26px;}
+  .status-grid > div{background:#faf5ec;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .status-grid .k{display:block;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .status-grid .v{display:block;font-size:14.5px;line-height:1.6;}
+  h3{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:30px 0 12px;}
+  h4{font-size:18.5px;margin:26px 0 8px;line-height:1.45;}
+  p{margin:0 0 15px;}
+  blockquote{margin:20px 0 24px;padding:16px 22px;background:#fbf6ee;
+    border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    font-size:19px;font-style:italic;line-height:1.7;}
+  blockquote cite{display:block;margin-top:10px;font-size:13px;font-style:normal;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--muted);}
+  .point{background:#fcf7f0;border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px 8px;margin:0 0 16px;}
+  .point .tagline{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+  .point h4{margin:6px 0 8px;}
+  .point .means{font-size:15px;color:var(--muted);border-top:1px dashed var(--line);
+    padding-top:10px;margin-top:4px;}
+  .point .means strong{color:var(--ink);}
+  table.tl{width:100%;border-collapse:collapse;margin:10px 0 16px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px;}
+  table.tl td{padding:8px 10px;border-bottom:1px dashed var(--line);vertical-align:top;}
+  table.tl td.t{color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;width:76px;}
+  table.tl tr:last-child td{border-bottom:none;}
+  table.data-table{width:100%;border-collapse:collapse;margin:18px 0 22px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px;
+    background:#fdf9f3;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  table.data-table th{text-align:left;padding:10px 12px;background:#f7efe4;color:var(--accent);
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  table.data-table td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;}
+  table.data-table td:first-child{white-space:nowrap;color:var(--muted);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 8px;}
+  .grid2 .box{background:#faf5ec;border:1px solid var(--line);border-radius:10px;padding:14px 16px;}
+  .grid2 .box .n{font-size:26px;font-weight:700;color:var(--accent);line-height:1.15;}
+  .grid2 .box .d{font-size:13.5px;color:var(--muted);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.55;}
+  ul.ep-list{list-style:none;padding:0;margin:0 0 6px;font-size:15.5px;}
+  ul.ep-list li{padding:9px 0;border-bottom:1px dashed var(--line);line-height:1.6;}
+  ul.ep-list li:last-child{border-bottom:none;}
+  ul.ep-list .d{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    color:var(--muted);margin-right:10px;white-space:nowrap;}
+  ul.check{list-style:none;padding:0;margin:6px 0 18px;}
+  ul.check li{padding:10px 0 10px 30px;border-bottom:1px dashed var(--line);position:relative;line-height:1.7;}
+  ul.check li:last-child{border-bottom:none;}
+  ul.check li:before{content:"□";position:absolute;left:4px;color:var(--accent);font-size:16px;}
+  .tag{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--accent);
+    border:1px solid var(--accent-soft);background:var(--accent-soft);
+    padding:2px 7px;border-radius:999px;margin-left:6px;}
+  .verdict{background:#f7efe4;border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;margin:24px 0 0;}
+  .verdict .vt{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .src{margin:18px 0 0;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;}
+  .src a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft);}
+  footer{margin-top:20px;padding-top:26px;border-top:1px solid var(--line);
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;color:var(--muted);}
+  footer p{margin:0 0 8px;}
+  footer a{color:var(--accent);text-decoration:none;}
+  @media (max-width:640px){
+    .wrap{padding:34px 18px 60px;}
+    h1{font-size:28px;}
+    section.pod{padding:24px 20px 22px;}
+    .ep-title{font-size:22px;}
+    .summary{gap:18px;}
+    .grid2{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker">Mindset Podcast Daily Scan · 六個節目 · 為 James 而設</div>
+    <h1>兩集新節目：一個講「護城河」，一個講「樂趣點樣變現」</h1>
+    <div class="meta">2026-12-10（星期四）· 報告產生 09:54 UTC / 17:54 HKT · 6 個 feed 全部成功</div>
+  </header>
+
+  <div class="summary">
+    <div class="stat"><div class="num">6/6</div><div class="lbl">Feed 成功</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl">新集數</div></div>
+    <div class="stat"><div class="num">45′</div><div class="lbl">Founders 特輯</div></div>
+    <div class="stat"><div class="num">74′</div><div class="lbl">MFM 正集</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">失敗來源</div></div>
+  </div>
+
+  <p class="intro">今日兩個新集，表面上一個講死人、一個講玩具，底層其實係同一條問題：<strong>有啲優勢唔會出現在記分板上</strong>。Buffett 的特輯講的是護城河、聲譽、內在記分卡——全部都係二十年後才見到複利；MFM 講的是派對遊戲、月報、紀念品——全部都係「快樂」被包裝成可重複銷售的產品。兩集都值得聽，但用法唔同：Founders 嗰集係用嚟校準判斷，MFM 嗰集係用嚟搵生意。</p>
+
+  <!-- ================= FOUNDERS ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Founders</div>
+        <div class="pod-host">Host: David Senra</div>
+      </div>
+      <div class="badge">新集數</div>
+    </div>
+
+    <h2 class="ep-title">#441 The Mind of Warren Buffett</h2>
+    <div class="ep-sub">發佈：2026-12-10 00:14 UTC · 長度 45:30 · 類型：Buffett 原話精選編集（無新訪問）</div>
+
+    <div class="one-line">一句話：呢集唔係「講 Buffett」，而係把 Buffett 自己的句子按「決策次序」重新排列——由護城河、機會成本、聲譽，一路排到內在記分卡同感恩。45 分鐘，等於一份可以貼在牆上的 operating system。</div>
+
+    <div class="status-grid">
+      <div><span class="k">形式</span><span class="v">Senra 精選 Buffett 原話，按時間戳分段</span></div>
+      <div><span class="k">背景</span><span class="v">Buffett 2026-12-01 逝世（96 歲）後首集</span></div>
+      <div><span class="k">前集</span><span class="v">#440 Chung Ju-yung（11-17）</span></div>
+      <div><span class="k">適合</span><span class="v">想校準長期判斷、資本配置的人</span></div>
+    </div>
+
+    <p class="quiet-note"><strong>資料說明：</strong>官方 shownotes 就係一份帶時間戳的引文清單，冇逐字稿、冇嘉賓。以下引文全部照官方文字收錄（英文原文），時段對應節目；「分析」部分係我基於引文與 Buffett 公開言論的整理，唔當作節目原話。今集是新編集，唔係新訪問——如果你聽過 Senra 以前的 Buffett 系列，會有重疊，價值在於<strong>排序</strong>。</p>
+
+    <h3>一、0:00–6:42｜先護城河，後成長；先機會成本，後努力</h3>
+
+    <p>開場第一句就定調。Buffett 講的不是「如何增長」，而是「邊個目標有資格佔用我的資本」：</p>
+
+    <blockquote>
+      When short-term and long-term conflict, widening the moat must take precedence.
+      <cite>Warren Buffett · 0:00</cite>
+    </blockquote>
+
+    <p>護城河優先，意味着你願意為長期結構性優勢犧牲短期 EPS。這句放在 2026 年特別刺耳：AI 資本開支正在壓縮幾乎所有軟件公司的短期利潤率，管理層每一次財報會都被問「幾時見到回報」。Buffett 的答案幾十年前就寫好——如果那筆錢是在加寬護城河，短期數字難看是應該的。</p>
+
+    <p>第二句是整套系統的作業半徑。不是「有咩可以做」，而是「有咩比手上最好嘅事更好」：</p>
+
+    <blockquote>
+      If we've got one great thing to do more of, we are not interested in anything that is not better than that. That simplifies life a great deal.
+      <cite>4:35</cite>
+    </blockquote>
+
+    <p>這就是機會成本作為唯一真正資本的講法。大部分人用「時間表」管理人生，Buffett 用「替代方案」管理人生：任何新事物都要打贏現有最好的選項，否則不做。Senra 刻意把「Do not confuse activity with accomplishment」（4:54）放在下一句，因為兩者是同一個硬幣：<strong>忙碌係最容易偽裝成進步嘅東西</strong>。Berkshire 總部幾十年只得二十幾人，不是因為省錢，是因為每一個新增的人和會議都要證明自己比「唔做」更好。</p>
+
+    <p>然後是出手的節奏：</p>
+
+    <blockquote>
+      Big opportunities come infrequently. When it's raining gold, reach for a bucket, not a thimble.
+      <cite>6:25</cite>
+    </blockquote>
+
+    <p><strong>分析：</strong>這句常被誤讀成「要貪」。它其實是關於<strong>倉位</strong>：機會的頻率低，所以當它出現時，用桶不用頂針。配合上一句「一生只需幾個好決定」，整套節奏就清楚了——大部分時間不動，少數時間下重注。2008 年、2020 年 3 月，都是「落金雨」的窗口；問題是大多數人在那兩個時點忙着撲火，冇桶。</p>
+
+    <h3>二、6:42–11:25｜錢會麻醉理性；船比划槳重要</h3>
+
+    <blockquote>
+      Nothing sedates rationality like large doses of effortless money.
+      <cite>6:42</cite>
+    </blockquote>
+
+    <p>「Effortless money」——印鈔、估值膨脹、遺產、彩票、牛市裡的水漲船高。Buffett 的觀察是：容易得來的錢會讓人失去判斷力，因為它把「運氣」誤認成「能力」。這句對 2020–2026 這一代投資者幾乎是點名：當納指一年升四成，任何人都會覺得自己是天才。真正危險的不是虧錢，是<strong>在容易賺錢的年份養成了壞習慣</strong>。</p>
+
+    <p>接着是最務實的一句，也是全集最容易被低估的一句：</p>
+
+    <blockquote>
+      A good managerial record is far more a function of what business boat you get into than it is of how effectively you row.
+      <cite>8:25</cite>
+    </blockquote>
+
+    <p><strong>分析：</strong>這句直接否定「管理萬能論」。同一套划槳技術，放在結構性衰退的行業（報紙、百貨、傳統車廠）與結構性順風的行業（保險浮存金、鐵路、品牌消費品），結果差天共地。對 James 的實用含義：<strong>選賽道嘅時間，應該多過練管理技巧嘅時間</strong>；與其做一個在沉船上的優秀船長，不如做一個在順風船上的普通船長。這也解釋了 Buffett 為何自認「不是最好的管理者」——他花最多時間在選船上。</p>
+
+    <blockquote>
+      We've never succeeded in making a good deal with a bad person.
+      <cite>9:45</cite>
+    </blockquote>
+
+    <p>誠信不是道德說教，是交易成本：跟壞人做交易，你要花額外的時間審合約、防背叛、補救；即使條款贏了，關係也輸了。Buffett 的說法更狠——<strong>從來冇成功過</strong>。所以這是一條 hard rule，不是一個 risk factor。</p>
+
+    <p>最後是「所有權心態」的三段式測試：</p>
+
+    <blockquote>
+      Just run your business as if, number one, you own 100% of it. Number two, it is the only asset in the world that you and your family have or will ever have. And three, you can't sell it for at least a century.
+      <cite>11:25</cite>
+    </blockquote>
+
+    <p><strong>分析：</strong>三個條件分別殺死三種行為——(1) 擁有 100% 殺死「交數給董事會」的短期主義；(2) 唯一資產殺死「呢個 project 蝕錢無所謂」的資源浪費；(3) 一百年不可賣殺死所有財技式重組。任何決策過不到這三個問題，就不做。這是 Buffett 版的「亞馬遜 Day 1」。</p>
+
+    <h3>三、12:34–30:21｜聲譽、不對稱風險、避龍</h3>
+
+    <blockquote>
+      We can afford to lose money, even a lot of money, but we cannot afford to lose reputation, even a shred of reputation.
+      <cite>12:34</cite>
+    </blockquote>
+
+    <p>這句是 Buffett 對所有合伙人的公開承諾，也是 Berkshire 的風險框架：金錢損失可逆，聲譽損失不可逆。現代的對應物是 trust &amp; safety、創辦人言行、公關危機——一次足夠嚴重的聲譽事件，可以抹掉二十年複利。注意他用的是「a shred」——一丁點都嫌多，這是 binary 而不是 continuous 的風險觀。</p>
+
+    <blockquote>
+      I've never believed in risking what my family and friends have and need in order to pursue what they don't have and don't need.
+      <cite>17:15</cite>
+    </blockquote>
+
+    <p><strong>分析：</strong>這句是倉位管理的倫理版：風險的上限，不是「我能承受幾多」，而是「我有冇資格拿別人的必需品去賭自己的非必需品」。這跟很多創辦人「all-in 才是浪漫」的敘事完全相反。 Buffett 用保險浮存金投資，本質上是在用別人的錢——所以他對 downside 的要求比任何人都嚴。對 James： leverage 之前，先問「呢筆錢係邊個的必需品」。</p>
+
+    <blockquote>
+      We've done better by avoiding dragons than by slaying them.
+      <cite>27:46</cite>
+    </blockquote>
+
+    <p>這句是全集最反英雄的一句。矽谷文化獎勵「屠龍」——正面硬撼 incumbent、打價格戰、挑戰監管。Buffett 的紀錄卻是「避開」：不投科技（直到 Apple）、不投航空（直到破產重組後的低價）、不做敵意收購。避開不等於膽小，而是承認<strong>有些勝利嘅期望值，唔值得用生存概率去換</strong>。</p>
+
+    <blockquote>
+      We play offense while others scramble for survival.
+      <cite>30:21</cite>
+    </blockquote>
+
+    <p>這句解釋了「避龍」的另一面：當別人忙於求生，你保留彈藥，就可以進攻。2008 年 Berkshire 向 Goldman、GE 注資的條款，是金融史上有名的「趁火打劫」——但前提是它沒有在火場裡。現金在泡沫期是 drag，在危機期是 option。</p>
+
+    <h3>四、38:11–44:45｜內在記分卡、ABCs、與大理石罐</h3>
+
+    <p>最後十分鐘，話題由生意轉向人生。先講關係：</p>
+
+    <blockquote>
+      We have found splendid business relationships to be so rare and so enjoyable that we want to retain all that we develop.
+      <cite>38:11</cite>
+    </blockquote>
+
+    <p>然後是接班的條件——不是 IQ，不是資本配置能力，而是對抗組織衰敗的能力：</p>
+
+    <blockquote>
+      My successor will need one particular strength, the ability to fight off the ABCs of business decay, which are arrogance, bureaucracy, and complacency.
+      <cite>39:23</cite>
+    </blockquote>
+
+    <p><strong>分析：</strong>這三個字放在一起，是一個組織老化的完整病理：成功帶來傲慢（不再聽壞消息），傲慢帶來官僚（用流程代替判斷），官僚帶來自滿（以為地位永恆）。Buffett 用「fight off」而不是「avoid」，說明這不是入場前的篩選，而是持續的對抗——每一代管理層都要重新贏一次。</p>
+
+    <p>全集的真正高潮在 44 分：</p>
+
+    <blockquote>
+      The big question about how people behave is whether they've got an inner scorecard or an outer scorecard. It helps if you can be satisfied with an inner scorecard. I would say it's probably the single only way to have a happy life.
+      <cite>44:19</cite>
+    </blockquote>
+
+    <p>內在記分卡，就是用自己的標準評價自己；外在記分卡，就是用市場、媒體、同行、父母的標準。Buffett 說得極重：「probably the single only way to have a happy life」。這不是心靈雞湯，而是他幾十年決策的副產品——如果你每天都要向外界證明自己，你就不可能等到「落金雨」的那一天，因為你會忍不住在沒雨的時候也出手。</p>
+
+    <p>最後一句，是 Senra 揀來收尾的：</p>
+
+    <blockquote>
+      Imagine a jar containing eight billion marbles, each representing a human life, including your own. You're given one opportunity to put your marble back, shake the jar, and draw another at random. Whatever life you draw, you must live. Would you? If the answer is no, perhaps you have far more to be grateful for than you realize.
+      <cite>44:45</cite>
+    </blockquote>
+
+    <p><strong>分析：</strong>這個思想實驗的力量在於它把「感恩」變成一個可回答的機率問題：你願不願意用自己的一生，去換一個從八十億顆大理石裡隨機抽出來的人生？大部分人心裡的第一反應是「不換」——那麼你已經贏了一個你沒有意識到的彩票。Buffett 用它來對抗兩種情緒：嫉妒（別人的 marble 看起來更好）與自滿（以為自己理所當然）。</p>
+
+    <h3>如果只帶走五樣</h3>
+    <ul class="check">
+      <li><strong>用替代方案思考</strong>：任何新機會都要打贏「目前最好的事」，否則不做。</li>
+      <li><strong>選船先於划槳</strong>：行業結構的影響力，大於個人努力；換賽道比練技術回報更高。</li>
+      <li><strong>聲譽是 binary</strong>：錢可以蝕，聲譽一 shred 都不能蝕；談判前先看人。</li>
+      <li><strong>避龍不是膽小</strong>：保留生存概率，等別人忙於求生時才進攻。</li>
+      <li><strong>建立內在記分卡</strong>：否則你會在沒下雨的日子裡，把子彈打光。</li>
+    </ul>
+
+    <div class="verdict">
+      <div class="vt">值唔值得聽</div>
+      <p style="margin:0;">值得，但要當「複習」而不是「新知」。45 分鐘冇一句廢話，適合通勤聽一次、再喺做重大決定前翻聽 4:35 與 44:19 兩段。如果你從未接觸 Buffett 的原話，這是最好的入門；如果你已讀過股東信，這集嘅價值係 Senra 嘅<strong>編排</strong>——由外向（護城河、船）走到內向（記分卡、大理石），正好是一個人由「做事」走到「做人」的次序。</p>
+    </div>
+
+    <p class="src">來源：<a href="https://podcasts.apple.com/us/podcast/441-the-mind-of-warren-buffett/id1141877104?i=1000806667403">Apple Podcasts · Founders #441</a> · <a href="https://www.founderspodcast.com/">founderspodcast.com</a></p>
+  </section>
+
+  <!-- ================= MFM ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">My First Million</div>
+        <div class="pod-host">Sam Parr &amp; Shaan Puri</div>
+      </div>
+      <div class="badge">新集數</div>
+    </div>
+
+    <h2 class="ep-title">#890 We brought a business idea machine on the podcast</h2>
+    <div class="ep-sub">發佈：2026-12-09 11:49 UTC · 長度 74:15 · 嘉賓：Peter Levin（Hunch Studios / Relatable / The Funday Press）</div>
+
+    <div class="one-line">一句話：一個靠「派對遊戲」同「月報」賺錢的人，拆給你看——快樂不是產品的裝飾，快樂本身就是 distribution、定價權同護城河。</div>
+
+    <div class="status-grid">
+      <div><span class="k">嘉賓</span><span class="v">Peter Levin，遊戲／玩具創業者</span></div>
+      <div><span class="k">公司</span><span class="v">Hunch Studios、Relatable（What Do You Meme?）、The Funday Press</span></div>
+      <div><span class="k">形式</span><span class="v">訪談 + 五個生意 idea 即場拆解</span></div>
+      <div><span class="k">適合</span><span class="v">想做消費品、內容、訂閱制的人</span></div>
+    </div>
+
+    <p class="quiet-note"><strong>資料說明：</strong>MFM 官方 shownotes 只有章節時間表與連結，冇逐字稿。以下按官方章節重建討論內容；公司背景數字取自 Hunch Studios 官網（9 個原創遊戲、5,000+ 零售點、Card Games 類 #1 暢銷、4B+ 社交曝光）。凡屬我基於章節的推演，會標明「分析」；唔會虛構節目內的具體數字或對白。</p>
+
+    <h3>嘉賓係邊個：一個「把 fun 規模化」的人</h3>
+    <p>官方 shownotes 只給了三條連結，但三條連起來就係一份履歷：</p>
+    <ul>
+      <li><strong>Hunch Studios</strong>——派對遊戲公司，官網自述「we're in the business of fun and games」，品牌包括 INCOHEARENT、Put A Finger Down、First &amp; Last、Tell Me Without Telling Me、DECODABLES 等；自稱 9 個原創 title、5,000+ 間零售店、Card Games 類長期 #1、社交平台累計 4B+ 曝光。</li>
+      <li><strong>Relatable</strong>——What Do You Meme? 的母公司， meme 卡牌遊戲的代表。</li>
+      <li><strong>The Funday Press</strong>——一份月報（章節 17:25「The monthly newspaper」對應的就是它）。</li>
+    </ul>
+    <p>這三樣東西看似無關，其實是同一條能力：<strong>把「一群人聚在一起笑」這個場景，變成可印刷、可上架、可訂閱的產品</strong>。呢種能力在 AI 時代反而罕見——因為它要求你懂人類的社交儀式，而唔止懂軟件。</p>
+
+    <h3>一、00:00–13:05｜桌遊經濟學：一門「先付錢、後回收」的生意</h3>
+    <p>節目由最底層的單位經濟開始，而不是由「idea」開始，這個次序本身就係一堂課。桌遊／卡牌的成本結構，大致係：設計與美術 → 代工印製 → 海運與關稅 → 經銷商折扣 → 零售上架費／退貨 → 授權金（如果係 IP）。呢條鏈有兩個殘酷特徵：</p>
+    <ul>
+      <li><strong>現金流先出後入</strong>：你要在賣出之前幾個月付印廠、付船運；賣唔出，庫存就變成倉租。同 SaaS 的負現金流週期完全相反。</li>
+      <li><strong>Hit-driven</strong>：一隻爆款可以養活公司幾年，十隻唔爆的可以拖死它。所以這門生意的核心不是「設計一隻好遊戲」，而是「用低成本測試很多隻，然後把所有資源押在訊號最強的那一隻」。</li>
+    </ul>
+    <p><strong>分析：</strong>這解釋了為何 Hunch 這類公司會同時持有 9 個 title——不是因為貪心，而是因為 portfolio 是對抗 hit-driven 風險的唯一方法。這同 VC 的 power law 一樣：你不需要每隻都贏，你只需要一隻贏得夠大，同時確保其他隻唔會令你破產。</p>
+
+    <h3>二、13:05–17:25｜如何做一隻 breakout game</h3>
+    <p>章節叫「How to make a breakout game」，討論的其實是<strong>可拍性</strong>（filmability）：一隻遊戲能唔能在 15 秒短片裡被看懂、被模仿、被挑戰。派對遊戲的天然優勢是——它天生就是 content：規則簡單、反應真實、輸贏有戲劇性。</p>
+    <p>由此推出的設計原則（分析）：</p>
+    <ul>
+      <li><strong>30 秒講得完</strong>：如果要在 YouTube 教學 5 分鐘，就冇 viral 資格。</li>
+      <li><strong>觀眾唔玩都笑得</strong>：遊戲的「旁觀者體驗」和「參與者體驗」同樣重要，因為 TikTok 上大部分人係旁觀者。</li>
+      <li><strong>價格係 impulse buy</strong>：太低冇利潤，太高要考慮；禮品場景（birthday、holiday）係主要入口。</li>
+      <li><strong>零售 + 社交雙渠道</strong>：TikTok 製造需求，Target／Walmart 承接轉化；缺一不可。</li>
+    </ul>
+    <p>Hunch 官網講「4B+ social views」唔係虛榮指標，而係<strong>distribution asset</strong>：當你已經證明自己能在社交平台製造注意力，零售商就更願意給你貨架位。呢個係消費品公司最難買到的東西。</p>
+
+    <h3>三、17:25–24:35｜月報與「400 萬美元 side hustle」的單位經濟</h3>
+    <p>17:25 講「The monthly newspaper」，19:05 緊接「The economics of a $4M side hustle」——兩段相連，主題由「產品」轉到「訂閱制的現金流」。月報這類生意的結構係：</p>
+    <ul>
+      <li><strong>收入</strong>：訂閱費（年繳／月繳）+ 贊助／廣告 + 少量周边。</li>
+      <li><strong>成本</strong>：印刷（變動成本，同發行量成正比）、郵費（最容易被低估）、內容生產（固定成本）、獲客成本。</li>
+      <li><strong>關鍵變數</strong>：留存率。訂閱生意的 LTV 對 churn 極度敏感；月報的好處是「實體到達」天然提高開啟率與留存，壞處是印刷與郵費令邊際成本永遠大於零。</li>
+    </ul>
+    <p><strong>分析：</strong>一門 400 萬美元營收的 side hustle，通常不是靠「大市場」，而是靠<strong>窄眾 + 高頻 + 低競爭</strong>：一個被忽略的人群（例如小朋友、某種興趣社群）、一個固定的儀式（每月一次）、一個大公司不屑做的格式（實體報紙）。這三點合起來，就係 Buffett 講的「護城河」在小型生意裡的版本——不是技術專利，而是<strong>別人懶得做的麻煩</strong>。</p>
+
+    <h3>四、24:35–42:55｜五個 idea，五種 distribution 洞察</h3>
+    <p>這一段是全集的「idea machine」示範：不是天馬行空，而是由一個已存在的行為缺口，推出一門生意。逐個拆：</p>
+
+    <table class="data-table">
+      <tr><th>Idea</th><th>節目角度</th><th>分析：真正賣的是什麼</th></tr>
+      <tr>
+        <td>Toll / tax scam detector</td>
+        <td>收費站與稅務相關的「騙局偵測」</td>
+        <td>賣的是<strong>確定感</strong>。監管越複雜、罰款越痛，願意付錢避免錯誤的人越多；難點是信任與合規，一旦建立就係高轉換成本。</td>
+      </tr>
+      <tr>
+        <td>AARP for moms</td>
+        <td>為媽媽群體做一個「會員制 + 優惠 + 社群」</td>
+        <td>賣的是<strong>身份與歸屬</strong>。AARP 的模式（團體議價 + 資訊 + 倡議）可以複製到任何高凝聚力人群；媽媽群體的消費決策權與傳播力都極高。</td>
+      </tr>
+      <tr>
+        <td>Baby Bets</td>
+        <td>圍繞嬰兒／家庭的預測或禮品玩法</td>
+        <td>賣的是<strong>參與感</strong>。婚禮、寶寶派對本身就是「事件」；把賓客由旁觀者變成參與者，就有付費點（禮物、彩池、紀念品）。</td>
+      </tr>
+      <tr>
+        <td>Scholastic Book Fair, but for games</td>
+        <td>把學校書展模式搬到遊戲</td>
+        <td>賣的是<strong>渠道</strong>。學校書展是幾代人共同的記憶與購買儀式；「遊戲版」等於借用一個已存在的信任渠道，獲客成本極低。</td>
+      </tr>
+      <tr>
+        <td>Book singalong</td>
+        <td>把繪本變成可唱、可互動的體驗</td>
+        <td>賣的是<strong>親子共處時間</strong>。家長願意為「有質素的相處」付費；IP 可以延伸到音頻、現場活動、订阅。</td>
+      </tr>
+    </table>
+
+    <p>五個 idea 的共同結構：<strong>都唔係發明新行為，而是接管一個已存在的儀式</strong>（報稅、做媽媽、生仔、學校書展、說故事）。呢個就係「idea machine」的真正方法——唔係憑空想，而是問「邊個儀式已經每個月／每年發生，但仲用緊上世紀的產品？」</p>
+
+    <h3>五、51:20–1:02:05｜「Fun product, fun life?」與「SaaS 的未來是紀念品」</h3>
+    <p>51:20 的章節係一個反問：做有趣產品的人，係咪真的活得比較有趣？節目的角度（分析）大概係：<strong>樂趣不是福利，而是研發方法</strong>。如果你做的產品要求你不斷觀察「人幾時會笑、幾時會尷尬、幾時會想分享」，你就被迫保持對人性的敏感——這比任何市場研究都有效。相反，做「無聊但賺錢」的生意，容易令創辦人失去產品嗅覺。</p>
+    <p>55:20 的「The future of SaaS is souvenirs」係全集最值得記低的一句。它的邏輯是：當軟件功能被 AI 商品化、訂閱被無限拆分，<strong>差異化會由「功能」轉向「身份」</strong>。人們不再為工具付費，而是為「我係邊種人」付費——而身份需要實體錨點：一張海報、一件 tee、一本年刊、一個限量版。這就是「紀念品」：它不是產品的附件，而是<strong>訂閱關係的實體化</strong>。</p>
+    <p><strong>分析：</strong>呢個觀察同香港／亞洲市場特別相關——當軟件越來越難收費，品牌可以靠「社群 + 實體 + 年度活動」建立不可複製的體驗。Software 可以被複製，紀念品背後的回憶不可以。</p>
+
+    <h3>六、1:02:05｜「邊個行業值得有自己的 Super Bowl？」</h3>
+    <p>收尾的問題看似輕鬆，其實係問：<strong>邊個垂直領域的社群，夠大、夠狂熱、夠願意聚在一起，值得擁有自己的年度旗艦活動？</strong> Super Bowl 不是一場比賽，而是一個「全國同步的儀式」——廣告、派對、賭注、話題全部圍繞它。任何一個有身份認同的社群（健身、烹飪、投資、遊戲、某種工藝），理論上都可以有自己的「超級碗」。</p>
+    <p>這條問題的商業價值在於：<strong>年度活動係最強的護城河之一</strong>。你可以複製一個產品，但複製不了一個社群每年共同期待的週末。對 James 的啟發：如果你正在建立任何社群，問自己「我哋嘅年度儀式係咩？」——冇儀式，就冇記憶；冇記憶，就冇定價權。</p>
+
+    <h3>James 可以點用</h3>
+    <ul class="check">
+      <li><strong>用「儀式」搵 idea</strong>：列出你身邊每月／每年固定發生、但產品仍然老舊的場景（報稅、開學、換季、生日、節日）。</li>
+      <li><strong>用 portfolio 對抗 hit-driven</strong>：唔好把所有資源押在一個想法；用低成本測試多個，再把資源集中在訊號最強的一個。</li>
+      <li><strong>把 distribution 當產品的一部分</strong>：設計任何東西之前，先問「呢個東西拍成 15 秒會唔會有人想傳？」</li>
+      <li><strong>訂閱生意先算留存</strong>：唔好只算營收；印刷、郵費、churn 三者決定生死。</li>
+      <li><strong>為社群設計年度儀式</strong>：產品會被抄，儀式不會。</li>
+    </ul>
+
+    <div class="verdict">
+      <div class="vt">值唔值得聽</div>
+      <p style="margin:0;">值得——但唔係因為「五個 idea 好正」（大部分 idea 都要特定資源才做得到），而係因為它示範了一種<strong>由行為缺口倒推生意</strong>的方法。如果你做消費品、內容或社群，這集係 74 分鐘的實戰課；如果你只想搵一個可以立刻做的 side project，直接跳去 24:35–42:55 同 55:20 兩段。</p>
+    </div>
+
+    <p class="src">來源：<a href="https://mfmpod.com/podcast">mfmpod.com</a> · <a href="https://www.hunchstudios.com/">hunchstudios.com</a> · <a href="https://relatable.com/">relatable.com</a></p>
+  </section>
+
+  <!-- ================= ACQUIRED ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Acquired</div>
+        <div class="pod-host">Ben Gilbert &amp; David Rosenthal</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p style="margin-top:0;">12-06 的 <strong>LEGO</strong>（4 小時 01 分）仍然係最新一集，亦係今年最重磅的單集之一——由木工小店到全球品牌，講品牌、家族控股與 IP 授權的複利。已在 12-07 日報完整拆解，呢度唔重複。Acquired 通常隔週日出，下一集預計 12-20 前後。</p>
+    <ul class="ep-list">
+      <li><span class="d">12-06</span>LEGO <span class="tag">4h 01m</span></li>
+      <li><span class="d">10-18</span>Seinfeld <span class="tag">3h 50m</span></li>
+      <li><span class="d">09-13</span>The Home Depot <span class="tag">3h 35m</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= ALL-IN ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">All-In with Chamath, Jason, Sacks &amp; Friedberg</div>
+        <div class="pod-host">Chamath Palihapitiya · Jason Calacanis · David Sacks · David Friedberg</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p style="margin-top:0;">12-05 的 <strong>Jensen Grilled, Nvidia Under Fire, Encryption Panic, Warren Buffett's Legacy</strong>（1 小時 26 分）仍然係最新。四條線：Nvidia 的管治與出口管制、AI 對密碼學的衝擊、Buffett 的制度遺產。已在 12-05 日報逐段拆解。All-In 逢週六出，下一集預計 12-12。</p>
+    <ul class="ep-list">
+      <li><span class="d">12-05</span>Jensen Grilled, Nvidia Under Fire, Encryption Panic <span class="tag">1h 26m</span></li>
+      <li><span class="d">11-24</span>CrowdStrike CEO: AI Cyberattack Wave <span class="tag">53m</span></li>
+      <li><span class="d">11-20</span>Anthropic Goes Public, Nvidia in Crisis <span class="tag">1h 16m</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= KNOWLEDGE PROJECT ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Knowledge Project</div>
+        <div class="pod-host">Shane Parrish</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p style="margin-top:0;">12-03 的 <strong>Ron Johnson：與 Steve Jobs 一起建造 Apple Store</strong> 仍然係最新——由 Target 到 Apple 到 JCPenney，講零售體驗如何被設計、又點樣在 JCPenney 失敗。呢集係近期最實戰的零售課。KP 逢週四更新，<strong>下一集可能就係今日</strong>（12-10），明日掃描會捕捉。</p>
+    <ul class="ep-list">
+      <li><span class="d">12-03</span>Ron Johnson: Building the Apple Store with Steve Jobs</li>
+      <li><span class="d">11-26</span>[Outliers] How to Persuade Like David Ogilvy</li>
+      <li><span class="d">11-19</span>Bing Gordon: Learning From Bezos, Jobs, and Spielberg</li>
+    </ul>
+  </section>
+
+  <!-- ================= DOAC ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Diary of a CEO</div>
+        <div class="pod-host">Steven Bartlett</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p style="margin-top:0;">12-09 的 <strong>16 Years In The Making: The Fight That Nearly Didn't Happen — Tyson Fury &amp; Anthony Joshua</strong>（1 小時 13 分）已經在昨日日報完整拆解：兩位拳王面對面，講的不是比賽宣傳，而是「達成一切之後」的空虛與動機。DOAC 逢週一、四出，下一集預計 12-14。</p>
+    <ul class="ep-list">
+      <li><span class="d">12-09</span>16 Years In The Making: Fury &amp; Joshua face to face <span class="tag">1h 13m</span></li>
+      <li><span class="d">12-07</span>How to Make Your Own Luck: Tina Seelig <span class="tag">1h 49m</span></li>
+      <li><span class="d">12-04</span>Most Replayed: Emma Grede <span class="tag">18m</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>掃描方式：直接抓取六個 RSS feed，以 episode GUID 對比 <code>scanner/state.json</code> 的已掃記錄。今日 6/6 feed 成功，0 錯誤；新集數 2 集（Founders #441、MFM #890），已寫入 state。</p>
+    <p>報告產生：2026-12-10 09:54 UTC / 17:54 HKT · 下一次掃描：2026-12-11 09:54 UTC</p>
+    <p><a href="https://jmoksz.github.io/mindset-podcasts/">jmoksz.github.io/mindset-podcasts</a> · 歷史報告在 repo 根目錄</p>
+  </footer>
+
+</div>
+</body>
+</html>

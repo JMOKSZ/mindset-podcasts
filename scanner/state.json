@@ -1,5 +1,5 @@
 {
- "lastScan": "2026-12-09T09:54:00Z",
+ "lastScan": "2026-12-10T09:54:00Z",
  "scannedEpisodes": {
   "acquired": [
    "465fbb3b-6d71-49ed-a233-de82bc41b034",
@@ -688,7 +688,8 @@
    "333ce5c4-c75d-11f1-a31e-7bbfecdd098c",
    "ac362fae-d0e9-11f1-aaaa-bb1e5f76cf23",
    "8357e972-d884-11f1-b150-9b25a4fc0eeb",
-   "83254b94-e2ba-11f1-8025-df46a05ef2a3"
+   "83254b94-e2ba-11f1-8025-df46a05ef2a3",
+   "aca8ad64-f42e-11f1-9cb4-5f8e633a4afe"
   ],
   "all-in": [
    "688c4809-9cf4-4d77-b5d7-482ee43e7ccc",
@@ -2098,7 +2099,8 @@
    "55b0430c-e8c9-11f1-a4bb-5f13c1f36661",
    "ed3f0354-ecb9-11f1-a273-8ba9ef53acde",
    "49d16b78-ee47-11f1-b17e-77fb9131eda5",
-   "8f02a2ee-ef77-11f1-8d49-231411344393"
+   "8f02a2ee-ef77-11f1-8d49-231411344393",
+   "90f1396e-f3c6-11f1-aa4e-c39ea36e70b9"
   ],
   "knowledge-project": [
    "https://fs.blog/?post_type=podcast&p=81515",
