@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思維播客日報 · 2026-12-11</title>
+<style>
+  :root{
+    --paper:#fdfaf6; --ink:#2b2620; --muted:#7a6f63; --line:#e8ddcf;
+    --accent:#b5651d; --accent-soft:#f6e9d8; --card:#fffdf9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Noto Serif SC","Songti SC","Times New Roman",serif;
+    line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:880px;margin:0 auto;padding:54px 26px 80px;}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:34px;}
+  .kicker{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  h1{font-size:37px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:-.01em;}
+  .meta{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;
+    color:var(--muted);letter-spacing:.02em;}
+  .summary{background:linear-gradient(180deg,#fbf3e7 0%,#fdfaf6 100%);
+    border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:26px 0 30px;
+    display:flex;gap:30px;flex-wrap:wrap;}
+  .summary .stat{min-width:104px;}
+  .summary .num{font-size:30px;font-weight:700;color:var(--accent);line-height:1.1;font-family:Georgia,serif;}
+  .summary .lbl{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.08em;color:var(--muted);margin-top:4px;text-transform:uppercase;}
+  .intro{font-size:16px;color:var(--muted);margin:0 0 34px;
+    border-left:3px solid var(--accent-soft);padding:2px 0 2px 16px;}
+  section.pod{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:34px 34px 28px;margin-bottom:34px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.25);}
+  .pod-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px;}
+  .pod-name{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .pod-host{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);}
+  .badge{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;
+    white-space:nowrap;border:1px solid var(--accent-soft);color:var(--accent);background:var(--accent-soft);}
+  .badge.quiet{color:var(--muted);background:#f4efe7;border-color:#ece4d8;}
+  .ep-title{font-size:27px;line-height:1.38;margin:0 0 6px;font-weight:700;}
+  .ep-sub{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);margin-bottom:22px;}
+  .one-line{background:#fbf6ee;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:14px 18px;margin:0 0 22px;font-size:16.5px;line-height:1.75;}
+  .quiet-note{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);background:#f7f2ea;border:1px solid var(--line);border-radius:10px;
+    padding:12px 15px;margin:0 0 24px;line-height:1.65;}
+  .status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;
+    margin:0 0 26px;}
+  .status-grid > div{background:#faf5ec;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .status-grid .k{display:block;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .status-grid .v{display:block;font-size:14.5px;line-height:1.6;}
+  h3{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:30px 0 12px;}
+  h4{font-size:18.5px;margin:26px 0 8px;line-height:1.45;}
+  p{margin:0 0 15px;}
+  blockquote{margin:20px 0 24px;padding:16px 22px;background:#fbf6ee;
+    border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    font-size:19px;font-style:italic;line-height:1.7;}
+  blockquote cite{display:block;margin-top:10px;font-size:13px;font-style:normal;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--muted);}
+  .point{background:#fcf7f0;border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px 8px;margin:0 0 16px;}
+  .point .tagline{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+  .point h4{margin:6px 0 8px;}
+  .point .means{font-size:15px;color:var(--muted);border-top:1px dashed var(--line);
+    padding-top:10px;margin-top:4px;}
+  .point .means strong{color:var(--ink);}
+  table.tl{width:100%;border-collapse:collapse;margin:10px 0 16px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px;}
+  table.tl td{padding:8px 10px;border-bottom:1px dashed var(--line);vertical-align:top;}
+  table.tl td.t{color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;width:76px;}
+  table.tl tr:last-child td{border-bottom:none;}
+  table.data-table{width:100%;border-collapse:collapse;margin:18px 0 22px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px;
+    background:#fdf9f3;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  table.data-table th{text-align:left;padding:10px 12px;background:#f7efe4;color:var(--accent);
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  table.data-table td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;}
+  table.data-table td:first-child{white-space:nowrap;color:var(--muted);}
+  ul.ep-list{list-style:none;padding:0;margin:0 0 6px;font-size:15.5px;}
+  ul.ep-list li{padding:9px 0;border-bottom:1px dashed var(--line);line-height:1.6;}
+  ul.ep-list li:last-child{border-bottom:none;}
+  ul.ep-list .d{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    color:var(--muted);margin-right:10px;white-space:nowrap;}
+  ul.check{list-style:none;padding:0;margin:6px 0 18px;}
+  ul.check li{padding:10px 0 10px 30px;border-bottom:1px dashed var(--line);position:relative;line-height:1.7;}
+  ul.check li:last-child{border-bottom:none;}
+  ul.check li:before{content:"□";position:absolute;left:0;color:var(--accent);font-size:17px;}
+  .divider{text-align:center;color:var(--accent-soft);letter-spacing:.6em;margin:38px 0 30px;font-size:14px;}
+  footer{margin-top:46px;padding-top:22px;border-top:1px solid var(--line);
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);line-height:1.9;}
+  @media(max-width:640px){
+    .summary{gap:18px;} h1{font-size:29px;} section.pod{padding:24px 20px;}
+    blockquote{font-size:17px;} .wrap{padding:34px 18px 60px;}
+    table.data-table{font-size:12.5px;} .status-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker">Mindset Podcast Daily Scan · 六個節目 · 為 James 而設</div>
+    <h1>十九分鐘，講完一年裡最重要嘅一件事：點樣開始</h1>
+    <div class="meta">2026-12-11（星期五）· 報告產生 2026-12-11 09:53 UTC / 17:53 HKT · 6 個 feed 全部 HTTP 200</div>
+  </header>
+
+  <div class="summary">
+    <div class="stat"><div class="num">6/6</div><div class="lbl">Feed 成功</div></div>
+    <div class="stat"><div class="num">1</div><div class="lbl">新集數</div></div>
+    <div class="stat"><div class="num">19′</div><div class="lbl">本集長度</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">台靜默</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">失敗來源</div></div>
+  </div>
+
+  <p class="intro">今日六台只有 Diary of a CEO 開閘，而且開的是一集<strong>重播精選</strong>——把 2025 年 12 月 11 日那集 2 小時 11 分的 James Clear 訪問，剪成 19 分 20 秒的「最多人重播片段」。所以這不是一集新訪問，是新包裝的舊內容。但我要老實講：這 19 分鐘的密度，高過大部分號稱「新年規劃」的新集。它只講一條命題——<strong>你唔需要更多意志力，你需要更好嘅起始條件</strong>——然後用五個層次把它拆到可以即刻執行。年尾讀，時機剛好。</p>
+
+  <!-- ================= DOAC ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Diary of a CEO</div>
+        <div class="pod-host">Host: Steven Bartlett ｜ Guest: James Clear</div>
+      </div>
+      <div class="badge">新集數</div>
+    </div>
+
+    <h2 class="ep-title">Most Replayed Moment: How To Get Ahead Before The New Year Even Starts! James Clear</h2>
+    <div class="ep-sub">發佈：2026-12-11 06:00 UTC · 長度 19:20 · 類型：精選重播剪輯（母集 2025-12-11，2 小時 11 分）</div>
+
+    <div class="one-line">一句話：把「新年目標」這回事整個拆掉——贏家同輸家訂的是同一批目標，分別只在<em>系統</em>；而系統的成敗，九成取決於你有冇把「開始」設計到幾乎唔需要決定。</div>
+
+    <div class="status-grid">
+      <div><span class="k">形式</span><span class="v">Most Replayed Moment：跨章節精華剪輯</span></div>
+      <div><span class="k">母集</span><span class="v">2025-12-11「Discipline Expert: The Habit That Will Make Or Break Your Entire 2026」</span></div>
+      <div><span class="k">結構</span><span class="v">六個母集章節，按「條件 → 開始 → 系統 → 心態」重排</span></div>
+      <div><span class="k">適合</span><span class="v">年尾想重啟節奏、又唔想再靠意志力的人</span></div>
+    </div>
+
+    <p class="quiet-note"><strong>資料說明：</strong>本篇基於本集<strong>完整逐字稿</strong>（PodScripts 自動字幕，共 20 分鐘語音，已剔除頭尾廣告），所有引文皆為原話、時間戳對應音檔；自動字幕的語氣詞與斷句我做了最小限度整理，唔改語意。「分析」段落係我基於原話的推演，會明確標示。母集章節表來自官方 shownotes。<strong>注意：</strong>呢集係剪輯，唔係新訪問；如果你上次已聽母集，價值在於「排序」同「去除前後文後的濃度」。</p>
+
+    <h3>一、00:37–02:32｜你以為問題係「做唔到」，其實問題係「開始唔到」</h3>
+
+    <p>James Clear 由一個更具體的字講起：不是 persist（堅持），而是 <strong>out-persist</strong>——比對手撐得更久。而撐得久的前提，不是決心，是條件。</p>
+
+    <blockquote>
+      Create the conditions so that you can do this for long enough that things start compounding in your favor.
+      <cite>James Clear · 00:37</cite>
+    </blockquote>
+
+    <p>他問自己的問題，係整集的操作系統：</p>
+
+    <blockquote>
+      Am I creating the conditions for success?
+      <cite>01:21</cite>
+    </blockquote>
+
+    <p>然後是他自己的反面教材。兩年半前他狀態很好，之後有一年斷斷續續，「有時順利，有時唔得」。表面看是健身問題——但他說，健身根本不是問題：</p>
+
+    <blockquote>
+      On the surface, you look at it and you think I'm having trouble with the workouts… but that was actually not the problem. The problem was I wasn't creating the conditions for success.
+      <cite>01:21</cite>
+    </blockquote>
+
+    <p>解法很土：請一個教練，一星期四日、每朝 11 點上門。他坦白講，教練每次出現他都覺得麻煩——「我永遠都喺度做緊嘢，每次佢嚟到我都會有啲煩」——但正因為有人上門，他才會落到樓下做完；做完之後，每次都覺得「好在我有做」。</p>
+
+    <p><strong>分析：</strong>這個故事的殺傷力在於它反駁了「動機論」。他沒有變得更自律，他只是<strong>把決定權從未來的自己手上拿走</strong>，交畀一個 11 點會按門鐘的人。教練不是教技術的，教練是「起始條件」的實體化。同一個邏輯套在 James 身上：你需要的可能不是一個更強嘅決心，而是一個唔需要你決定嘅時間表、一個已經喺度等緊你嘅人、一個已經開好咗嘅文件。</p>
+
+    <p>他接着給出一個比例，我覺得係全集成個框架的鑰匙：</p>
+
+    <blockquote>
+      So much of it is about mastering the art of getting started. It's making it easy to start. Probably 70% of what's in Atomic Habits are different strategies and different ideas and different tools that help you get started.
+      <cite>02:32</cite>
+    </blockquote>
+
+    <p>換句話說：習慣科學裡七成的工具，都唔係教你「做得更好」，而係教你「更容易開始」。大部分人在優化那 30%（姿勢、課表、寫作技巧），卻從未處理那 70%（點樣令自己坐低、著鞋、開文件）。</p>
+
+    <h3>二、02:32–04:22｜五分鐘優勢：贏嘅人只是願意忍受五分鐘不方便</h3>
+
+    <p>他的教練有一朝早班，八個人報名，落雨、濕、凍——最後只來了兩個。James 聽完的反應，係全集最實用的一句洞察：</p>
+
+    <blockquote>
+      How little of an edge you need to gain an advantage. Really what we're talking about there is you just need to be okay with being inconvenienced or uncomfortable for like five to 10 minutes — getting dressed, getting through the rain, getting into your car, getting to the gym. The workout is the same that it's always been.
+      <cite>02:32–03:12</cite>
+    </blockquote>
+
+    <p>他補上一刀：</p>
+
+    <blockquote>
+      Everybody works out on the good days. But on the days when you feel stressed and tired, on the days when the weather's bad and it's kind of inconvenient, on the days when you don't really feel like it — can you show up? Even if it's in a small way.
+      <cite>03:12</cite>
+    </blockquote>
+
+    <p>然後是他掛在嘴邊的 mantra，我建議直接抄落備忘錄：</p>
+
+    <blockquote>
+      Reduce the scope, but stick to the schedule.
+      <cite>03:48</cite>
+    </blockquote>
+
+    <p>原本打算寫 30 分鐘，望錶只剩 15 分鐘——大部分人會話「今日唔夠時間」，然後乜都唔做。他的做法係：只做兩組深蹲就走。難看，但：</p>
+
+    <blockquote>
+      You didn't throw up a zero. And if you don't throw up a zero, you maintain the habit — and if you maintain the habit, all you need is time. So the bad days are more important than the good days in that sense.
+      <cite>04:22</cite>
+    </blockquote>
+
+    <p><strong>分析：</strong>「唔好擲零」係一條數學規則，唔係心靈雞湯。習慣的回報是複利，複利的死敵係中斷——一次歸零，你要由頭計。所以「縮小範圍但保持頻率」在數學上永遠優於「保持範圍但放棄頻率」。呢條規則對寫作、健身、見客、覆 email 全部通用：<strong>寧願做一個醜嘅 20%，都唔好做一個完美嘅 0%</strong>。</p>
+
+    <h3>三、05:00–06:48｜把「開始」變成環境的默認值</h3>
+
+    <p>Steven 問：有冇方法確保自己捱過那「頭五分鐘」？James 給的第一個工具：</p>
+
+    <blockquote>
+      Prime the environment to make the first action easy.
+      <cite>05:00</cite>
+    </blockquote>
+
+    <p>他自己的例子非常具體。寫作最大的摩擦不是寫，是「決定寫乜」——他會坐在那裡兩個鐘，只為咗揀今日寫邊個題目。於是他改了流程：今日收工前，先把<strong>第一句</strong>寫落 Google Doc，然後閂機走人。第二日返到嚟，第一句已經存在，他要做的只是接住寫，而唔係由零決定方向。另一個版本：把題目寫在便利貼，貼在鍵盤上——你要打字，就必須先撕走張紙巾，物理上強迫自己見到今日嘅題目。</p>
+
+    <p>延伸到讀者：有人前一晚把跑鞋同運動衫放床邊；有一位女士更直接——<strong>著住跑衫瞓覺</strong>，起身著鞋就出門。</p>
+
+    <p>他給的自我檢查問題，我覺得比任何 productivity app 都有用：</p>
+
+    <blockquote>
+      Walk into the rooms where you spend most of your time… and ask yourself: what is this space designed to encourage? What behaviors are easy here? What behaviors are obvious here? Are the good habits you say you want to build the path of least resistance?
+      <cite>06:48</cite>
+    </blockquote>
+
+    <p><strong>分析：</strong>注意問題的方向——唔係「我想喺呢度做乜」，而係「呢個空間而家鼓勵你做乜」。前者是意圖，後者是事實。大部分人的書桌設計成「鼓勵打開 laptop 睇通知」，然後奇怪自己點解讀唔到書。<strong>環境唔會服從你的意圖，只會放大你的默認值。</strong></p>
+
+    <h3>四、07:28–08:45｜兩分鐘規則，與 Mitch 的五分鐘監獄</h3>
+
+    <blockquote>
+      If there's one principle that is probably the single most important for building habits, it's: make it easy. Just scale it down. I refer to it sometimes as the two-minute rule.
+      <cite>07:28</cite>
+    </blockquote>
+
+    <p>換算方式很直接：一年讀 30 本書 → 變「讀一頁」；一星期做四日瑜伽 → 變「攞出瑜伽墊」。他承認大部分人會抗拒：「唔好當我傻，我真正嘅目標唔係攞張墊出嚟。」於是他講了 Mitch 的故事。</p>
+
+    <p>Mitch 去健身室，頭六個星期給自己一條古怪規則：<strong>唔准留超過五分鐘</strong>。落車、入去、做半個動作、返上車、返屋企。表面荒謬，實際上是：</p>
+
+    <blockquote>
+      He was mastering the art of showing up. He was becoming the type of person that went to the gym four days a week, even if it was only for five minutes.
+      <cite>08:05</cite>
+    </blockquote>
+
+    <p>然後是整段的核心命題：</p>
+
+    <blockquote>
+      A habit must be established before it can be improved. It has to become the standard in your life before you optimize and scale it up.
+      <cite>08:05</cite>
+    </blockquote>
+
+    <p>他引用 Ed Latimore 那句：</p>
+
+    <blockquote>
+      The heaviest weight at the gym is the front door.
+      <cite>Ed Latimore，James 引用 · 08:45</cite>
+    </blockquote>
+
+    <p><strong>分析：</strong>「先建立，後優化」是次序問題，而大部分人次序錯了。他們在習慣還未成為「標準」之前，就開始優化參數——課表要最優、工具要最好、時間要最perfect——結果係一個連「每週四次出現」都未做到的人，喺度研究 split routine。Mitch 的五分鐘規則，本質上係<strong>把門檻降到低過你的藉口</strong>：任何理由都大不過「只做五分鐘」。</p>
+
+    <h3>五、10:10–12:09｜目標 vs 系統：你唔會上升到目標嘅高度，你只會跌到系統嘅水平</h3>
+
+    <p>這是全集的骨幹，也是 James Clear 最被人引用的一段。他先把兩個詞釘死：</p>
+
+    <blockquote>
+      A goal is about the outcome that you want to achieve. A system is about the process for getting there… If there is ever a gap between your goal and your system, if there's ever a gap between your desired outcome and your daily habits, your daily habits will always win.
+      <cite>10:10</cite>
+    </blockquote>
+
+    <p>然後是那句我認為係整集的「一句總結」：</p>
+
+    <blockquote>
+      Your current habits are perfectly designed to deliver your current results.
+      <cite>10:52</cite>
+    </blockquote>
+
+    <p>他沒有停在這裡。他承認策略、運氣、隨機性都會影響結果，但補上一個邏輯上無可反駁的推論：</p>
+
+    <blockquote>
+      By definition, luck and randomness are not under your control — and your habits are. The only reasonable, rational approach in life is to focus on the pieces that are within your control.
+      <cite>11:32</cite>
+    </blockquote>
+
+    <p>所以他的結論不是「唔好訂目標」，而是目標只負責方向，之後要放上架：</p>
+
+    <blockquote>
+      Goals are best for people who care about winning once. Systems are best for people who care about winning repeatedly.
+      <cite>11:32</cite>
+    </blockquote>
+
+    <blockquote>
+      We don't rise to the level of our goals. We fall to the level of our systems.
+      <cite>12:09</cite>
+    </blockquote>
+
+    <p><strong>分析：</strong>這兩句合起來，其實是對「新年目標」工業的一記直拳。目標給你一個日期和一個數字，但唔會改變你星期二晚上八點做緊乜。而「贏一次」同「贏持續」的分野，正好對應兩種人：靠一次爆發的人（專案型）同靠節奏的人（複利型）。James 的說法是把目標降級為「方向盤」，把系統升級為「引擎」——方向盤一年轉一次就夠，引擎每日都要行。</p>
+
+    <h3>六、13:27–15:04｜給創業者的一條測試題：How do I want to spend my days?</h3>
+
+    <p>Steven 把話題拉到創業者：他見過最強的 founder，都唔係盯住目標，而係盯住 first principles 同系統。James 同意一部分係性格，但認為有問題可以強迫你諗清楚。第一條：</p>
+
+    <blockquote>
+      Can my current habits carry me to my desired future?
+      <cite>13:27</cite>
+    </blockquote>
+
+    <p>答案可以係「可以，你只需要耐心」，也可以係「唔可以，有啲嘢要改」。而他補上一句非常鋒利的話：</p>
+
+    <blockquote>
+      You're hoping for one outcome, but then you're following a different lifestyle. To want the outcome without the lifestyle is to torture yourself. And what really matters is not, do you want the result? Anybody would like the result if you just hand it to them. The question is, do you want the lifestyle?
+      <cite>13:55</cite>
+    </blockquote>
+
+    <p>然後是他自己每次考慮新項目前，最先問的問題：</p>
+
+    <blockquote>
+      The first question I ask is: how do I want to spend my days? So then you draw a box — and inside that box, how can we make the most money, reach the most people, make the biggest impact… but not outside of it.
+      <cite>13:55</cite>
+    </blockquote>
+
+    <p>他觀察到大部分人係反過來做：先問「點樣賺最多、觸及最多人、影響最大」，然後才發現自己根本唔想過那種日子。</p>
+
+    <p><strong>分析：</strong>這個「盒子」框架，其實是一條資本配置原則的個人版。大部分 founder 把「機會」當成目標，於是每個看起來更大的機會都可以把生活重寫一次；James 的做法是先鎖定「我願意接受的日子」，再在盒子內最大化。這樣做的好處不是道德上的，是<strong>可持續性</strong>上的：一條你唔想行十年的路，行三年就會用藉口離開，而那些藉口會看起來好合理（市場變了、家庭需要我）。</p>
+
+    <h3>七、15:04–16:42｜贏家同輸家訂同一批目標</h3>
+
+    <p>他用兩個例子把「目標無效」講到無法反駁：</p>
+
+    <blockquote>
+      You have 100 people apply for a job. Presumably, every candidate has the goal of getting the job. So the person who wins and the 99 people who lose — they have the same goals. You look at the Olympic Games: everybody who's competing has the goal of winning the gold. So the goal is not the thing that makes the difference.
+      <cite>15:04–15:19</cite>
+    </blockquote>
+
+    <p>然後是目標如何偷走當下的滿足：</p>
+
+    <blockquote>
+      There's some implicit promise internally that once I get to this goal, then I'll be happy… Once I get to a million dollars in revenue, then I'll be happy with the business. So you're constantly pushing happiness off to the next milestone.
+      <cite>15:37</cite>
+    </blockquote>
+
+    <h3>八、16:42–17:57｜橡樹寓言：可以同時滿足，同時生長</h3>
+
+    <p>Steven 問了一個很誠實的問題：唔滿足（dissatisfaction）係唔係驅動力的必要條件？James 的答案是整集最漂亮的比喻：</p>
+
+    <blockquote>
+      An acorn falls from a tree… becomes a seedling, then a sapling, and eventually grows into this mature oak tree. At no point in that process, when it was just an acorn, was it criticizing itself for not being a sapling… Nobody came over and was criticizing it: "I can't believe you're not a full grown tree yet." But it kept growing the whole time.
+      <cite>16:42–17:09</cite>
+    </blockquote>
+
+    <blockquote>
+      It was both perfect at each stage that it was at — nothing was wrong — and yet it continued to grow. And the reason is because that's just what an oak tree does. It is encoded for growth.
+      <cite>17:34</cite>
+    </blockquote>
+
+    <p>他的結論：如果把自己放在對的位置，就可以「both driven and satisfied」。Steven 的回應也值得記低——他話自己隨年紀增長，越來越接近這種狀態：清楚知道冇任何成就會令他更快樂，但同時仍然在爭取，而這確實感覺像一個矛盾。</p>
+
+    <p><strong>分析：</strong>這個比喻解決的是一個很實際的死結：如果你靠「唔滿足」推動自己，你會贏得成果，同時失去享受成果的能力；如果你靠「滿足」安慰自己，你會舒服，但停止生長。橡樹的解法是把「滿足」由<strong>結果的評價</strong>轉為<strong>狀態的描述</strong>——唔係「我而家夠好所以唔需要長」，而係「我而家完整，而生長係我嘅本性」。落到日常，就是：唔用「距離目標仲有幾遠」評價今日，用「今日有冇行到嗰條路」評價今日。</p>
+
+    <h3>九、18:19–19:22｜比較：窄用係老師，寬用係賊</h3>
+
+    <p>Steven 提到人係「comparison machine」——我們靠隔籬嗰件牛排判斷自己嗰件嘅價值。James 的回應，係全片最後一句金句，也是我最想你記住的一句：</p>
+
+    <blockquote>
+      If you compare small things — marketing strategies, squat form, writing style, the first sentence of each chapter — that can be really helpful. If you compare big things — marriage, net worth — it's just a recipe for ending up unhappy… Comparison is like the teacher of skills when it's applied narrowly, but it's the thief of joy when it's applied broadly.
+      <cite>18:19–19:22</cite>
+    </blockquote>
+
+    <p><strong>分析：</strong>這句把「比較」由道德問題（唔好同人比）變成<strong>解析度問題</strong>。比較的對象越具體、越接近可操作層面，資訊量越高、情緒傷害越低；比較的對象越宏大、越抽象，你見到的切片越少、推論越錯、痛苦越大。「比較 marketing strategy」會令你學到嘢；「比較 net worth」只會令你覺得自己輸。同一種心理機制，用在不同解析度，一個是工具，一個是刑具。</p>
+
+    <h3>十、原文時間軸（對應音檔）</h3>
+    <table class="tl">
+      <tr><td class="t">00:37</td><td>create the conditions to out-persist；複利需要時間，時間需要條件</td></tr>
+      <tr><td class="t">01:21</td><td>「Am I creating the conditions for success?」＋教練 11 點上門的故事</td></tr>
+      <tr><td class="t">02:32</td><td>70% 的 Atomic Habits 都係「令開始更容易」；落雨得兩個人返學</td></tr>
+      <tr><td class="t">03:12</td><td>五分鐘不方便；好日子人人都做，壞日子才分高下</td></tr>
+      <tr><td class="t">03:48</td><td>Reduce the scope, but stick to the schedule</td></tr>
+      <tr><td class="t">04:22</td><td>唔好擲零；維持習慣只需時間；壞日子比好日子重要</td></tr>
+      <tr><td class="t">05:00</td><td>Prime the environment；先寫第一句、便利貼貼鍵盤</td></tr>
+      <tr><td class="t">06:48</td><td>「呢個空間設計成鼓勵你做乜？」</td></tr>
+      <tr><td class="t">07:28</td><td>兩分鐘規則；一年 30 本 → 一頁</td></tr>
+      <tr><td class="t">08:05</td><td>Mitch 的五分鐘；習慣要先建立，後優化</td></tr>
+      <tr><td class="t">08:45</td><td>Ed Latimore：健身室最重嘅重量係大門</td></tr>
+      <tr><td class="t">10:10</td><td>目標 vs 系統；有落差時，日常習慣永遠贏</td></tr>
+      <tr><td class="t">10:52</td><td>你現有的習慣，完美地設計成產生你現在的結果</td></tr>
+      <tr><td class="t">11:32</td><td>贏一次 vs 贏持續；運氣不可控，習慣可控</td></tr>
+      <tr><td class="t">12:09</td><td>We fall to the level of our systems</td></tr>
+      <tr><td class="t">13:27</td><td>Can my current habits carry me to my desired future?</td></tr>
+      <tr><td class="t">13:55</td><td>要結果但唔要生活方式 = 折磨自己；「How do I want to spend my days?」盒子</td></tr>
+      <tr><td class="t">15:04</td><td>100 個求職者、奧運選手：贏家輸家同一批目標</td></tr>
+      <tr><td class="t">15:37</td><td>目標把快樂推去下一個里程碑</td></tr>
+      <tr><td class="t">16:42</td><td>橡果 → 橡樹：每一階段都完整，同時一直在長</td></tr>
+      <tr><td class="t">18:19</td><td>比較：窄用係技能嘅老師，寬用係快樂嘅賊</td></tr>
+      <tr><td class="t">19:22</td><td>回到母集宣傳（本集完）</td></tr>
+    </table>
+
+    <h3>十一、如果只做五件事（我幫你由 19 分鐘壓成一個清單）</h3>
+    <ul class="check">
+      <li><strong>揀一件你一直「做唔到」嘅事，唔好改計劃，改起始條件。</strong>把決定權交出去：固定時間、固定地點、有人等、工具已開。像 James 的教練——11 點，四日一週，唔靠心情。</li>
+      <li><strong>寫低你嘅「零」係咩，然後設計一個 5 分鐘版本。</strong>健身 5 分鐘、寫作一句、覆客一個。貼在當眼處：Reduce the scope, stick to the schedule。</li>
+      <li><strong>今晚收工前，為聽日嘅第一件事寫低第一句／擺好第一個工具。</strong>唔好聽日早上由「決定做乜」開始——決策摩擦係最大嘅摩擦。</li>
+      <li><strong>用「盒子」測試你手上任何新項目：</strong>呢件事會令我點過我嘅日子？如果答案係「唔想」，無論回報幾大，都係用未來嘅自己補貼今日嘅虛榮。</li>
+      <li><strong>比較之前先問解析度：</strong>我比較緊嘅係「寫作風格／銷售話術／動作姿勢」，定係「身家／婚姻」？前者抄，後者停。</li>
+    </ul>
+
+    <h3>十二、母集導航：呢 19 分鐘只係 2 小時 11 分嘅六分之一</h3>
+
+    <p>母集（2025-12-11）有完整章節，本集剪走了以下幾段我覺得對你特別有用嘅內容。如果你想補，直接跳去呢幾個時間點，唔需要由頭聽：</p>
+
+    <table class="data-table">
+      <tr><th>時間</th><th>母集章節</th><th>本集有冇收錄</th></tr>
+      <tr><td>07:50</td><td>Create the Conditions to Succeed</td><td>✅ 有<br><span style="color:#7a6f63;font-size:12.5px">本集 01:21–02:32 就係呢段</span></td></tr>
+      <tr><td>11:44</td><td>The 2-Minute Rule</td><td>✅ 有<br><span style="color:#7a6f63;font-size:12.5px">本集 07:28–08:45</span></td></tr>
+      <tr><td>22:29</td><td>The Difference Between a System and a Goal</td><td>✅ 有<br><span style="color:#7a6f63;font-size:12.5px">本集 10:10–12:09</span></td></tr>
+      <tr><td>27:17</td><td>Winners and Losers Have the Same Goals</td><td>✅ 有<br><span style="color:#7a6f63;font-size:12.5px">本集 15:04–15:37</span></td></tr>
+      <tr><td>28:13</td><td>Can Goals Make You Unhappy?</td><td>✅ 有<br><span style="color:#7a6f63;font-size:12.5px">本集 15:37–16:42</span></td></tr>
+      <tr><td>31:26</td><td>How Detrimental Is Comparison to Others?</td><td>✅ 有<br><span style="color:#7a6f63;font-size:12.5px">本集 18:19–19:22</span></td></tr>
+      <tr><td>38:28</td><td>The 4 Burners Theory: You Can't Do Everything</td><td>— 未收錄<br><span style="color:#7a6f63;font-size:12.5px">未收錄——四條爐火只能同時開三條</span></td></tr>
+      <tr><td>1:08:53</td><td>The #1 Factor for Opportunities in Business and Life</td><td>— 未收錄<br><span style="color:#7a6f63;font-size:12.5px">未收錄</span></td></tr>
+      <tr><td>1:16:13</td><td>Scale Down Habits for Psychological Momentum</td><td>— 未收錄<br><span style="color:#7a6f63;font-size:12.5px">未收錄</span></td></tr>
+      <tr><td>1:40:36</td><td>What Is Habit Stacking?</td><td>— 未收錄<br><span style="color:#7a6f63;font-size:12.5px">未收錄</span></td></tr>
+      <tr><td>1:56:10</td><td>You Need This Mentality Shift</td><td>— 未收錄<br><span style="color:#7a6f63;font-size:12.5px">未收錄</span></td></tr>
+    </table>
+
+    <p class="quiet-note"><strong>補聽建議：</strong>如果只補一段，補 <strong>1:08:53「The #1 Factor for Opportunities in Business and Life」</strong>——呢段係母集後半段嘅商業角度，本集完全冇收；其次係 <strong>38:28「4 Burners Theory」</strong>，講四條爐火（工作、家庭、健康、朋友）只能同時開三條，係一個比「work-life balance」誠實得多嘅框架。我下次有機會會單獨深挖母集。</p>
+
+    <div class="divider">· · ·</div>
+
+    <h3>今日觀察：為什麼「重播精選」值得你留意</h3>
+    <p>Diary of a CEO 近月頻繁用「Most Replayed Moment」填檔期——12 月 4 日 Emma Grede、11 月 27 日 Tom Aspinall、11 月 6 日 Spotify 創辦人，今日 James Clear。呢個做法有兩層意思。第一層係製作現實：假期檔期唔容易約嘉賓，重播係低成本維持更新頻率。第二層更有用：<strong>「最多人重播」本身就係一個群眾注意力標籤</strong>——平台已經幫你統計咗幾百萬人邊 19 分鐘最多人拉返去重聽。你可以把它當成免費的「重點預測」：呢啲片段通常就係一集裡面最可操作、最唔需要前文後理都聽得明嘅部分。所以今日呢集雖然係舊酒，但係被數據蒸餾過嘅舊酒。</p>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <h3 style="margin-top:0">其餘五台：最近無更新</h3>
+  <p style="color:#7a6f63;font-size:15px;margin-bottom:22px">以下五個 feed 今日冇新集。列出最後已知劇集同靜默日數，方便你掌握節奏——順序按靜默日數由長到短。</p>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Knowledge Project</div>
+        <div class="pod-host">Host: Shane Parrish</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p style="margin:0 0 6px;font-size:19px;font-weight:600;line-height:1.45">Ron Johnson: Building the Apple Store with Steve Jobs</p>
+    <div class="ep-sub" style="margin-bottom:16px">最後一集：2026-12-03 · 已靜默 8 天 · 長度 —</div>
+    <p style="margin:0;font-size:15.5px;color:#5c5348">Apple Store 由四個產品一張枱開始的設計過程。12-04 日報已報導。</p>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">All-In</div>
+        <div class="pod-host">Host: Chamath · Jason · Sacks · Friedberg</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p style="margin:0 0 6px;font-size:19px;font-weight:600;line-height:1.45">Jensen Grilled, Nvidia Under Fire, Encryption Panic, Warren Buffett's Legacy</p>
+    <div class="ep-sub" style="margin-bottom:16px">最後一集：2026-12-05 · 已靜默 6 天 · 長度 1 小時 26 分</div>
+    <p style="margin:0;font-size:15.5px;color:#5c5348">Jensen 聽證會、Nvidia 晶片政策、加密學恐慌、Buffett 遺產。12-05 日報已報導。</p>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Acquired</div>
+        <div class="pod-host">Host: Ben Gilbert &amp; David Rosenthal</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p style="margin:0 0 6px;font-size:19px;font-weight:600;line-height:1.45">LEGO</p>
+    <div class="ep-sub" style="margin-bottom:16px">最後一集：2026-12-06 · 已靜默 5 天 · 長度 3 小時 58 分</div>
+    <p style="margin:0;font-size:15.5px;color:#5c5348">LEGO 全套系統、1990 年代瀕死與 2004 年回歸積木的翻盤。已於 12-07 日報深度拆解（7 Powers、KIRKBI、二級市場定價）。</p>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">My First Million</div>
+        <div class="pod-host">Host: Sam Parr &amp; Shaan Puri</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p style="margin:0 0 6px;font-size:19px;font-weight:600;line-height:1.45">#890 We brought a business idea machine on the podcast</p>
+    <div class="ep-sub" style="margin-bottom:16px">最後一集：2026-12-09 · 已靜默 2 天 · 長度 1 小時 14 分</div>
+    <p style="margin:0;font-size:15.5px;color:#5c5348">Peter Levin（Hunch Studios）講派對遊戲經濟學 + 5 個生意點子。昨日日報已報導。</p>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Founders</div>
+        <div class="pod-host">Host: David Senra</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+    <p style="margin:0 0 6px;font-size:19px;font-weight:600;line-height:1.45">#441 The Mind of Warren Buffett</p>
+    <div class="ep-sub" style="margin-bottom:16px">最後一集：2026-12-10 · 已靜默 1 天 · 長度 45 分 30 秒</div>
+    <p style="margin:0;font-size:15.5px;color:#5c5348">Buffett 原話按決策次序重排：護城河優先、機會成本、聲譽、內在記分卡。昨日日報已逐段拆。</p>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <h3>今日一句</h3>
+  <blockquote style="font-size:20px">
+    You don't need a better goal. You need a shorter distance between you and the first five minutes.
+    <cite>— 今日 19 分鐘的總結（我的歸納，非節目原話）</cite>
+  </blockquote>
+
+  <footer>
+    <strong>方法說明：</strong>本報告由 RSS 全量掃描（6 個 feed，HTTP 200）＋ 新集逐字稿比對產生。今日唯一新集為 19 分 20 秒剪輯，逐字稿 20 分鐘全讀，引文與時間戳均對應音檔；自動字幕的語氣詞已作最小限度清理，語意未改。母集章節表取自官方 shownotes。分析段落已明確標示，唔會冒充節目原話。<br>
+    報告產生時間：2026-12-11 2026-12-11 09:53 UTC（HKT 17:53）· 掃描器：mindset-podcasts/scanner · 下一集掃描：2026-12-12
+  </footer>
+
+</div>
+</body>
+</html>

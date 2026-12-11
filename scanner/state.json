@@ -1,5 +1,5 @@
 {
- "lastScan": "2026-12-10T09:54:00Z",
+ "lastScan": "2026-12-11T09:53:00Z",
  "scannedEpisodes": {
   "acquired": [
    "465fbb3b-6d71-49ed-a233-de82bc41b034",
@@ -3063,29 +3063,25 @@
    "flightcast:01M87H5QX3WK0M1TQ5RXJB5502",
    "flightcast:01M8YG2PP1DQSWETJ5HTGBDAZA",
    "flightcast:01M7SAGPTR0DJK5916F3AQRGZT",
-   "flightcast:01M99JBM1E2X2PFQE0N3AGA7KX"
+   "flightcast:01M99JBM1E2X2PFQE0N3AGA7KX",
+   "flightcast:01M8YKEEQV24F16PJT79QN6CXG"
   ]
  },
  "lastScanResult": {
-  "date": "2026-12-05",
-  "new": 2,
+  "date": "2026-12-11",
+  "new": 1,
   "podcasts": 6,
-  "noUpdate": 4,
+  "noUpdate": 5,
   "episodes": [
    {
-    "podcast": "all-in",
-    "guid": "72ae24ca-c363-47c7-bd64-0c6e7239605a",
-    "title": "Jensen Grilled, Nvidia Under Fire, Encryption Panic, Warren Buffett's Legacy"
-   },
-   {
-    "podcast": "my-first-million",
-    "guid": "8f02a2ee-ef77-11f1-8d49-231411344393",
-    "title": "The untold stories of Warren Buffett (told by his student) ft. Mohnish Pabrai"
+    "podcast": "diary-of-a-ceo",
+    "guid": "flightcast:01M8YKEEQV24F16PJT79QN6CXG",
+    "title": "Most Replayed Moment: How To Get Ahead Before The New Year Even Starts! James Clear"
    }
   ]
  },
- "lastRun": "2026-12-05T09:55:59Z",
- "lastReport": "daily-report-2026-12-08.html",
+ "lastRun": "2026-12-11T09:56:00Z",
+ "lastReport": "daily-report-2026-12-11.html",
  "feedAudit": {
   "checkedAt": "2026-11-15T09:58:00Z",
   "knowledge-project": {
@@ -3107,5 +3103,5 @@
    "note": "job-sheet feed allinpodcast.co unused; libsyn feed healthy"
   }
  },
- "lastScanNote": "2026-12-05: 2 new (6/6 feeds HTTP 200); All-In Jensen/Nvidia hearings + crypto panic; MFM 889 Pabrai on Buffett. Acquired silent 48d; Founders 18d."
+ "lastScanNote": "2026-12-11: 1 new (6/6 feeds HTTP 200); only DOAC opened — \"Most Replayed Moment: How To Get Ahead Before The New Year Even Starts! James Clear\" (19:20, re-cut of 2025-12-11 full ep 2h11m). 5 feeds silent: KP 8d, All-In 6d, Acquired 5d, MFM 2d, Founders 1d."
 }
