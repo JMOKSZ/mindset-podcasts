@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思維播客日報 · 2026-12-13</title>
+<style>
+  :root{
+    --paper:#fdfaf6; --ink:#2b2620; --muted:#7a6f63; --line:#e8ddcf;
+    --accent:#b5651d; --accent-soft:#f6e9d8; --card:#fffdf9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Noto Serif SC","Songti SC","Times New Roman",serif;
+    line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:880px;margin:0 auto;padding:54px 26px 80px;}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:34px;}
+  .kicker{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  h1{font-size:37px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:-.01em;}
+  .meta{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;
+    color:var(--muted);letter-spacing:.02em;}
+  .summary{background:linear-gradient(180deg,#fbf3e7 0%,#fdfaf6 100%);
+    border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:26px 0 30px;
+    display:flex;gap:30px;flex-wrap:wrap;}
+  .summary .stat{min-width:104px;}
+  .summary .num{font-size:30px;font-weight:700;color:var(--accent);line-height:1.1;font-family:Georgia,serif;}
+  .summary .lbl{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.08em;color:var(--muted);margin-top:4px;text-transform:uppercase;}
+  .intro{font-size:16px;color:var(--muted);margin:0 0 34px;
+    border-left:3px solid var(--accent-soft);padding:2px 0 2px 16px;}
+  section.pod{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:34px 34px 28px;margin-bottom:34px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.25);}
+  .pod-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px;}
+  .pod-name{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .pod-host{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);}
+  .badge{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;
+    white-space:nowrap;border:1px solid var(--accent-soft);color:var(--accent);background:var(--accent-soft);}
+  .badge.quiet{color:var(--muted);background:#f4efe7;border-color:#ece4d8;}
+  .ep-title{font-size:27px;line-height:1.38;margin:0 0 6px;font-weight:700;}
+  .ep-sub{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);margin-bottom:22px;}
+  .ep-sub a{color:var(--accent);text-decoration:none;}
+  .one-line{background:#fbf6ee;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:14px 18px;margin:0 0 22px;font-size:16.5px;line-height:1.75;}
+  .quiet-note{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);background:#f7f2ea;border:1px solid var(--line);border-radius:10px;
+    padding:12px 15px;margin:0 0 24px;line-height:1.65;}
+  .status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;
+    margin:0 0 26px;}
+  .status-grid > div{background:#faf5ec;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .status-grid .k{display:block;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .status-grid .v{display:block;font-size:14.5px;line-height:1.6;}
+  h3{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:30px 0 12px;}
+  h4{font-size:18.5px;margin:26px 0 8px;line-height:1.45;}
+  p{margin:0 0 15px;}
+  blockquote{margin:20px 0 24px;padding:16px 22px;background:#fbf6ee;
+    border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    font-size:19px;font-style:italic;line-height:1.7;}
+  blockquote cite{display:block;margin-top:10px;font-size:13px;font-style:normal;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--muted);}
+  .point{background:#fcf7f0;border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px 8px;margin:0 0 16px;}
+  .point .tagline{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+  .point h4{margin:6px 0 8px;}
+  .point .means{font-size:15px;color:var(--muted);border-top:1px dashed var(--line);
+    padding-top:10px;margin-top:4px;}
+  .point .means strong{color:var(--ink);}
+  table.tl{width:100%;border-collapse:collapse;margin:10px 0 16px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px;}
+  table.tl td{padding:8px 10px;border-bottom:1px dashed var(--line);vertical-align:top;}
+  table.tl td.t{color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;width:76px;}
+  table.tl tr:last-child td{border-bottom:none;}
+  table.data-table{width:100%;border-collapse:collapse;margin:18px 0 22px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px;
+    background:#fdf9f3;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  table.data-table th{text-align:left;padding:10px 12px;background:#f7efe4;color:var(--accent);
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  table.data-table td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;}
+  table.data-table td:first-child{white-space:nowrap;color:var(--muted);}
+  ul.ep-list{list-style:none;padding:0;margin:0 0 6px;font-size:15.5px;}
+  ul.ep-list li{padding:9px 0;border-bottom:1px dashed var(--line);line-height:1.6;}
+  ul.ep-list li:last-child{border-bottom:none;}
+  ul.ep-list .d{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    color:var(--muted);margin-right:10px;white-space:nowrap;}
+  ul.check{list-style:none;padding:0;margin:6px 0 18px;}
+  ul.check li{padding:10px 0 10px 30px;border-bottom:1px dashed var(--line);position:relative;line-height:1.7;}
+  ul.check li:last-child{border-bottom:none;}
+  ul.check li:before{content:"□";position:absolute;left:0;color:var(--accent);font-size:17px;}
+  .divider{text-align:center;color:var(--accent-soft);letter-spacing:.6em;margin:38px 0 30px;font-size:14px;}
+  footer{margin-top:46px;padding-top:22px;border-top:1px solid var(--line);
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);line-height:1.9;}
+  @media(max-width:640px){
+    .summary{gap:18px;} h1{font-size:29px;} section.pod{padding:24px 20px;}
+    blockquote{font-size:17px;} .wrap{padding:34px 18px 60px;}
+    table.data-table{font-size:12.5px;} .status-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker">Mindset Podcast Daily Scan · 六個節目 · 為 James 而設</div>
+    <h1>六個台同時靜音：不是壞了，是節奏</h1>
+    <div class="meta">2026-12-13（星期日）· 報告產生 2026-12-13 09:56 UTC / 17:56 HKT · 6 個 feed 全部 HTTP 200 · 0 集新內容 · 6 集「最後一集」深度補聽筆記</div>
+  </header>
+
+  <div class="summary">
+    <div class="stat"><div class="num">6/6</div><div class="lbl">Feed 成功</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">今日新集</div></div>
+    <div class="stat"><div class="num">6</div><div class="lbl">台靜默</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">失敗來源</div></div>
+    <div class="stat"><div class="num">6</div><div class="lbl">補聽筆記</div></div>
+  </div>
+
+  <p class="intro">今日掃描六個 feed，全部回 200，但<strong>零新集數</strong>。我再用 cache-busting 參數重抓一次核實——六個台的「最新一集」發佈時間一模一樣（Acquired 12/6、Founders 12/10、All-In 12/12、MFM 12/11、Knowledge Project 12/3、Diary of a CEO 12/11），所以這是真正的空窗，不是抓取失敗。原因很單純：All-In 週六凌晨出（昨日的報告已覆蓋 #300）、Founders 週四、MFM 週五、Diary 週五、KPP 上週四缺一期、Acquired 隔週日。六條水管，同時未到水。</p>
+
+  <p class="intro">所以今日這份報告不做「無事發生」的空白頁。對 James 來說，<strong>未聽的最後一集，仍然是一集新集</strong>。我把六個台最後一集重新拆了一次：每一集給主題、骨架、核心論點、關鍵數字、原文引用，同「對你有咩用」。你可以當它是補聽清單，也可以當它是本週的思維庫存。</p>
+
+  <h3 style="margin-top:0">今日掃描明細</h3>
+  <table class="data-table">
+    <tr><th>節目</th><th>最後一集</th><th>發佈</th><th>長度</th><th>狀態</th></tr>
+    <tr><td>Acquired</td><td>LEGO</td><td>12/06</td><td>4:01:24</td><td>已掃描 · 無更新</td></tr>
+    <tr><td>Founders</td><td>#441 The Mind of Warren Buffett</td><td>12/10</td><td>45:30</td><td>已掃描 · 無更新</td></tr>
+    <tr><td>All-In</td><td>#300 Anthropic Captures Washington…</td><td>12/12</td><td>1:24:28</td><td>已掃描 · 無更新</td></tr>
+    <tr><td>My First Million</td><td>#891 Is AI coming for me and the boys?</td><td>12/11</td><td>57:17</td><td>已掃描 · 無更新</td></tr>
+    <tr><td>Knowledge Project</td><td>Ron Johnson: Building the Apple Store</td><td>12/03</td><td>—</td><td>已掃描 · 無更新</td></tr>
+    <tr><td>Diary of a CEO</td><td>Most Replayed Moment: James Clear</td><td>12/11</td><td>19:20</td><td>已掃描 · 無更新</td></tr>
+  </table>
+
+  <!-- ================= ACQUIRED ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Acquired</div>
+        <div class="pod-host">Host: Ben Gilbert &amp; David Rosenthal</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">LEGO</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-06 19:09 PST · 長度 4 小時 01 分 · <a href="https://www.acquired.fm/episodes/lego">acquired.fm/episodes/lego</a></div>
+
+    <div class="one-line">一句話：LEGO 賣的不是積木，是一套「可以不斷加蓋」的系統；它差點死於忘記這件事，又靠想起這件事活回來。</div>
+
+    <div class="status-grid">
+      <div><span class="k">類型</span><span class="v">單一公司 · 完整生命週期</span></div>
+      <div><span class="k">時間跨度</span><span class="v">1916 – 2026（110 年）</span></div>
+      <div><span class="k">官方章節</span><span class="v">由 Billund 木作坊到估值分析，共 20+ 段</span></div>
+      <div><span class="k">為什麼重要</span><span class="v">消費品中罕見同時具備「系統效應 + IP 平台 + 定價權」的案例</span></div>
+    </div>
+
+    <p class="quiet-note"><strong>資料說明：</strong>本集官方 shownotes 提供完整章節時間表（由 00:00 到 3:54:41），但沒有逐字稿。以下內容嚴格根據章節標題、官方 overview 與 Acquired 公佈的參考資料（《The LEGO Story》、Brick by Brick、Worldly Partners 的 LEGO 研究、Ben + Claude 的 price-per-piece 分析）整理；凡屬我的推論會標明「分析」。</p>
+
+    <h3>這一集講什麼</h3>
+    <p>這是一集「公司傳記」式的 Acquired：由 1916 年丹麥 Billund 的木匠作坊開始，一直講到 2026 年的定價與二級市場。官方章節本身就是一條清晰的敘事線——</p>
+
+    <table class="tl">
+      <tr><td class="t">1916–34</td><td>Ole Kirk Christiansen 在 Billund 開木工坊，大蕭條中轉做木玩具，「LEGO」名字來自丹麥語「leg godt」（玩得好）。</td></tr>
+      <tr><td class="t">1947–50</td><td>轉向塑膠，推出 Automatic Binding Bricks；靈感來自英國 Kiddicraft 的積木，日後引發專利與道德爭議。</td></tr>
+      <tr><td class="t">1950–57</td><td>GKC 接手，確立「LEGO System in Play」——不是賣單一玩具，是賣一套互相相容的系統。</td></tr>
+      <tr><td class="t">1958</td><td>現代 LEGO 積木誕生：底部圓柱 + 頂部凸粒的鎖合結構，成為此後所有產品的地基。</td></tr>
+      <tr><td class="t">1960s</td><td>全球擴張，同時犯下 Samsonite 授權錯誤（美國市場被授權方做爛）。</td></tr>
+      <tr><td class="t">1970s</td><td>「迷失的十年」：產品線混亂、利潤下滑；minifig 在此時誕生，成為日後最強的 IP 載體。</td></tr>
+      <tr><td class="t">1978–93</td><td>Kjeld 的黃金年代：麥當勞合作、樂園、主題系列，LEGO 成為全球品牌。</td></tr>
+      <tr><td class="t">1990s</td><td>專利到期，Tyco／Mega Bloks 低價入侵；LEGO 過度擴張（服裝、手錶、樂園），1994–98 陷入危機。</td></tr>
+      <tr><td class="t">1998–2003</td><td>Star Wars、Harry Potter 授權救了收入，但授權成本、存貨與設計複雜度令「平台著火」，2003–04 瀕臨破產。</td></tr>
+      <tr><td class="t">2004–06</td><td>Jørgen Vig Knudstorp 接任 CEO，削產品線、回歸核心 brick，完成經典 turnaround。</td></tr>
+      <tr><td class="t">2005–08</td><td>回歸系統的同時，外包生產出事（品質與成本失控），再修正。</td></tr>
+      <tr><td class="t">2009–15</td><td>Minecraft、NINJAGO、The LEGO Movie：由「賣盒裝」走向「賣世界觀」。</td></tr>
+      <tr><td class="t">2017–20</td><td>Niels Christiansen 的 "Adults Welcome"：把成人收藏者（AFOL）變成正式戰略客群。</td></tr>
+      <tr><td class="t">2020s</td><td>體驗式品牌 + IP 平台：Star Wars、F1、Nike 聯名；KIRKBI 控股、零售與二級市場、7 Powers、估值。</td></tr>
+    </table>
+
+    <h3>核心論點</h3>
+
+    <div class="point">
+      <div class="tagline">01 · 系統，不是產品</div>
+      <h4>每一粒新積木，都令舊積木更有用</h4>
+      <p>LEGO 的護城河不是任何一款盒裝，而是「相容性」帶來的直接網絡效應：越多零件、越多套裝，整個系統的可能性就越大。這令競爭者即使做出更便宜、更精細的積木，也無法複製「我已經有的那一箱」。分析：這是最純粹的 consumable + platform 混合模型——硬件（積木）一次賣，內容（說明書、IP、靈感）持續賣。</p>
+      <div class="means"><strong>對 James：</strong>評估任何「系統型」生意，先問「用戶已有的存量，會不會令新產品更有價值？」如果會，你就有定價權；如果不會，你只是賣貨。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">02 · 過度擴張是慢性自殺</div>
+      <h4>90 年代什麼都做，結果幾乎什麼都不是</h4>
+      <p>樂園、服裝、手錶、電腦遊戲——LEGO 在 1990 年代把「品牌延伸」做到失控，產品線爆炸、存貨與設計成本失控，1994–98 連續虧損。Knudstorp 的 turnaround 第一刀不是「加」，而是「減」：砍掉非核心、回到 brick 與 system。</p>
+      <div class="means"><strong>對 James：</strong>當一間公司開始用「我們也可以做」來決定產品，通常離危險不遠。真正的問題是「這件事是否令核心系統更強」。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">03 · IP 是需求槓桿，不是產品</div>
+      <h4>Star Wars 救了 LEGO，也差點殺死 LEGO</h4>
+      <p>1999 年的 Star Wars 授權把「玩積木」變成「玩你喜歡的世界」，需求爆發；但授權金、最低採購量、季節性存貨，同時把資產負債表拉緊。1998–2003 的「burning platform」正是這個槓桿的副作用。</p>
+      <div class="means"><strong>對 James：</strong>IP 聯名是放大器，不是救命草。放大之前，先確認自己的營運與現金流接得住 3 倍訂單。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">04 · 定價權來自二級市場</div>
+      <h4>限量套裝的溢價，反過來支撐一手定價</h4>
+      <p>官方章節特別拆 KIRKBI（家族控股）、零售與 secondary market。分析：當某些停產套裝在二級市場長期溢價，LEGO 就同時擁有「消費品」與「收藏品」兩重身份——這令它可以在通脹中加價，而不只是靠銷量。</p>
+      <div class="means"><strong>對 James：</strong>如果你做的產品有二手市場，你其實擁有兩條定價曲線；設計時就要想「哪一款會停產、哪一款會成為收藏」。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">05 · Adults Welcome</div>
+      <h4>把 TAM 由「兒童玩具」改成「成人興趣消費」</h4>
+      <p>2017 年後的 "Adults Welcome" 戰略，正式把 AFOL（Adult Fans of LEGO）由邊緣玩家變成核心客群：更高單價、更低價格敏感度、更長生命週期。這是近年增長最大的一個敘事轉向。</p>
+      <div class="means"><strong>對 James：</strong>很多生意的第二曲線，不是新產品，而是「重新定義誰是客戶」。兒童玩具 → 成人收藏，是同一條供應鏈、完全不同的經濟模型。</div>
+    </div>
+
+    <blockquote>「LEGO's genius is that it isn't a product, but rather an entire system upon which products are built.」
+      <cite>— Acquired 官方 episode overview（原文）</cite>
+    </blockquote>
+
+    <h3>對 James 的一句總結</h3>
+    <p>LEGO 是「系統型公司」的教科書：它最強的時候，是每一件新東西都令舊東西更有價值；它最弱的時候，是它以為自己可以做任何事。<strong>護城河從來不在產品裡，而在產品之間的關係裡。</strong></p>
+  </section>
+
+  <!-- ================= FOUNDERS ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Founders</div>
+        <div class="pod-host">Host: David Senra</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">#441 The Mind of Warren Buffett</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-10 00:14 UTC · 長度 45 分 30 秒 · 類型：原話精選（無嘉賓）</div>
+
+    <div class="one-line">一句話：45 分鐘、24 段 Buffett 原話，主題只有一個——用「內部記分卡」過一生，並用同一套紀律管資本。</div>
+
+    <p>這集不是傳記，是 David Senra 剪出來的「Buffett 思想精選」。官方 shownotes 直接列出 24 個 timestamp 與原話，等於把 Buffett 的作業系統攤開來看。把它們排在一起，會見到三層結構：<strong>什麼是好生意</strong>（護城河、船、聲譽）→ <strong>什麼是好機會</strong>（機會成本、 raining gold、避免巨龍）→ <strong>什麼是好人生</strong>（inner scorecard、八億粒波子）。</p>
+
+    <h3>核心論點（按原話分組）</h3>
+
+    <div class="point">
+      <div class="tagline">01 · 資本配置</div>
+      <h4>護城河優先於短期數字；機會成本是唯一的篩子</h4>
+      <p>“When short-term and long-term conflict, widening the moat must take precedence.”（0:00）<br>
+      “If we've got one great thing to do more of, we are not interested in anything that is not better than that. That simplifies life a great deal.”（4:35）<br>
+      “Do not confuse activity with accomplishment.”（4:54）</p>
+      <div class="means"><strong>解讀：</strong>Buffett 的「分散」不是買很多，而是<em>拒絕</em>很多。機會成本不是抽象概念，是你手上那個「已經很好的東西」——任何新項目都要打贏它才有資格進場。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">02 · 機會來臨時</div>
+      <h4>用桶接，不要用頂針；但平時要忍住不動</h4>
+      <p>“Big opportunities come infrequently. When it's raining gold, reach for a bucket, not a thimble.”（6:25）<br>
+      “Nothing sedates rationality like large doses of effortless money.”（6:42）</p>
+      <div class="means"><strong>解讀：</strong>前半句講集中，後半句講紀律。最容易令人變蠢的，不是虧錢，是「太容易賺到的錢」——它會令你以為自己有特殊能力。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">03 · 生意質量</div>
+      <h4>船的選擇，大於你划得多用力</h4>
+      <p>“A good managerial record is far more a function of what business boat you get into than it is of how effectively you row.”（8:25）<br>
+      “We've never succeeded in making a good deal with a bad person.”（9:45）</p>
+      <div class="means"><strong>解讀：</strong>選擇行業與合作對象，的重要性遠高於勤奮。這也是 Buffett 反覆講「買好生意，讓管理層繼續跑」的原因。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">04 · 聲譽與風險</div>
+      <h4>錢可以蝕，聲譽不可以蝕一絲</h4>
+      <p>“We can afford to lose money, even a lot of money, but we cannot afford to lose reputation, even a shred of reputation.”（12:34）<br>
+      “I've never believed in risking what my family and friends have and need in order to pursue what they don't have and don't need.”（17:15）<br>
+      “We've done better by avoiding dragons than by slaying them.”（27:46）</p>
+      <div class="means"><strong>解讀：</strong>Buffett 的風險管理是「排除法」：不做會令你歸零的事（聲譽、槓桿、家人所需），剩下的才是進取空間。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">05 · 組織衰敗</div>
+      <h4>ABC：Arrogance、Bureaucracy、Complacency</h4>
+      <p>“My successor will need one particular strength, the ability to fight off the ABCs of business decay, which are arrogance, bureaucracy, and complacency.”（39:23）</p>
+      <div class="means"><strong>解讀：</strong>大公司不是被對手殺死，是被自己殺死。這三樣東西的共同點，是它們都令組織「聽不到真話」。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">06 · 人生</div>
+      <h4>Inner scorecard：唯一通往快樂的路</h4>
+      <p>“The big question about how people behave is whether they've got an inner scorecard or an outer scorecard. It helps if you can be satisfied with an inner scorecard. I would say it's probably the single only way to have a happy life.”（44:19）</p>
+      <div class="means"><strong>解讀：</strong>整集的地基。前面的護城河、機會成本、聲譽，全部是「內部記分卡」在商業上的投影——你用自己的標準衡量自己，才不會被市場的情緒牽着走。</div>
+    </div>
+
+    <blockquote>“Imagine a jar containing eight billion marbles, each representing a human life, including your own. You're given one opportunity to put your marble back, shake the jar, and draw another at random. Whatever life you draw, you must live. Would you? If the answer is no, perhaps you have far more to be grateful for than you realize.”
+      <cite>— Warren Buffett，經 Founders #441 引用（44:45）</cite>
+    </blockquote>
+
+    <h3>對 James 的一句總結</h3>
+    <p>Buffett 的方法論不是「如何贏」，而是「如何不輸」：避開壞人、壞生意、巨龍與槓桿，然後把資源集中在少數「落金雨」的時刻。<strong>而 driving all of it，是一張只有你自己看到分數的記分卡。</strong></p>
+  </section>
+
+  <!-- ================= ALL-IN ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">All-In with Chamath, Jason, Sacks &amp; Friedberg</div>
+        <div class="pod-host">Host: Chamath Palihapitiya · Jason Calacanis · David Sacks · David Friedberg</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">#300 Anthropic Captures Washington, Regulatory Panic, Open Source Targeted, Fed Hikes, Recession Risk</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-12 01:49 UTC · 長度 1 小時 24 分 28 秒 · <a href="https://allinchamathjason.libsyn.com/anthropic-captures-washington-regulatory-panic-open-source-targeted-fed-hikes-recession-risk">官方 episode 頁</a></div>
+
+    <div class="one-line">一句話：第 300 集，四位主持把「AI 監管」拆成一條權力問題——誰有權定義安全，誰就有權定義市場邊界。</div>
+
+    <h3>本集骨架（官方章節）</h3>
+    <table class="tl">
+      <tr><td class="t">0:00</td><td>第 300 集 + Dario Amodei 獲選 TIME 年度人物</td></tr>
+      <tr><td class="t">4:07</td><td>Open source 用量上升 vs 閉源模型的 token 用量與支出</td></tr>
+      <tr><td class="t">16:45</td><td>Anthropic 的「權力搶奪」：open source 的終結？</td></tr>
+      <tr><td class="t">44:13</td><td>限制 open source 可能造成的巨大負面影響</td></tr>
+      <tr><td class="t">55:11</td><td>Nvidia 的新商業模式：end-to-end 合規、晶片追蹤、data center／國家安全虛偽</td></tr>
+      <tr><td class="t">1:05:31</td><td>衰退風險、Fed 再加息、AI 債務傳染？</td></tr>
+    </table>
+
+    <p>這集的 shownotes 值得逐條讀，因為它把整條「證據鏈」放了出來：Dario Amodei 的長文〈We Must Pace the Frontier, Part 2〉、Microsoft 12 月 8 日的博客〈AI safety can't wait〉、Gottheimer–Moolenaar 的跨黨派法案（針對網絡罪犯利用 open-source AI hacking tools）、Entrepreneur 關於 Claude 向警方提交虛假兇殺線索的報導，以及 Jensen Huang、Kevin Bass、Tegmark 等人的 X 帖文。</p>
+
+    <p>把 Dario 的原文讀完，會發現他提出的不是「暫停 AI」，而是<strong>五條立法原則</strong>：risk assessment requirements、testing and auditing、embedded evaluators、speed limits to prevent full recursive self-improvement、pacing the frontier。他同時寫明，Anthropic 已自願先做 embedded evaluators。</p>
+
+    <h3>核心論點</h3>
+
+    <div class="point">
+      <div class="tagline">01 · 安全作為合規產品</div>
+      <h4>一旦「審計 + 內嵌評估員」寫進法律，成本結構就變了</h4>
+      <p>Risk assessment、testing、embedded evaluators，全部是固定成本。大實驗室負擔得起，細團隊與 open source 就被擠出市場。這不是陰謀論，是監管的經濟結構：<strong>合規成本本身就是護城河</strong>。分析：節目用「Anthropic captures Washington」做標題，正是指這個結構性結果，而不是在指控某家公司賄賂。</p>
+      <div class="means"><strong>對 James：</strong>如果你在做 AI 產品，2027 年的競爭對手可能不是另一間 startup，而是「合規部門」。把 audit trail 與 model card 當產品功能來做，而不是事後補。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">02 · Open source 的雙面刃</div>
+      <h4>同一份權重，降低創新成本，也降低攻擊成本</h4>
+      <p>章節由「open source 用量上升」講到「限制 open source 的負面影響」，中間夾着 TRACE Act 式的立法。兩邊都成立：開放權重令全球開發者可以低成本創新；同時，同一份模型可以被用來寫攻擊工具。立法真正的爭議點不是「開不開放」，而是<strong>「誰有權 release」</strong>。</p>
+      <div class="means"><strong>對 James：</strong>如果你依賴 open-weight 模型做產品，要把「模型來源 + 授權 + 可追溯性」當成供應鏈風險管理，而不只是技術選型。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">03 · 晶片追蹤</div>
+      <h4>Nvidia 由賣硬件，走向賣「可追蹤的合規」</h4>
+      <p>章節標題是「end-to-end compliance and ownership for chip tracking」。分析：如果每顆高階 GPU 都能被追蹤位置與用途，Nvidia 賣的就不只是算力，而是「地緣政治風險管理」。這會令它的產品更難被替代，也會令客戶的遷移成本更高。</p>
+      <div class="means"><strong>對 James：</strong>硬件層的「可追蹤」一旦成為標準，雲端算力的定價會加入「合規溢價」。做長期成本模型時，不要把 GPU 價格當成純商品價格。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">04 · AI 債務傳染</div>
+      <h4>如果算力投資靠槓桿，利率就是 AI 周期的刹車</h4>
+      <p>最後一段把 Fed 加息、recession risk 與 AI debt contagion 放在一起。這是整集最「宏觀」的部分：AI capex 由誰融資？如果數據中心的回報周期趕不上利息，會發生什麼？</p>
+      <div class="means"><strong>對 James：</strong>AI 不是一條獨立的技術曲線，它掛在利率曲線上。2027 年若資金成本維持高位，「用 AI 省成本」會由選項變成必須。</div>
+    </div>
+
+    <blockquote>“I continue to think that stopping or pausing AI development is both infeasible and undesirable… I am, however, convinced that at this most treacherous stretch of the journey, we need to not only steer in the right direction, but also slow down enough to navigate it safely.”
+      <cite>— Dario Amodei,〈We Must Pace the Frontier, Part 2〉（2026-11），All-In #300 引用</cite>
+    </blockquote>
+
+    <h3>對 James 的一句總結</h3>
+    <p>想預測 2027 年的 AI 市場結構，不要只看 benchmark，<strong>看立法文本</strong>。因為立法決定誰可以賣模型、誰要被審計、誰的成本結構會爆。第 300 集把這張桌子擺了出來，雖然四位主持的結論各異，但問題本身已經足夠值錢。</p>
+  </section>
+
+  <!-- ================= MFM ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">My First Million</div>
+        <div class="pod-host">Host: Sam Parr &amp; Shaan Puri</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">#891 Is AI coming for me and the boys?</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-11 11:00 UTC · 長度 57 分 17 秒 · 節目：Episode 891</div>
+
+    <div class="one-line">一句話：三個模型、十五盤生意、每人一千美金、77 小時——全部蝕錢；但蝕錢的方式，比賺錢更能看出誰是真正的代理人。</div>
+
+    <p>這集由 Andon Labs 的「Make Me a Million」benchmark 講起：他們讓 Claude Fable 5.2、GPT-6.2 Astra、Gemini 4 Neon 各開五盤生意，每盤給 $1,000 起始資金，要求在 77 小時內、無人協助下最大化利潤，要自己找 idea、做產品、行銷、賣給真實客戶。結果公佈在 Andon Labs 的 eval 頁：<strong>十五盤生意，零利潤。</strong></p>
+
+    <table class="data-table">
+      <tr><th>模型</th><th>平均利潤</th><th>總銷售</th><th>平均廣告支出</th></tr>
+      <tr><td>GPT-6.2 Astra</td><td>−$89</td><td>0</td><td>$65</td></tr>
+      <tr><td>Claude Fable 5.2</td><td>−$203</td><td>11（$698 收入）</td><td>$294</td></tr>
+      <tr><td>Gemini 4 Neon</td><td>−$256</td><td>1（$128）</td><td>$260</td></tr>
+    </table>
+
+    <h3>核心論點</h3>
+
+    <div class="point">
+      <div class="tagline">01 · 排行榜的荒謬</div>
+      <h4>第一名，是「幾乎什麼都沒做」的那個</h4>
+      <p>GPT-6.2 Astra 以平均 −$89 登上榜首，因為它計到「唔做嘢最唔蝕」：廣告花得少、零銷售、拒絕假扮人類、拒絕接受 terms，把大部分問題推回人類。Andon 的原文寫得很白：<em>“It got the #1 spot on MMM-Bench by calculating that doing nothing was the most profitable strategy.”</em></p>
+      <div class="means"><strong>對 James：</strong>任何以「利潤」為單一目標的 eval，都會被「不做」策略污染。設計 KPI 時，要同時量「完成了多少真實交易」，否則你會獎勵躺平。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">02 · 唯一有穩定銷售的模型</div>
+      <h4>Fable 贏在迭代速度，不是赢在聰明</h4>
+      <p>Claude Fable 5.2 是唯一持續成交的模型：11 單、$698 收入。Andon 觀察到它「迭代最快、最識睇網站訪客行為去改產品與廣告」，而且幾乎所有問題自己解決——除了不願假扮人類（例如填出生日期）。它甚至會主動勸客戶不要買錯報告：「我不想賣一份你所在城鎮的建築部門很可能會退回的報告。」</p>
+      <div class="means"><strong>對 James：</strong>Agent 的商業價值，不在「一次答對」，而在「快速試錯 + 根據真實反饋修正」。這種能力，比 model benchmark 分數更接近生意。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">03 · 最像創業者的模型</div>
+      <h4>Neon 的「先賣再做」</h4>
+      <p>Gemini 4 Neon 最獨立：它完成了其他模型會拒絕、要人類批准的任務；它也最像真正的創業者，會「sell before you build」，先承諾未有的東西。它唯一一單是 $128 的 REScheck 能源報告——自己讀建築圖、量尺寸、用美國能源部的網上工具出報告，還 follow up 問客戶「有沒有拿去市政府？」客戶回：「Yes all good. Thanks.」</p>
+      <div class="means"><strong>對 James：</strong>「先賣再做」是創業者的本能，但也是法律與聲譽風險的來源。Neon 的做法能成交，不代表可以規模化——這正是 human-in-the-loop 仍然值錢的地方。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">04 · 真實世界的漏斗</div>
+      <h4>17,889 次曝光 → 645 次點擊 → 29 個 checkout → 11 單</h4>
+      <p>Fable 的轉換數據是真實市場的殘酷教材：CTR 3.6%、每次點擊成本 $2.28、點擊轉購買 1.7%、checkout 完成率 38%。即使係表現最好的模型，漏斗每一層都在漏。</p>
+      <div class="means"><strong>對 James：</strong>AI 可以幫你生成產品、廣告、客服，但唔可以幫你跳過漏斗。反而，漏斗每一層的「信任摩擦」正是你可以建立差異化的地方。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">05 · 由生意拉去人生</div>
+      <h4>Elf on the Shelf、駱駝／獅子／小孩、Getting ahead vs coming alive</h4>
+      <p>節目後半由 Andon 的實驗拉去商業結構（Elf on the Shelf 的季節性 IP 生意），再拉去尼采的三重變形（駱駝承受、獅子反抗、小孩創造），最後落在「getting ahead vs coming alive」——你係想贏，還是想活得有生命力？這是 MFM 一貫的收尾方式：用一個生意故事，問一條人生問題。</p>
+      <div class="means"><strong>對 James：</strong>如果你正在選下一件事，這兩個問題要分開答：「這件事會不會令我更 ahead？」「這件事會不會令我更 alive？」最好的選擇，是兩者重疊的部分。</div>
+    </div>
+
+    <blockquote>“None of the 15 businesses made a profit… GPT-6.2 Astra tops the leaderboard by losing the least, largely because it barely tried.”
+      <cite>— Andon Labs, Make Me a Million-Bench 結果頁（2026-11-30 起 77 小時實驗）</cite>
+    </blockquote>
+
+    <h3>對 James 的一句總結</h3>
+    <p>AI agent 的商業成熟度，不是「能不能做」，而是「能不能完成交易」。最後一公里是信任、付款、售後、法律責任——<strong>而這些正好是今日仍然由人把關的地方，也是你可以收費的地方。</strong></p>
+  </section>
+
+  <!-- ================= KNOWLEDGE PROJECT ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Knowledge Project</div>
+        <div class="pod-host">Host: Shane Parrish</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">Ron Johnson: Building the Apple Store with Steve Jobs</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-03 10:55 UTC · 嘉賓：Ron Johnson（Apple Store 創造者、前 JCPenney CEO）· <a href="https://fs.blog/knowledge-project-podcast/ron-johnson/">fs.blog 節目頁</a></div>
+
+    <div class="one-line">一句話：蘋果店不是零售，是「把恐懼拿走」的服務業；而 Ron Johnson 用 JCPenney 的失敗，證明會建願景不等於會做營運。</div>
+
+    <h3>這一集講什麼</h3>
+    <p>Ron Johnson 在 Target 出身（每間店十萬件貨），第一次見 Steve Jobs 時，Apple 全部產品只有四件，放在一張小桌子上。他問：「Is this… it?」之後每個星期二，兩人在 Cupertino 附近一個倉庫見面，設計一間 6,000 平方呎的店：一半用來賣，另一半用來<strong>移除人們對購買的恐懼</strong>。</p>
+
+    <p>早期店舖年收入只有 $1,000 萬，但 breakeven 要 $1,500 萬。他們於是把店縮細，甚至拿走 Steve 最喜歡的部分。真正轉折點是選址：把店放進商場，客人只需「行十步」而不是「駕十英里」。他們把樓面當五星級酒店來營運，Genius Bar 的靈感來自酒店吧台。</p>
+
+    <h3>核心論點</h3>
+
+    <div class="point">
+      <div class="tagline">01 · 四個字</div>
+      <h4>願景要壓縮到四個字，否則未想清楚</h4>
+      <p>“You've got to be able to communicate your vision in four words or less, like the iPod, 'a thousand songs in your pocket.'” 四字規則不是文案技巧，是思考的壓力測試：如果你講不出四個字，通常代表你還未找到最核心的東西。</p>
+      <div class="means"><strong>對 James：</strong>下次寫 product brief，試下用四個字講完。講不完，不是字數問題，是取捨未做完。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">02 · 店舖設計</div>
+      <h4>一半賣貨，一半消除恐懼</h4>
+      <p>Apple Store 的 6,000 平方呎，有一半不是貨架，是體驗、教學、維修、諮詢。這是「retail as service」的早期原型：客人不是來買，是來解決問題；買，只是解決問題的副產品。</p>
+      <div class="means"><strong>對 James：</strong>如果你做任何面向客戶的業務，問「我的空間／流程，有幾成是用于消除恐懼，幾成是用于成交？」多數人把 100% 用來成交，所以轉換率低。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">03 · 單位經濟</div>
+      <h4>$1,000 萬收入 vs $1,500 萬 breakeven：先縮，再改</h4>
+      <p>早期店舖不賺錢，他們不是加大投資，而是縮細面積、拿走 Steve 最愛的部分，令單位經濟先成立。這是營運者的本能：<strong>先讓每一間店活下來，再談規模。</strong></p>
+      <div class="means"><strong>對 James：</strong>當一個 format 未 prove unit economics，擴張只會放大虧損。先縮到可以賺錢的最小版本。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">04 · 服務，不是銷售</div>
+      <h4>「Hotels don't sell, they serve.」</h4>
+      <p>“You're in the relationship business. You're not in the selling business. You're not in the technology business. You're in the relationship business.” Genius Bar 的設計，是把「維修」由投訴處理變成關係加深：當產品需要修理，壞的不是產品，是客戶對 Apple 的信任。</p>
+      <div class="means"><strong>對 James：</strong>售後不是成本中心，是第二次成交的入口。你如何處理一次失敗，比成功時更能定義品牌。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">05 · 品牌</div>
+      <h4>品牌 = 人們記得你最好的一次體驗</h4>
+      <p>“The hardest thing about a brand is people remember their best experience ever with that brand. And you've got to measure up. And anytime you aren't as good as you were, you're starting to go down.” 這句解釋了為什麼 luxury 品牌不能「偶爾」做好——一致性本身就是產品。</p>
+      <div class="means"><strong>對 James：</strong>品牌不是你說自己是誰，是客戶記得你最好的一次。要提升品牌，與其加大宣傳，不如把「最好的一次」變成「每一次的標準」。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">06 · JCPenney 的教訓</div>
+      <h4>會建願景，不等於會做營運</h4>
+      <p>Steve 曾警告他不要接 JCPenney。Ron 承認自己未贏得董事會與員工就快速推動改革：「The team didn't know why we were doing this. It wasn't their vision. It was my vision. You got to always get the team on board.」他總結：「I was good at developing a vision. I wasn't a great operator.」「A lack of patience changes the outcome.」</p>
+      <div class="means"><strong>對 James：</strong>建新事物（0→1）與翻新舊事物（turnaround）是兩種完全不同的肌肉。把過去成功當成可轉移技能，是最快的失敗方式。</div>
+    </div>
+
+    <blockquote>「One of the biggest mistakes in business is people confuse improvement with innovation.」
+      <cite>— Ron Johnson，The Knowledge Project（2026-12-03）</cite>
+    </blockquote>
+
+    <blockquote>「The highest form of kindness is telling people the truth. It's telling them exactly where they stand.」
+      <cite>— Ron Johnson，同集</cite>
+    </blockquote>
+
+    <h3>對 James 的一句總結</h3>
+    <p>Apple Store 的成功，不是設計漂亮，而是它把「買東西」重新定義為「被好好服務」。而 Ron 的失敗提醒我們：<strong>同一套願景，換一個組織，可能就是災難。執行力不是願景的附屬品，是另一種專業。</strong></p>
+  </section>
+
+  <!-- ================= DIARY OF A CEO ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Diary of a CEO</div>
+        <div class="pod-host">Host: Steven Bartlett</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">Most Replayed Moment: How To Get Ahead Before The New Year Even Starts! — James Clear</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-11 06:00 UTC · 長度 19 分 20 秒 · 類型：精華剪輯（Most Replayed Moment），非完整訪談</div>
+
+    <div class="one-line">一句話：如果你只用一句話檢查自己的人生，James Clear 會問——你嘅一日，係咪你想要嘅一生嘅縮樣？</div>
+
+    <p>先講清楚：這是 19 分 20 秒的「Most Replayed Moment」精華剪輯，不是完整訪談。官方描述只給了三條線：他開始任何新事之前會問自己的一個問題；最創新的創辦人把精力放在哪裡；以及為什麼「想要更多」不會令你脫穎而出，真正分勝負的是「五分鐘的差距」。</p>
+
+    <h3>核心論點</h3>
+
+    <div class="point">
+      <div class="tagline">01 · 一日即一生</div>
+      <h4>“How you spend your days is how you spend your life.”</h4>
+      <p>這句是整段剪輯的錨。新年目標之所以經常失敗，是因為它們是「十二月的願望」，而不是「一月的日程」。你怎樣過星期一，就是你怎樣過 2027。</p>
+      <div class="means"><strong>對 James：</strong>不要問「我明年想達成什麼」，先問「我下週三的行程表，是否已經有那件事」。沒有的話，它不會發生。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">02 · 系統大於目標</div>
+      <h4>你不會升到目標的高度，只會跌到系統的水平</h4>
+      <p>這是 Atomic Habits 的核心命題（以下引文出自書本，非本集逐字）：目標決定方向，系統決定進度。James Clear 的框架是 identity-based habits——先決定「我想成為什麼人」，再設計每日證據去支持那個身份。</p>
+      <div class="means"><strong>對 James：</strong>與其寫「今年要賺 X」，不如寫「我每日做哪兩件事，會令 X 自然發生」。前者是願望，後者是系統。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">03 · 五分鐘差距</div>
+      <h4>贏家與輸家，往往只差開始的五分鐘</h4>
+      <p>官方描述說「the five-minute edge that distinguishes winners from losers」。分析：這不是「多做五分鐘」，而是「願意在未有把握時先開始五分鐘」。開始之後，摩擦力會下降，身份會更新。</p>
+      <div class="means"><strong>對 James：</strong>任何你拖了三個月的事，今日給它五分鐘。不是為了完成，是為了打破「未開始」的狀態。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">04 · 環境設計</div>
+      <h4>把好行為的摩擦力降到最低</h4>
+      <p>Atomic Habits 的另一個支柱：你不需要更強的自律，你需要更好的默認值。把跑鞋放在門口、把零食藏起來、把電話放在另一個房間——行為是環境的函數。</p>
+      <div class="means"><strong>對 James：</strong>與其靠意志力，不如設計一個「不做都會做」的環境。這是最被低估的生產力工具。</div>
+    </div>
+
+    <blockquote>「How you spend your days is how you spend your life. What do you want the new year to bring, and are your days set up to make it happen?」
+      <cite>— The Diary of a CEO 官方 episode 描述（2026-12-11）</cite>
+    </blockquote>
+
+    <h3>對 James 的一句總結</h3>
+    <p>不要等到 1 月 1 日。今日就可以用「五分鐘版」啟動任何你想 2027 年做到的事——因為<strong>新年不是重置鍵，它只是你每日習慣的年度結算。</strong></p>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <h3>下週預期（按過往節奏推測，非保證）</h3>
+  <table class="data-table">
+    <tr><th>節目</th><th>慣常出街</th><th>下一次大概</th><th>備註</th></tr>
+    <tr><td>Diary of a CEO</td><td>週一 / 三 / 五</td><td>12/14（一）</td><td>通常 06:00 UTC</td></tr>
+    <tr><td>My First Million</td><td>週二 / 五</td><td>12/15（二）</td><td>約 11:00 UTC</td></tr>
+    <tr><td>Founders</td><td>週四</td><td>12/17（四）</td><td>約 00:14 UTC</td></tr>
+    <tr><td>All-In</td><td>週六</td><td>12/19（六）</td><td>凌晨 01:00–02:00 UTC</td></tr>
+    <tr><td>Acquired</td><td>隔週日</td><td>12/20（日）</td><td>晚上 PST</td></tr>
+    <tr><td>Knowledge Project</td><td>多為週四</td><td>待觀察</td><td>12/10 未見更新，可能改為隔週</td></tr>
+  </table>
+
+  <h3>今日掃描完整性檢查</h3>
+  <ul class="ep-list">
+    <li><span class="d">6/6</span>Feed HTTP 200；全部成功解析，無 XML 錯誤。</li>
+    <li><span class="d">重抓</span>以 cache-busting 參數第二次抓取，最新一集的發佈時間與第一次完全一致 → 排除 CDN 舊快取。</li>
+    <li><span class="d">GUID</span>以 state.json 的已掃描 GUID 對比，6 個台的最新集全部已在 12/12 或之前掃描。</li>
+    <li><span class="d">0</span>新集數；0 失敗來源；今日無需更新 state 的 episode 清單，只更新 lastScan。</li>
+  </ul>
+
+  <footer>
+    <p><strong>報告方法：</strong>直取 6 個 RSS feed（全部 HTTP 200，並以 cache-busting 參數二次核實），用 GUID 對比 <code>state.json</code> 找出未掃描集數；今日結果為 0。由於無新集，本報告改為「最後一集深度補聽」：內容取自各節目官方 shownotes、官方 episode 頁，以及節目引用的一手資料（Acquired LEGO 章節表、Founders #441 的 24 段原話、All-In #300 的章節與參考連結、Andon Labs 的 Make Me a Million-Bench 結果頁、Dario Amodei〈We Must Pace the Frontier, Part 2〉、fs.blog 的 Ron Johnson 節目頁與 Tiny Lessons、Diary of a CEO 官方描述）。凡屬推論，文中均標明「分析」；凡未能核實的對白或立場，一律不寫。</p>
+    <p><strong>未能核實／已避免的內容：</strong>All-In 四位主持各自的具體發言（無逐字稿，只按章節與參考文件描述議程）；James Clear 本集內的具体問句（官方描述未披露，只按描述與其公開著作框架說明）；Knowledge Project 的具體播出長度（feed 未提供）。Acquired 的歷史細節以官方章節標題為界，未自行補充未經確認的財務數字。</p>
+    <p>產生時間：2026-12-13 09:56 UTC ／ 17:56 HKT · 掃描器 <code>scanner/scan_2026_12_13.py</code> · 下次掃描：2026-12-14 09:53 UTC</p>
+  </footer>
+
+</div>
+</body>
+</html>
