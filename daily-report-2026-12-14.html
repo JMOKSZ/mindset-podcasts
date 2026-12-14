@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思維播客日報 · 2026-12-14</title>
+<style>
+  :root{
+    --paper:#fdfaf6; --ink:#2b2620; --muted:#7a6f63; --line:#e8ddcf;
+    --accent:#b5651d; --accent-soft:#f6e9d8; --card:#fffdf9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Noto Serif SC","Songti SC","Times New Roman",serif;
+    line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:880px;margin:0 auto;padding:54px 26px 80px;}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:34px;}
+  .kicker{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  h1{font-size:37px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:-.01em;}
+  .meta{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;
+    color:var(--muted);letter-spacing:.02em;}
+  .summary{background:linear-gradient(180deg,#fbf3e7 0%,#fdfaf6 100%);
+    border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:26px 0 30px;
+    display:flex;gap:30px;flex-wrap:wrap;}
+  .summary .stat{min-width:104px;}
+  .summary .num{font-size:30px;font-weight:700;color:var(--accent);line-height:1.1;font-family:Georgia,serif;}
+  .summary .lbl{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.08em;color:var(--muted);margin-top:4px;text-transform:uppercase;}
+  .intro{font-size:16px;color:var(--muted);margin:0 0 34px;
+    border-left:3px solid var(--accent-soft);padding:2px 0 2px 16px;}
+  section.pod{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:34px 34px 28px;margin-bottom:34px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.25);}
+  .pod-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px;}
+  .pod-name{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .pod-host{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);}
+  .badge{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;
+    white-space:nowrap;border:1px solid var(--accent-soft);color:var(--accent);background:var(--accent-soft);}
+  .badge.quiet{color:var(--muted);background:#f4efe7;border-color:#ece4d8;}
+  .ep-title{font-size:27px;line-height:1.38;margin:0 0 6px;font-weight:700;}
+  .ep-sub{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);margin-bottom:22px;}
+  .ep-sub a{color:var(--accent);text-decoration:none;}
+  .one-line{background:#fbf6ee;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:14px 18px;margin:0 0 22px;font-size:16.5px;line-height:1.75;}
+  .quiet-note{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);background:#f7f2ea;border:1px solid var(--line);border-radius:10px;
+    padding:12px 15px;margin:0 0 24px;line-height:1.65;}
+  .status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;
+    margin:0 0 26px;}
+  .status-grid > div{background:#faf5ec;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .status-grid .k{display:block;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .status-grid .v{display:block;font-size:14.5px;line-height:1.6;}
+  h3{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:30px 0 12px;}
+  h4{font-size:18.5px;margin:26px 0 8px;line-height:1.45;}
+  p{margin:0 0 15px;}
+  blockquote{margin:20px 0 24px;padding:16px 22px;background:#fbf6ee;
+    border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    font-size:19px;font-style:italic;line-height:1.7;}
+  blockquote cite{display:block;margin-top:10px;font-size:13px;font-style:normal;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--muted);}
+  .point{background:#fcf7f0;border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px 8px;margin:0 0 16px;}
+  .point .tagline{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+  .point h4{margin:6px 0 8px;}
+  .point .means{font-size:15px;color:var(--muted);border-top:1px dashed var(--line);
+    padding-top:10px;margin-top:4px;}
+  .point .means strong{color:var(--ink);}
+  table.tl{width:100%;border-collapse:collapse;margin:10px 0 16px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px;}
+  table.tl td{padding:8px 10px;border-bottom:1px dashed var(--line);vertical-align:top;}
+  table.tl td.t{color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;width:76px;}
+  table.tl tr:last-child td{border-bottom:none;}
+  table.data-table{width:100%;border-collapse:collapse;margin:18px 0 22px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px;
+    background:#fdf9f3;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  table.data-table th{text-align:left;padding:10px 12px;background:#f7efe4;color:var(--accent);
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  table.data-table td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;}
+  table.data-table td:first-child{white-space:nowrap;color:var(--muted);}
+  ul.ep-list{list-style:none;padding:0;margin:0 0 6px;font-size:15.5px;}
+  ul.ep-list li{padding:9px 0;border-bottom:1px dashed var(--line);line-height:1.6;}
+  ul.ep-list li:last-child{border-bottom:none;}
+  ul.ep-list .d{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    color:var(--muted);margin-right:10px;white-space:nowrap;}
+  ul.check{list-style:none;padding:0;margin:6px 0 18px;}
+  ul.check li{padding:10px 0 10px 30px;border-bottom:1px dashed var(--line);position:relative;line-height:1.7;}
+  ul.check li:last-child{border-bottom:none;}
+  ul.check li:before{content:"□";position:absolute;left:0;color:var(--accent);font-size:17px;}
+  .divider{text-align:center;color:var(--accent-soft);letter-spacing:.6em;margin:38px 0 30px;font-size:14px;}
+  footer{margin-top:46px;padding-top:22px;border-top:1px solid var(--line);
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);line-height:1.9;}
+  @media(max-width:640px){
+    .summary{gap:18px;} h1{font-size:29px;} section.pod{padding:24px 20px;}
+    blockquote{font-size:17px;} .wrap{padding:34px 18px 60px;}
+    table.data-table{font-size:12.5px;} .status-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker">Mindset Podcast Daily Scan · 六個節目 · 為 James 而設</div>
+    <h1>今日只有一個台開聲：Diary of a CEO 用 2 小時 17 分，講「耶穌的物證」</h1>
+    <div class="meta">2026-12-14（星期一）· 報告產生 2026-12-14 09:53 UTC / 17:53 HKT · 6 個 feed 全部 HTTP 200 · 1 集新內容 · 5 台無更新</div>
+  </header>
+
+  <div class="summary">
+    <div class="stat"><div class="num">6/6</div><div class="lbl">Feed 成功</div></div>
+    <div class="stat"><div class="num">1</div><div class="lbl">今日新集</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">台無更新</div></div>
+    <div class="stat"><div class="num">2:17</div><div class="lbl">新集長度</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">失敗來源</div></div>
+  </div>
+
+  <p class="intro">今朝掃描六個 RSS feed，全部 HTTP 200，只有 <strong>Diary of a CEO</strong> 有新集：Steven Bartlett 與牛津出身的新約歷史學者 Dr Jeremiah Johnston 對談，題目挑釁性十足——<em>「他們在說謊講耶穌，我有證據」</em>。全集 2 小時 17 分，官方 shownotes 給了 29 個章節、5 個重點主張與完整時間表，材料足夠做一份「聽完就等於聽咗成集」的深度筆記。</p>
+
+  <p class="intro">其餘五台今日全部靜默（Acquired 12/6、Founders 12/10、All-In 12/12、My First Million 12/11、Knowledge Project 12/3）。報告前半是今日新集的完整拆解；後半保留五台「最後已知劇集」的快速索引，方便你週末補聽。</p>
+
+  <h3 style="margin-top:0">今日掃描明細</h3>
+  <table class="data-table">
+    <tr><th>節目</th><th>今日狀態</th><th>最新一集</th><th>發佈</th><th>長度</th></tr>
+    <tr><td>Acquired</td><td>無更新</td><td>LEGO</td><td>12/06</td><td>4:01:24</td></tr>
+    <tr><td>Founders</td><td>無更新</td><td>#441 The Mind of Warren Buffett</td><td>12/10</td><td>45:30</td></tr>
+    <tr><td>All-In</td><td>無更新</td><td>#300 Anthropic Captures Washington…</td><td>12/12</td><td>1:24:28</td></tr>
+    <tr><td>My First Million</td><td>無更新</td><td>#891 Is AI coming for me and the boys?</td><td>12/11</td><td>57:17</td></tr>
+    <tr><td>Knowledge Project</td><td>無更新</td><td>Ron Johnson: Building the Apple Store</td><td>12/03</td><td>—</td></tr>
+    <tr><td>Diary of a CEO</td><td><strong>NEW</strong></td><td>No.1 Christianity Expert: They’re Lying About Jesus…</td><td>12/14</td><td>2:17:15</td></tr>
+  </table>
+
+  <!-- ================= DIARY OF A CEO ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Diary of a CEO</div>
+        <div class="pod-host">Host: Steven Bartlett</div>
+      </div>
+      <div class="badge">今日新集</div>
+    </div>
+
+    <h2 class="ep-title">No.1 Christianity Expert: They’re Lying About Jesus, I Have The Evidence! | Dr Jeremiah Johnston</h2>
+    <div class="ep-sub">發佈：2026-12-14 06:00 UTC · 長度 2 小時 17 分 15 秒 · 嘉賓：Dr Jeremiah Johnston · 類型：深度訪談（宗教／歷史／證據）</div>
+
+    <div class="one-line">一句話：這集不是在傳教，而是在做一場「證據盤點」——把耶穌放回公元一世紀的羅馬世界，用聖經以外的文物、古卷、裹屍布與早期教會證據，逐項問：「如果唔係事實，點解要作啲令自己丟臉嘅細節？」</div>
+
+    <div class="status-grid">
+      <div><span class="k">嘉賓</span><span class="v">Dr Jeremiah Johnston · 牛津受訓的歷史耶穌學者，綽號「基督教印第安納瓊斯」</span></div>
+      <div><span class="k">學術背景</span><span class="v">Society of New Testament Studies 當選成員；前 Ashmolean 博物館 Griffith Papyrology Lab 研究員</span></div>
+      <div><span class="k">著作</span><span class="v">《The Jesus Discoveries》《Body of Proof》《Unimaginable》；《The Peace of God Bible》研讀註釋作者</span></div>
+      <div><span class="k">為什麼值得聽</span><span class="v">一套處理「歷史證據 vs 宗教信仰」的思考框架：實物、文本、年代測定、作者動機</span></div>
+    </div>
+
+    <p class="quiet-note"><strong>資料說明：</strong>以下內容嚴格根據 Diary of a CEO 官方 RSS／Apple Podcasts shownotes（含 29 個章節與 5 個重點主張）整理；shownotes 沒有逐字稿，所以凡屬背景解釋、章節推論或方法論延伸，文中會標明「分析」。所有直接引號均出自官方 shownotes 原文，不會假造嘉賓對白。</p>
+
+    <h3>這一集講什麼</h3>
+    <p>節目的核心問題由第一句就寫得很白：<strong>「Can you scientifically prove the existence of Jesus without ever opening the Bible?」</strong>——不打開聖經，能否用科學與歷史方法證明耶穌存在？Dr Johnston 的角色不是牧師，而是「歷史耶穌（historical Jesus）」研究者：他受訓於新約研究、紙草學與考古脈絡，長期主張基督教信仰有可檢驗的物質基礎。</p>
+    <p>整集沿著五條主線推進：<strong>（1）聖經以外的 65 項史實</strong>；<strong>（2）死海古卷與文本傳承</strong>；<strong>（3）都靈裹屍布與年代測定爭議</strong>；<strong>（4）「尷尬細節」測試</strong>；<strong>（5）基督教如何改變羅馬社會</strong>。中段Steven 亦不斷丟出挑戰：女性經文、天堂與苦難、原罪是否設局、富人與地獄、聖誕日期、基督徒為何對經文各執一詞——嘉賓逐點回應之餘，也談及自己家庭（不育、三胞胎、婚姻）與「什麼會令他停止相信」。</p>
+
+    <table class="tl">
+      <tr><td class="t">00:00–00:16</td><td><strong>入口：包裹整場的物證</strong>——都靈裹屍布是否復活的科學證據？一個 700 年前的預言如何指向耶穌？然後鏡頭拉到 24 英尺長的大以賽亞書卷，解釋彌賽亞預言如何被保存。</td></tr>
+      <tr><td class="t">00:16–00:45</td><td><strong>認識論：信仰需要什麼樣的證據</strong>——「基督教存在了 2,000 年，是否就等於真？」「神為何不直接在天空寫字？」「福音書作者是否根本未見過耶穌？」「信聖經是否一定要先有信？」Steven 分享自己 2004 海嘯預感，討論預言與巧合；再問「耶穌仍未應驗的預言」與「沒有痛苦的天堂值不值得」。</td></tr>
+      <tr><td class="t">00:45–01:05</td><td><strong>殘酷世界與倫理張力</strong>——「Keep it if it's a boy」：耶穌出生前後的羅馬世界如何對待女嬰與棄嬰；Steven 直接挑戰聖經中關於女性的經文；為何基督徒對同一段經文可以有完全不同理解。</td></tr>
+      <tr><td class="t">01:07–01:30</td><td><strong>神學爭議與私人故事</strong>——耶穌是否真的在 12 月 25 日出生？富人能否進天國，地獄是否只是一種威脅？原罪是否一個「設局」？然後轉入個人：一枚戒指與 Audrey 的信；不育、三胞胎與婚姻中信心的維持。</td></tr>
+      <tr><td class="t">01:30–02:12</td><td><strong>實物證據與反證</strong>——聖經以外最早的耶穌記載；三十塊銀子曰背叛；親手持羅馬鞭、荊棘冠冕與十字架釘；為何裹屍布無法被複製；1898 年那張照片如何揭示裹屍布上的臉；碳定年是否證明它是假？為何每個 AI 都說裹屍布不是真的；什麼會令 Jeremiah 停止相信；最後是同日失去兩個女兒的父母故事。</td></tr>
+    </table>
+
+    <h3>核心論點</h3>
+
+    <div class="point">
+      <div class="tagline">01 · 65 項聖經外史實</div>
+      <h4>唔靠聖經，都可以重構耶穌的一生與十字架</h4>
+      <p>官方 shownotes 指出，歷史學家可以<a>不用倚賴聖經</a>，只靠公元一世紀的實物與外證重建耶穌的生平、神蹟記載與羅馬處決——例子包括公元 50 年的「耶穌杯」（Jesus Cup）與羅馬帝國錢幣。他的論點是：信仰可以基於經文，但「耶穌作為歷史人物」不必只靠經文。</p>
+      <div class="means"><strong>方法論：</strong>這叫「多源印證」——當兩條彼此獨立的資料線（基督教文獻 + 羅馬／猶太古物）指向同一人，你就有一個獨立於神學的歷史核心。對 James：判斷任何主張，先問「如果拿走最支持它的那份文件，還剩什麼？」</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">02 · 死海古卷：文本的版本控制</div>
+      <h4>2,100 年、24 英尺，與現代聖經 95% 吻合</h4>
+      <p>大以賽亞書卷（Great Isaiah Scroll）距今約 2,100 年，長約 24 英尺；官方稱它與現代聖經吻合度約 95%。這直接反駁「古代預言經過多手傳抄、像傳話遊戲一樣失真」的假設——至少以賽亞書的彌賽亞預言，在抄寫傳統中有驚人的穩定性。</p>
+      <div class="means"><strong>方法論：</strong>95% 不是「100% 無誤」，而是「主體結構在兩千年後仍可辨識」。分清楚「核心穩定」與「細節變異」，是評估任何長期資料傳承的重點。對 James：一個組織的知識資產，也要看「版本控制」是否做得好——經得起兩千年，靠的不是原稿，是抄寫紀律。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">03 · 都靈裹屍布：取樣偏差</div>
+      <h4>碳定年出錯，可能因為化驗的只是修補過的布邊</h4>
+      <p>shownotes 指出，同儕審查研究批評 1988 年的碳定年只取樣了布邊一塊「修補過的區域」，忽略了：耶路撒冷特有的花粉、真實人類血液，以及一個「需 34 萬億瓦特光能才造得出」的不可複製影像。集內由 1898 年第一張照片講到「為何 AI 全說它是假的」。</p>
+      <div class="means"><strong>方法論：</strong>這是數據科學的第一課——<em>你量度到的，取決於你抽樣到哪裡。</em>如果 sample 有 patch、有污染、有修補，結論可以整個反轉。對任何報告、盡職調查或投資決策，先問「這個數字是從哪一塊布上取下來的？」</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">04 · 「尷尬細節」測試</div>
+      <h4>如果係作嘅，點解要寫低令自己輸嘅細節？</h4>
+      <p>官方 shownotes 的原文邏輯：<a>“If first century writers were inventing a culturally acceptable religion, they would never have included humiliating accounts of Roman crucifixion or the disciples’ own failures.”</a>在史學裡這叫「尷尬標準」（criterion of embarrassment）：對作者不利、會令運動丟臉的細節，通常更可能是真的，因為虛構者沒有動機寫它。</p>
+      <div class="means"><strong>方法論：</strong>不但可用於史學，也可用來驗證商業敘事與用戶證言：真實的故事通常包含難看的成本、失敗與羞恥；完美無瑕的故事通常經過修剪。對 James：當有人向你呈報一個「完全無 downside」的計劃，你要問「為什麼沒有尷尬細節？」</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">05 · 基督教如何「再人性化」西方</div>
+      <h4>把女人、棄嬰與病人放回社會的中心</h4>
+      <p>節目指出，耶穌運動在一個殘酷的羅馬社會中扭轉了幾件事：提升女性地位、拯救被遺棄的嬰兒、催生現代醫療與慈善制度的基礎。shownotes 甚至用「Keep it if it's a boy」描述當時世界對女嬰的態度——棄嬰是常態，而早期教會收養這些被棄的孩子。</p>
+      <div class="means"><strong>行業／宏觀 insight：</strong>一個思想運動能否長期存活，不只靠教義，而是靠它能否建立「新的社會制度」：醫院、孤兒院、女性社群。對 James：任何理念要規模化，最後都要變成機構——誰被接納、誰被照顧、誰負責執行。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">06 · 對抗性提問：Steven 的挑戰</div>
+      <h4>女性經文、地獄、原罪：不是繞過，而是正面回答</h4>
+      <p>這集不是單向佈道。Steven Bartlett 明確挑戰聖經中關於女性的章節（56:09），問「富人能否進天國、地獄是否一種威脅」（1:11:46），質疑「原罪是否設局」（1:15:23），並問「為什麼基督徒對聖經可以有不同解釋」（1:00:39）。嘉賓也沒有迴避：他承認基督徒之間存在詮釋差異，並從歷史語境與文本脈絡回應。</p>
+      <div class="means"><strong>方法論：</strong>一個立場是否成熟，看它能否準確複述對手的反駁，而不是只講自己最強的版本。對 James：說服力的最高級形式，是主動把最難的問題放在桌上。</div>
+    </div>
+
+    <h3>逐章深度導讀（按官方章節）</h3>
+
+    <h4>第一幕：先看物證（00:00–00:16）</h4>
+    <p>節目刻意不從神學開始，而是從「可以拍照、可以化驗、可以摸到」的東西開始：<strong>都靈裹屍布</strong>、<strong>大以賽亞書卷</strong>、「700 年前的預言」。分析：這是一種敘事策略——先降低觀眾的防衛，讓人在「證據」的語言裡進場，然後才進入「信仰」的問題。00:09:56 的「Unrolling the 24-Foot Scroll That Predicted the Messiah」是全集第一個技術高潮：把一卷 24 英尺長的古卷攤開，將「預言」變成「可對照的文本」。00:16:59 立刻接「Does Lasting 2,000 Years Make Christianity True?」——這條問題其實是自我反駁：<strong>長壽不是真理的證明</strong>，只是傳承成功的證明。嘉賓的回答方向（分析）應該是區分「存活」與「真實」。</p>
+
+    <h4>第二幕：啟示與見證人（00:21–00:45）</h4>
+    <p>00:21:55「Why Doesn’t God Just Write It in the Sky?」問的是啟示的形式問題：為何要透過人、文本、歷史，而不是無可爭議的神蹟？00:25:55「Were the Gospels Written by People Who Never Met Jesus?」則是新約學的經典戰場：福音書的作者、年代與目擊者問題。00:31:03「Do You Need Faith to Believe the Bible Is True?」把「證據」與「信心」的關係講清楚——證據不能取代信任，但可以清除不必要的障礙。00:34:16 插入 Steven 自己的 2004 海嘯預感，討論「預言或巧合」；00:39:18 再問「耶穌仍未應驗的預言」，00:45:27 問「沒有痛苦的天堂是否值得」。這一段把「證據」推進到「意義」：就算歷史基礎成立，人要面對的仍是苦難與盼望。</p>
+
+    <h4>第三幕：羅馬世界的殘酷（00:50–01:05）</h4>
+    <p>00:50:35「Keep It if It’s a Boy」是全場最刺人的畫面：女嬰被棄、性別決定生死。這背景解釋了為何早期教會收養棄嬰會被羅馬人視為奇怪甚至危險——因為它挑戰了整個家庭的權力結構。00:56:09 的「Steven Challenges the Bible’s Verses on Women」直接觸碰宗教與現代道德的衝突。00:60:39 的「Why Christians Can’t Agree on What the Bible Means」則承認詮釋多元：同一文本，不同的歷史語境與神學預設，會得出不同結論。</p>
+
+    <h4>第四幕：神學與私人生活（01:07–01:30）</h4>
+    <p>01:07:32 聖誕日期、01:11:46 富人進天國與地獄、01:15:23 原罪是否「setup」，都是基督教最常被問的難題。Analysis：嘉賓大概會用歷史處境化（historical contextualization）回應——例如 12 月 25 日並非聖經記載，而是教會曆法與文化演變的產物；「地獄」在耶穌講論中的語境也不等於現代通俗想像。01:20:27「The Ring and Audrey’s Letter」與 01:26:28「Infertility, Triplets and Keeping Faith in a Marriage」把討論拉到脆弱處：不育、婚姻、失去。這不是裝飾，而是論證的一部分——如果一個人連自己的痛苦都不迴避，他對苦難的回答更有重量。</p>
+
+    <h4>第五幕：可觸摸的受難（01:30–02:12）</h4>
+    <p>01:30:24「The Earliest Evidence of Jesus Outside the Bible」回到最早期的教外記載；01:36:26「30 Pieces of Silver」講加略人猶大的背叛與那筆血錢；01:39:52「Holding a Roman Scourge, the Crown of Thorns and a Crucifixion Nail」是全集最具身體感的一段——主持人或嘉賓實際拿着羅馬鞭、荊棘冠冕與釘子，把十字架的刑罰從抽象符號變成物理經驗。01:47:56 之後回到裹屍布：為何無法複製（34 萬億瓦特光能之謎）、1898 年照片如何顯示負片般的臉、碳定年是否證明是假、為何每個 AI 都說它不真。02:07:17「What Would Make Jeremiah Stop Believing?」給了信仰一個 falsification 條件；02:12:16 最後是同日失去兩個女兒的父母故事，讓整場證據辯論落在真實的悲痛上。</p>
+
+    <h3>關鍵數字／主張一覽</h3>
+    <table class="data-table">
+      <tr><th>項目</th><th>數字／細節</th><th>意義</th></tr>
+      <tr><td>聖經外史實</td><td>65 項</td><td>不用聖經也可重構耶穌生平與處決</td></tr>
+      <tr><td>「耶穌杯」</td><td>約公元 50 年</td><td>最早的實物外證之一（官方例子）</td></tr>
+      <tr><td>大以賽亞書卷</td><td>約 2,100 年歷史、24 英尺長</td><td>死海古卷中最完整的抄本，對照彌賽亞預言</td></tr>
+      <tr><td>文本吻合度</td><td>約 95%</td><td>兩千年抄寫傳承仍高度保留主體</td></tr>
+      <tr><td>裹屍布影像</td><td>需約 34 萬億瓦特光能</td><td>官方稱現今技術無法複製（這是嘉賓的主張）</td></tr>
+      <tr><td>裹屍布照片</td><td>1898 年</td><td>首次攝影揭示臉部與負片般影像</td></tr>
+      <tr><td>背叛價銀</td><td>30 塊銀子</td><td>猶大與祭司長交易的金額</td></tr>
+      <tr><td>本集長度</td><td>2:17:15</td><td>29 個官方章節，屬長篇深度訪談</td></tr>
+    </table>
+
+    <h3>重點引用（取自官方 shownotes 原文）</h3>
+    <blockquote>“Can you scientifically prove the existence of Jesus without ever opening the Bible?”
+      <cite>— Diary of a CEO 官方 episode description</cite>
+    </blockquote>
+    <blockquote>“If first century writers were inventing a culturally acceptable religion, they would never have included humiliating accounts of Roman crucifixion or the disciples’ own failures.”
+      <cite>— 官方 shownotes，「The ‘Embarrassing Details’ Test」</cite>
+    </blockquote>
+    <blockquote>“The rise of the Jesus movement overturned a brutal Roman society by elevating women, rescuing abandoned infants, and inspiring the foundations of modern healthcare.”
+      <cite>— 官方 shownotes，「How Christianity Re-Humanized the West」</cite>
+    </blockquote>
+
+    <h3>技術細節：這集的三種「檢驗」</h3>
+    <ul class="check">
+      <li><strong>文本檢驗（textual criticism）：</strong>把 2,100 年前的大以賽亞書卷與現代聖經逐段對照，以 95% 吻合度回應「古代文本經過傳抄會失真」的假設。重點不是「完全一樣」，而是「核心預言結構能跨兩千年保持可辨識」。</li>
+      <li><strong>物質檢驗（archaeology／forensics）：</strong>公元 50 年「耶穌杯」、羅馬錢幣、裹屍布上的花粉（耶路撒冷特有）、人類血液、1898 年的攝影負片、影像的 3D 資訊。嘉賓主張裹屍布影像不可複製，並質疑 1988 年碳定年取樣的是修補過的邊緣。</li>
+      <li><strong>動機檢驗（criterion of embarrassment）：</strong>不是問「作者寫了什麼對自己有利」，而是問「作者為什麼要寫對自己不利的東西？」十字架的羞辱、門徒的懦弱與否認、女性首先見證復活——這些細節在當時文化裡都是扣分項，因此更可能是真實記憶而非宣傳虛構。</li>
+    </ul>
+
+    <h3>思維／行業 insight：可以帶走的四個模型</h3>
+    <div class="point">
+      <div class="tagline">模型 01 · 抽樣決定結論</div>
+      <h4>「你以為你在量度歷史，其實你在量度那塊布邊」</h4>
+      <p>碳定年爭議的核心不是「科學 vs 信仰」，而是 sampling validity：一個污染或修補過的 sample，可以令整個結論反轉。對 James：看任何 KPI、民意調查、財務盡職調查，先問「sample 是怎麼選的？有沒有 survivor bias、patch、污染？」</p>
+    </div>
+    <div class="point">
+      <div class="tagline">模型 02 · 尷尬細節＝真實性訊號</div>
+      <h4>對作者不利的細節，是最高級的防偽標籤</h4>
+      <p>作故事的人會把所有角色寫得漂亮；真實見證會留下笨拙、失敗與羞恥。應用到商業：最有說服力的客戶證言，往往包含「我們試過失敗，最後這樣解決」，而不是「用了就很爽」。也適用於盡職調查：問賣家「這筆生意最差的地方是什麼？」，答得越具體，越可信。</p>
+    </div>
+    <div class="point">
+      <div class="tagline">模型 03 · 區分「存活」與「有效」</div>
+      <h4>兩千年不倒，證明的是傳承能力，不是命題真值</h4>
+      <p>一個制度可以活很久，因為它有好的機構、文化與資源，而不是因為它的每個主張都對。節目自己把這問題放上桌（00:16:59）。對 James：不要用「市場存在很久」來代替「商業模式成立」；長壽是變數，不是證明。</p>
+    </div>
+    <div class="point">
+      <div class="tagline">模型 04 · 先講「什麼會令我改變主意」</div>
+      <h4>Falsifiability 是誠實的邊界</h4>
+      <p>02:07:17 的「What Would Make Jeremiah Stop Believing?」是全集的認識論收結。一個人若願意公開說出反證條件，他的立場就可被檢驗；若永遠沒有條件，那只是封閉系統。對 James：任何重大決定（投資、聘人、策略）開會時先寫下「見到什麼數據我們就認錯」，能省下大量沉沒成本。</p>
+    </div>
+
+    <h3>如果只聽 20 分鐘</h3>
+    <table class="tl">
+      <tr><td class="t">00:02:23</td><td>都靈裹屍布：先聽他如何把「信仰」換成「科學證據」的語言。</td></tr>
+      <tr><td class="t">00:09:56</td><td>24 英尺大以賽亞書卷：文本傳承與 95% 吻合度的核心段。</td></tr>
+      <tr><td class="t">00:25:55</td><td>福音書作者是否見過耶穌：一手見證與年代問題。</td></tr>
+      <tr><td class="t">00:56:09</td><td>Steven 挑戰女性經文：全集最尖銳的道德碰撞。</td></tr>
+      <tr><td class="t">01:39:52</td><td>親手拿羅馬鞭、荊棘冠冕與釘：把十字架從符號變回肉體。</td></tr>
+      <tr><td class="t">02:01:54</td><td>為何每個 AI 都說裹屍布不真：關於模型共識與訓練資料的討論。</td></tr>
+      <tr><td class="t">02:12:16</td><td>同日失去兩個女兒的父母：全集的倫理落點。</td></tr>
+    </table>
+
+    <h3>對 James 的一句總結</h3>
+    <p>今日只得一集，但值得聽。它的價值不在於要你信或不信，而在於示範了一套<strong>處理高爭議主張的完整方法</strong>：把實物、文本、詮釋分層；對每個年代／影像／血跡數據追問「你量度嘅係邊一部分」；用「尷尬細節」測試作者動機；最後，願意講明「什麼會令我改變主意」。<strong>你可以不同意他的結論，但這套證據紀律本身，在任何決策上都用得着。</strong></p>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <h3>其餘五台：最後已知劇集</h3>
+
+  <!-- ================= ACQUIRED ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Acquired</div>
+        <div class="pod-host">Host: Ben Gilbert &amp; David Rosenthal</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">LEGO</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-06 19:09 PST · 長度 4 小時 01 分 · <a href="https://www.acquired.fm/episodes/lego">acquired.fm/episodes/lego</a></div>
+
+    <div class="one-line">一句話：LEGO 賣的不是積木，是一套「可以不斷加蓋」的系統；它差點死於忘記這件事，又靠想起這件事活回來。</div>
+
+    <p>官方章節由 1916 年丹麥 Billund 的木作坊，一路講到 2026 年的定價與二級市場：1958 年現代積木鎖合結構誕生、90 年代過度擴張瀕臨破產、2004 年 Jørgen Vig Knudstorp 回歸核心 brick 的 turnaround、其後 Minecraft／NINJAGO／LEGO Movie 的 IP 平台化，以及 2017 年後 "Adults Welcome" 把成人收藏者變成正式戰略客群。</p>
+
+    <div class="point">
+      <div class="tagline">三個核心帶走</div>
+      <h4>系統效應（每粒新積木令舊積木更有用）／過度擴張是慢性自殺／IP 是需求槓桿不是救命草</h4>
+      <p>「Adults Welcome」把 TAM 由兒童玩具改成成人興趣消費；停產套裝在二級市場的溢價，反過來支撐一手定價。</p>
+    </div>
+
+    <blockquote>“LEGO’s genius is that it isn’t a product, but rather an entire system upon which products are built.”
+      <cite>— Acquired 官方 episode overview</cite>
+    </blockquote>
+  </section>
+
+  <!-- ================= FOUNDERS ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Founders</div>
+        <div class="pod-host">Host: David Senra</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">#441 The Mind of Warren Buffett</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-10 00:14 UTC · 長度 45 分 30 秒 · 類型：原話精選（無嘉賓）</div>
+
+    <div class="one-line">一句話：45 分鐘、24 段 Buffett 原話，主題只有一個——用「內部記分卡」過一生，並用同一套紀律管資本。</div>
+
+    <p>David Senra 剪出的 Buffett 思想精選：資本配置、機會成本、生意質量、聲譽、組織衰敗（ABC：Arrogance、Bureaucracy、Complacency）與人生。結構由「什麼是好生意」→「什麼是好機會」→「什麼是好人生」。</p>
+
+    <div class="point">
+      <div class="tagline">核心句子</div>
+      <h4>護城河優先於短期數字；機會成本是唯一的篩子</h4>
+      <p>“When short-term and long-term conflict, widening the moat must take precedence.”（0:00）<br>“If we’ve got one great thing to do more of, we are not interested in anything that is not better than that.”（4:35）<br>“Big opportunities come infrequently. When it’s raining gold, reach for a bucket, not a thimble.”（6:25）</p>
+    </div>
+
+    <p>其他重點：船的選擇大於划船努力、聲譽不可蝕、避免巨龍勝過屠龍、以及內在記分卡（inner scorecard）才是快樂的路。</p>
+  </section>
+
+  <!-- ================= ALL-IN ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">All-In</div>
+        <div class="pod-host">Host: Chamath · Jason · Sacks · Friedberg</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">#300 Anthropic Captures Washington, Regulatory Panic, Open Source Targeted, Fed Hikes, Recession Risk</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-12 01:49 UTC · 長度 1 小時 24 分 28 秒 · 節目：Episode 300</div>
+
+    <div class="one-line">一句話：第 300 集，四位主持把「AI 監管」拆成一條權力問題——誰有權定義安全，誰就有權定義市場邊界。</div>
+
+    <p>官方章節：Dario 獲 TIME Person of the Year；開源模型的 token 用量與支出正超越閉源；Anthropic 的權力擴張與「開源終結？」；潛在開源限制的負面影響；Nvidia 新的 end-to-end compliance／晶片追蹤商業模式；以及衰退風險、Fed 再加息、AI 債務傳染。</p>
+
+    <div class="point">
+      <div class="tagline">核心張力</div>
+      <h4>安全（safety）與市場准入（market access）是同一枚硬幣</h4>
+      <p>當「誰有權定義安全」被寫成法規，監管的真正效果往往不是安全，而是市場結構重組：大玩家合規成本可吸收，小玩家被排除。這也是今集把「open source targeted」放在標題的原因。</p>
+    </div>
+  </section>
+
+  <!-- ================= MY FIRST MILLION ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">My First Million</div>
+        <div class="pod-host">Host: Sam Parr &amp; Shaan Puri</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">#891 Is AI coming for me and the boys?</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-11 11:00 UTC · 長度 57 分 17 秒 · 節目：Episode 891 · <a href="https://www.mfmpod.com/episodes/">mfmpod.com</a></div>
+
+    <div class="one-line">一句話：三個模型、十五盤生意、每人一千美金、77 小時——全部蝕錢；但蝕錢的方式，比賺錢更能看出誰是真正的代理人。</div>
+
+    <p>官方章節由 Andon Labs 的實驗開始：AI agents 拿到一千美元、自主開公司、跑 77 小時；再談「Self-Sustaining Agents（SSA）」、「Make Me a Million」、Sam 自己做的 app、以及「真實世界是最好的 eval」。中後段拆 AI app idea、與 AI 相關的小生意機會。</p>
+
+    <div class="point">
+      <div class="tagline">核心重點</div>
+      <h4>真實世界是最終 eval：會賺錢不等於會經營</h4>
+      <p>模型可以寫 code、出 campaign、做客服，但當它們被丟進真實市場，面對付款、物流、退貨、信任與時間，結果全軍覆沒。這集用一個小實驗，把「AI 能否取代生意人」由口水戰變成一張損益表。</p>
+    </div>
+  </section>
+
+  <!-- ================= KNOWLEDGE PROJECT ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Knowledge Project</div>
+        <div class="pod-host">Host: Shane Parrish</div>
+      </div>
+      <div class="badge quiet">最近無更新</div>
+    </div>
+
+    <h2 class="ep-title">Ron Johnson: Building the Apple Store with Steve Jobs</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-03 10:55 UTC · 嘉賓：Ron Johnson（Apple Store 創造者、前 JCPenney CEO）· <a href="https://fs.blog/knowledge-project-podcast/ron-johnson/">fs.blog 節目頁</a></div>
+
+    <div class="one-line">一句話：蘋果店不是零售，是「把恐懼拿走」的服務業；而 Ron Johnson 用 JCPenney 的失敗，證明會建願景不等於會做營運。</div>
+
+    <p>Ron Johnson 在 Target 管過 100,000 件商品的門店，初見 Steve Jobs 時蘋果只有四件產品、放得下一張小桌子——他問：「就這樣？」此後每週二，兩人會在 Cupertino 附近的貨倉一起設計 Apple Store。節目的核心是兩種能力的對照：從零創造體驗（Apple Store）與在既有組織裡執行變革（JCPenney）。</p>
+
+    <div class="point">
+      <div class="tagline">核心重點</div>
+      <h4>體驗設計是把「人類的恐懼」具體化，然後逐個移除</h4>
+      <p>Apple Store 的成功不在坪效，而在它重寫了顧客與科技的關係：Genius Bar 解決怕壞、可試用解決怕買錯、透明定價解決怕被騙。這也是為何同樣的直覺搬到 JCPenney 會失敗——願景不能代替組織能力。</p>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>報告方法：</strong>直取 6 個 RSS feed（全部 HTTP 200），以 GUID 對比 <code>state.json</code> 找出未掃描集數；今日結果為 1（Diary of a CEO 新集）。新集內容取自官方 RSS／Apple Podcasts shownotes（29 個章節、5 個重點主張、官方簡介）；其餘五台為「最後已知劇集」索引，內容沿用官方 shownotes 與日前報告，未有新集時不重覆灌水。</p>
+    <p><strong>未能核實／已避免的內容：</strong>本集無公開逐字稿，因此沒有虛構嘉賓逐字對白；所有引號均為官方 shownotes 原文。章節內若干細節（例如嘉賓對個別經文的具體答覆）只能按章節標題與 shownotes 推斷，文中已標明「分析」。裹屍布「34 萬億瓦特」與「95% 吻合度」為節目／嘉賓主張，非本報告獨立驗證的科學結論。</p>
+    <p>產生時間：2026-12-14 09:53 UTC ／ 17:53 HKT · 掃描器 <code>scanner/</code> · 下次掃描：2026-12-15 09:53 UTC</p>
+  </footer>
+
+</div>
+</body>
+</html>
