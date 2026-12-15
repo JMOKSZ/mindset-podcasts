@@ -1,5 +1,5 @@
 {
- "lastScan": "2026-12-14T09:53:00Z",
+ "lastScan": "2026-12-15T09:54:16Z",
  "scannedEpisodes": {
   "acquired": [
    "465fbb3b-6d71-49ed-a233-de82bc41b034",
@@ -3071,20 +3071,14 @@
   ]
  },
  "lastScanResult": {
-  "date": "2026-12-11",
-  "new": 1,
+  "date": "2026-12-15",
+  "new": 0,
   "podcasts": 6,
-  "noUpdate": 5,
-  "episodes": [
-   {
-    "podcast": "diary-of-a-ceo",
-    "guid": "flightcast:01M8YKEEQV24F16PJT79QN6CXG",
-    "title": "Most Replayed Moment: How To Get Ahead Before The New Year Even Starts! James Clear"
-   }
-  ]
+  "noUpdate": 6,
+  "episodes": []
  },
- "lastRun": "2026-12-11T09:56:00Z",
- "lastReport": "daily-report-2026-12-11.html",
+ "lastRun": "2026-12-15T09:54:16Z",
+ "lastReport": "daily-report-2026-12-15.html",
  "feedAudit": {
   "checkedAt": "2026-11-15T09:58:00Z",
   "knowledge-project": {
@@ -3106,5 +3100,5 @@
    "note": "job-sheet feed allinpodcast.co unused; libsyn feed healthy"
   }
  },
- "lastScanNote": "2026-12-11: 1 new (6/6 feeds HTTP 200); only DOAC opened — \"Most Replayed Moment: How To Get Ahead Before The New Year Even Starts! James Clear\" (19:20, re-cut of 2025-12-11 full ep 2h11m). 5 feeds silent: KP 8d, All-In 6d, Acquired 5d, MFM 2d, Founders 1d."
+ "lastScanNote": "2026-12-15: 0 new (6/6 feeds HTTP 200); all six feeds unchanged since last scan - Acquired LEGO (12/06), Founders #441 (12/10), All-In #300 (12/12), MFM #891 (12/11), KP Ron Johnson (12/03), DOAC Jeremiah Johnston (12/14)."
 }
