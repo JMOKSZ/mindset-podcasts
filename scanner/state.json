@@ -1,5 +1,5 @@
 {
- "lastScan": "2026-12-15T09:54:16Z",
+ "lastScan": "2026-12-16T09:54:08Z",
  "scannedEpisodes": {
   "acquired": [
    "465fbb3b-6d71-49ed-a233-de82bc41b034",
@@ -3071,14 +3071,14 @@
   ]
  },
  "lastScanResult": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "new": 0,
   "podcasts": 6,
   "noUpdate": 6,
   "episodes": []
  },
- "lastRun": "2026-12-15T09:54:16Z",
- "lastReport": "daily-report-2026-12-15.html",
+ "lastRun": "2026-12-16T09:54:08Z",
+ "lastReport": "daily-report-2026-12-16.html",
  "feedAudit": {
   "checkedAt": "2026-11-15T09:58:00Z",
   "knowledge-project": {
@@ -3100,5 +3100,5 @@
    "note": "job-sheet feed allinpodcast.co unused; libsyn feed healthy"
   }
  },
- "lastScanNote": "2026-12-15: 0 new (6/6 feeds HTTP 200); all six feeds unchanged since last scan - Acquired LEGO (12/06), Founders #441 (12/10), All-In #300 (12/12), MFM #891 (12/11), KP Ron Johnson (12/03), DOAC Jeremiah Johnston (12/14)."
+ "lastScanNote": "2026-12-16: 0 new (6/6 feeds HTTP 200). Last eps unchanged: Acquired LEGO 12/06, Founders #441 12/10, All-In #300 12/12, MFM #891 12/11, KP Ron Johnson 12/03 (13-day gap - flagged), DOAC Jeremiah Johnston 12/14. MFM missed usual Wed slot; watch both."
 }
