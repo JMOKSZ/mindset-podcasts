@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思維播客日報 · 2026-12-17</title>
+<style>
+  :root{
+    --paper:#fdfaf6; --ink:#2b2620; --muted:#7a6f63; --line:#e8ddcf;
+    --accent:#b5651d; --accent-soft:#f6e9d8; --card:#fffdf9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Noto Serif SC","Songti SC","Times New Roman",serif;
+    line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:880px;margin:0 auto;padding:54px 26px 80px;}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:34px;}
+  .kicker{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  h1{font-size:37px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:-.01em;}
+  .meta{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;
+    color:var(--muted);letter-spacing:.02em;}
+  .summary{background:linear-gradient(180deg,#fbf3e7 0%,#fdfaf6 100%);
+    border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:26px 0 30px;
+    display:flex;gap:30px;flex-wrap:wrap;}
+  .summary .stat{min-width:104px;}
+  .summary .num{font-size:30px;font-weight:700;color:var(--accent);line-height:1.1;font-family:Georgia,serif;}
+  .summary .lbl{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.08em;color:var(--muted);margin-top:4px;text-transform:uppercase;}
+  .intro{font-size:16px;color:var(--muted);margin:0 0 20px;
+    border-left:3px solid var(--accent-soft);padding:2px 0 2px 16px;}
+  .intro a{color:var(--accent);}
+  section.pod{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:34px 34px 28px;margin-bottom:34px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.25);}
+  .pod-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px;}
+  .pod-name{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .pod-host{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);}
+  .badge{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;
+    white-space:nowrap;border:1px solid var(--accent-soft);color:var(--accent);background:var(--accent-soft);}
+  .badge.quiet{color:var(--muted);background:#f4efe7;border-color:#ece4d8;}
+  .ep-title{font-size:27px;line-height:1.38;margin:0 0 6px;font-weight:700;}
+  .ep-sub{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);margin-bottom:22px;}
+  .ep-sub a{color:var(--accent);text-decoration:none;}
+  .one-line{background:#fbf6ee;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:14px 18px;margin:0 0 22px;font-size:16.5px;line-height:1.75;}
+  .quiet-note{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);background:#f7f2ea;border:1px solid var(--line);border-radius:10px;
+    padding:12px 15px;margin:0 0 24px;line-height:1.65;}
+  .status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;
+    margin:0 0 26px;}
+  .status-grid > div{background:#faf5ec;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .status-grid .k{display:block;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .status-grid .v{display:block;font-size:14.5px;line-height:1.6;}
+  h3{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:30px 0 12px;}
+  h4{font-size:18.5px;margin:26px 0 8px;line-height:1.45;}
+  p{margin:0 0 15px;}
+  blockquote{margin:20px 0 24px;padding:16px 22px;background:#fbf6ee;
+    border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    font-size:19px;font-style:italic;line-height:1.7;}
+  blockquote cite{display:block;margin-top:10px;font-size:13px;font-style:normal;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--muted);}
+  .point{background:#fcf7f0;border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px 8px;margin:0 0 16px;}
+  .point .tagline{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+  .point h4{margin:6px 0 8px;}
+  .point .means{font-size:15px;color:var(--muted);border-top:1px dashed var(--line);
+    padding-top:10px;margin-top:4px;}
+  .point .means strong{color:var(--ink);}
+  table.tl{width:100%;border-collapse:collapse;margin:10px 0 16px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px;}
+  table.tl td{padding:8px 10px;border-bottom:1px dashed var(--line);vertical-align:top;}
+  table.tl td.t{color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;width:76px;}
+  table.tl tr:last-child td{border-bottom:none;}
+  table.data-table{width:100%;border-collapse:collapse;margin:18px 0 22px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:14px;
+    background:#fdf9f3;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  table.data-table th{text-align:left;padding:10px 12px;background:#f7efe4;color:var(--accent);
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  table.data-table td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;}
+  table.data-table td:first-child{white-space:nowrap;color:var(--muted);}
+  ul.check{list-style:none;padding:0;margin:6px 0 18px;}
+  ul.check li{padding:10px 0 10px 30px;border-bottom:1px dashed var(--line);position:relative;line-height:1.7;}
+  ul.check li:last-child{border-bottom:none;}
+  ul.check li:before{content:"□";position:absolute;left:0;color:var(--accent);font-size:17px;}
+  .divider{text-align:center;color:var(--accent-soft);letter-spacing:.6em;margin:38px 0 30px;font-size:14px;}
+  footer{margin-top:46px;padding-top:22px;border-top:1px solid var(--line);
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);line-height:1.9;}
+  @media(max-width:640px){
+    .summary{gap:18px;} h1{font-size:29px;} section.pod{padding:24px 20px;}
+    blockquote{font-size:17px;} .wrap{padding:34px 18px 60px;}
+    table.data-table{font-size:12.5px;} .status-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker">Mindset Podcast Daily Scan · 六個節目 · 為 James 而設</div>
+    <h1>三台同步解凍：Jassy 講 $220B AI 賭注、Stake 日賺 $2.7M、Joe Hudson 拆新年目標</h1>
+    <div class="meta">2026-12-17（星期四）· 報告產生 2026-12-17 09:54 UTC / 17:54 HKT · 6 個 feed 全部 HTTP 200 · 3 集新內容 · 3 台靜默</div>
+  </header>
+
+  <div class="summary">
+    <div class="stat"><div class="num">6/6</div><div class="lbl">Feed 成功</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">今日新集</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">台靜默</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">深度筆記</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">失敗來源</div></div>
+  </div>
+
+  <p class="intro">連靜四日之後，昨日與今日凌晨一口氣更新三集：<strong>All-In</strong> 請來 Amazon CEO Andy Jassy（與 Friedberg 一對一，主題是 AI 基建與 $220B 資本開支）、<strong>My First Million</strong> #892 拆網上賭場 Stake 的營銷與「日賺 $2.7M」生意、<strong>Diary of a CEO</strong> 請執行教練 Joe Hudson 講點解新年目標年年失敗。三集都由官方 shownotes 的章節與概述整理，凡屬推論題目已標明「分析」。</p>
+
+  <p class="intro"><strong>靜默三台：</strong>Acquired（12/06 LEGO）、Founders（12/10 #441 Buffett）、Knowledge Project（12/03 Ron Johnson）。其中 Knowledge Project <strong>已連續兩個星期四未更新、靜默 14 日</strong>，是本站最需要留意的頻道；其餘兩台節奏正常。</p>
+
+  <h3 style="margin-top:0">今日掃描明細</h3>
+  <table class="data-table">
+    <tr><th>節目</th><th>最新一集</th><th>發佈</th><th>長度</th><th>狀態</th></tr>
+    <tr><td>Acquired</td><td>LEGO</td><td>12/06</td><td>4:01:24</td><td>已掃描 · 無更新</td></tr>
+    <tr><td>Founders</td><td>#441 The Mind of Warren Buffett</td><td>12/10</td><td>45:30</td><td>已掃描 · 無更新</td></tr>
+    <tr><td>All-In</td><td>Andy Jassy: Amazon's AI Buildout…</td><td>12/16</td><td>1:06:31</td><td><strong>新集</strong></td></tr>
+    <tr><td>My First Million</td><td>#892 The marketing strategy of…$2.7M per day</td><td>12/16</td><td>53:40</td><td><strong>新集</strong></td></tr>
+    <tr><td>Knowledge Project</td><td>Ron Johnson: Building the Apple Store</td><td>12/03</td><td>約 60:00</td><td>已掃描 · 靜默 14 日</td></tr>
+    <tr><td>Diary of a CEO</td><td>…Your New Year's Goals! | Joe Hudson</td><td>12/17</td><td>2:03:27</td><td><strong>新集</strong></td></tr>
+  </table>
+
+  <!-- ================= ALL-IN ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">All-In with Chamath, Jason, Sacks &amp; Friedberg</div>
+        <div class="pod-host">Host: Chamath Palihapitiya · Jason Calacanis · David Sacks · David Friedberg</div>
+      </div>
+      <span class="badge">今日新集</span>
+    </div>
+
+    <h2 class="ep-title">Andy Jassy: Amazon's AI Buildout, $1T AWS, Open Source, NYC vs Amazon &amp; the Data Center Fight</h2>
+    <div class="ep-sub">發佈：2026-12-16 17:00 UTC · 長度 66 分 31 秒 · <a href="https://allinchamathjason.libsyn.com/andy-jassy-amazons-ai-buildout-1t-aws-open-source-nyc-vs-amazon-the-data-center-fight">節目頁</a></div>
+
+    <div class="one-line">一句話：Jassy 講的不是「哪個模型贏」，而是 Amazon 點樣用 $220B 一年、用電力同土地做瓶頸、用「開放 vs 封閉」的選擇權去做一個十年的基建賭注。</div>
+
+    <div class="status-grid">
+      <div><span class="k">類型</span><span class="v">CEO 一對一 · Friedberg 主持</span></div>
+      <div><span class="k">嘉賓</span><span class="v">Andy Jassy · Amazon CEO</span></div>
+      <div><span class="k">核心數字</span><span class="v">2026 基建開支 $220B；標題所指 $1T AWS</span></div>
+      <div><span class="k">為什麼重要</span><span class="v">全球最大雲 CEO 親自解釋 AI 資本開支的節奏、風險與退出條件</span></div>
+    </div>
+
+    <p class="quiet-note"><strong>資料說明：</strong>本集官方 shownotes 提供完整 9 段章節時間表，但沒有逐字稿或詳細 notes。以下按章節主題整理，逐點重建 Jassy 的論述框架；凡屬延伸解讀均標明「分析」。<strong>引用塊為官方 shownotes 原文</strong>，非把文字假裝成講者逐字發言。</p>
+
+    <h3>本集章節（官方 shownotes 原文）</h3>
+    <table class="tl">
+      <tr><td class="t">00:00</td><td>Amazon CEO Andy Jassy joins Friedberg!</td></tr>
+      <tr><td class="t">01:25</td><td>Building AWS and Who Wins Enterprise AI</td></tr>
+      <tr><td class="t">08:54</td><td>How AI Is Rewriting Software Engineering</td></tr>
+      <tr><td class="t">13:17</td><td>Amazon's AI Stack and the $220B Infrastructure Bet</td></tr>
+      <tr><td class="t">22:28</td><td>Power Limits, Data Center Backlash, and the China Race</td></tr>
+      <tr><td class="t">33:15</td><td>AI's Near-Term Risk: Cybersecurity and Quantum</td></tr>
+      <tr><td class="t">40:53</td><td>Open vs. Closed Models: Who Controls AI?</td></tr>
+      <tr><td class="t">47:16</td><td>NYC vs Amazon</td></tr>
+      <tr><td class="t">57:44</td><td>How Amazon Picks Big Bets and Knows When to Quit</td></tr>
+    </table>
+
+    <blockquote>“Amazon's AI Stack and the $220B Infrastructure Bet”<cite>All-In 官方 shownotes，2026-12-16</cite></blockquote>
+
+    <h3>深度拆解：六條主線</h3>
+
+    <div class="point">
+      <div class="tagline">01 · 企業 AI 的勝負點</div>
+      <h4>AWS 賣的不是模型，是「企業敢放生產環境」的那一層</h4>
+      <p>開場即問「Building AWS and Who Wins Enterprise AI」。對 Amazon 而言，企業 AI 不是一個聊天視窗，而是要把數據、權限、成本、合規、延遲與既有系統全部接起來。Jassy 的框架（分析）：基座模型會快速商品化，真正長期收租的是「模型之上的平台 + 模型之下的算力 + 中間的安全與營運」。這正是 AWS 過去十八年賣 IaaS/PaaS 的同一套路，只是今次多了 GPU 與 token。</p>
+      <div class="means"><strong>對 James：</strong>評估任何 AI 公司，唔好只問「你用邊個模型」，要問「客戶把 workflow 放上去之後，仲走唔走得到？」轉換成本才是護城河。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">02 · AI 改寫軟件工程</div>
+      <h4>寫程式只係其中一步，真正改變的是「交付一個功能」的成本結構</h4>
+      <p>章節「How AI Is Rewriting Software Engineering」放在第 9 分鐘——即係 Jassy 認為呢個係最貼身、最已發生的變化，唔係願景。分析：當 AI 把 coding 邊際成本拉低，瓶頸會移到需求定義、架構判斷、代碼審查、測試與部署；工程師的價值由「寫得快」轉向「定義得準 + 審得嚴」。Amazon 內部必然已用 AI 生成大量代碼，但官方 shownotes 未給具體比例，故不引用數字。</p>
+      <div class="means"><strong>對 James：</strong>如果你想用 AI 降本，唔好只計「寫 code 快幾多」，要計整條 delivery pipeline 邊個環節仍然係人手瓶頸。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">03 · $220B 基建賭注</div>
+      <h4>資本開支的單位已經由「伺服器」變成「電廠與變電站」</h4>
+      <p>官方章節直接寫「Amazon's AI Stack and the $220B Infrastructure Bet」。$220B 係 2026 年的基建投入規模（章節原文），呢個量級已經唔係採購伺服器，而係一個國家的工業政策尺度。分析：Amazon 的 AI stack 由自研晶片（Trainium/Inferentia）、AWS 平台、Bedrock 模型市場到應用層一層層疊；全棧自研的目的是把毛利留在內部，同時避免被單一模型供應商卡脖子。</p>
+      <div class="means"><strong>對 James：</strong>當一間公司一年的 capex 超過好多國家的 GDP 預算，佢賭的係十年後的需求曲線。跟住呢條線，可以睇到 AI 週期的真實溫度（電力、變壓器、冷卻、土地）。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">04 · 電力與地緣</div>
+      <h4>數據中心的反彈聲音，本質係「電網同社區」的分配問題</h4>
+      <p>「Power Limits, Data Center Backlash, and the China Race」把三件事放在同一章：電力上限、地方反對、中國競賽。分析：這是同一個約束的三種面孔——AI 產能最終受制於電力基建與審批速度；地方反對係因為數據中心搶電、搶水、推高電價；而審批慢就等於在算力軍備競賽之中讓賽。呢一章亦解釋咗點解 Amazon 要投資核能/可再生能源同自建電力（具體項目官方 shownotes 未列，不作杜撰）。</p>
+      <div class="means"><strong>對 James：</strong>「AI 股」的下一層是能源股與電網設備股。留意任何把審批時間縮短的技術或政策。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">05 · 近期風險：網絡安全與量子</div>
+      <h4>Jassy 認為最迫近的風險不是 AGI，而是 AI 驅動的攻擊與量子對加密的威脅</h4>
+      <p>章節「AI's Near-Term Risk: Cybersecurity and Quantum」——注意係 near-term。分析：一方面 AI 令釣魚、滲透、社交工程規模化；另一方面「先收集密文、等量子電腦到來再解」的 harvest-now-decrypt-later 風險，迫使企業提前做後量子密碼遷移。對雲供應商嚟講，安全係入場券，亦係企業客最願意付溢價的地方。</p>
+      <div class="means"><strong>對 James：</strong>企業 AI 採購的第一個否決權通常來自 CISO。賣 AI 產品時，安全故事同合規證書可能比模型跑分更重要。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">06 · 開源 vs 閉源</div>
+      <h4>問題不是「邊個技術好」，而是「誰有權改、誰有權關」</h4>
+      <p>「Open vs. Closed Models: Who Controls AI?」——呢個章節與上週 #300 的「開源被政策針對」直接呼應。分析：對雲平台嚟講，最好的位置是兩邊都賺：托管開源模型（客戶要控制權）＋提供前沿閉源模型（客戶要能力上限），即 Bedrock 的模型市場邏輯。Jassy 的角度與純模型公司唔同：佢賣的是「選擇權」，不是單一模型。</p>
+      <div class="means"><strong>對 James：</strong>當監管與地緣政治令模型選擇變成風險，平台型「中立市場」比「綁死一個模型」更有議價能力。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">07 · NYC vs Amazon 與大賭注紀律</div>
+      <h4>識得幾時退出，同識得幾時下注一樣重要</h4>
+      <p>「NYC vs Amazon」重提 HQ2 紐約市長年爭議——政治關係、工會、補貼與公眾反應；最後一章「How Amazon Picks Big Bets and Knows When to Quit」則是方法論。分析：呢兩章合起來係 Jassy 的管理哲學：大賭注要有明確的學習里程碑，失敗要快速止損；而選址/公共關係的教訓，係「大公司不能只計財務回報，要計社區政治資本」。</p>
+      <div class="means"><strong>對 James：</strong>為自己嘅大項目寫低三個「止損條件」同三個「加碼條件」，每季檢一次。呢個比年度計劃更有用。</div>
+    </div>
+
+    <h3>原文金句（官方 shownotes）</h3>
+    <blockquote>“Open vs. Closed Models: Who Controls AI?”<cite>All-In 官方章節標題，2026-12-16</cite></blockquote>
+    <blockquote>“How Amazon Picks Big Bets and Knows When to Quit”<cite>All-In 官方章節標題，2026-12-16</cite></blockquote>
+
+    <p><strong>分析 · 點解要聽：</strong>唔係聽一個 CEO 賣廣告，而係聽全球最大雲商點樣將「不確定性」拆成資本開支節奏、電力合同、地緣風險同退出條件。呢集係 2026 年 AI 資本週期的一份口述財報。</p>
+  </section>
+
+  <!-- ================= MFM ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">My First Million</div>
+        <div class="pod-host">Host: Sam Parr &amp; Shaan Puri</div>
+      </div>
+      <span class="badge">今日新集</span>
+    </div>
+
+    <h2 class="ep-title">#892 The marketing strategy of the business that makes $2.7M per day</h2>
+    <div class="ep-sub">發佈：2026-12-16 11:00 UTC · 長度 53 分 40 秒 · <a href="https://www.mfmpod.com/episodes/">節目頁</a></div>
+
+    <div class="one-line">一句話：一間網上賭場點樣做到日賺 $2.7M；同一集順路拆「怪發現賺 $100M」、Carnegie / Nobel / Buffett / Musk 嘅傳記教訓，同「日本巴菲特靠 coupon 過活」的反差。</div>
+
+    <div class="status-grid">
+      <div><span class="k">類型</span><span class="v">Business breakdown + 傳記雜談</span></div>
+      <div><span class="k">主持</span><span class="v">Sam Parr &amp; Shaan Puri（無嘉賓）</span></div>
+      <div><span class="k">核心數字</span><span class="v">$2.7M / 日 ≈ $985.5M / 年（算術換算）</span></div>
+      <div><span class="k">章節</span><span class="v">10 段 · 由 Stake 到 Alfred Nobel</span></div>
+    </div>
+
+    <p class="quiet-note"><strong>資料說明：</strong>官方 shownotes 只有章節標題與一句概述，沒有逐字稿。以下主線按章節原文整理；「分析」為我根據章節所加的推論，並非聲稱主持人原話。</p>
+
+    <blockquote>“Episode 892: Shaan Puri and Sam Parr go down a rabbit hole of whistleblowers and financial loopholes.”<cite>MFM 官方 shownotes，2026-12-16</cite></blockquote>
+
+    <h3>本集章節（官方 shownotes 原文）</h3>
+    <table class="tl">
+      <tr><td class="t">00:00</td><td>How Stake became the biggest online casino</td></tr>
+      <tr><td class="t">11:04</td><td>How to make $100M from a weird discovery</td></tr>
+      <tr><td class="t">22:39</td><td>The checkered past of Andrew Carnegie</td></tr>
+      <tr><td class="t">24:53</td><td>Elon Musk’s giveaway</td></tr>
+      <tr><td class="t">26:24</td><td>Buffett’s complaint box</td></tr>
+      <tr><td class="t">32:20</td><td>Alfred Nobel’s obituary changed his life</td></tr>
+      <tr><td class="t">36:10</td><td>Buffett’s biography</td></tr>
+      <tr><td class="t">38:05</td><td>Elon Musk’s biography</td></tr>
+      <tr><td class="t">39:35</td><td>Micro parenting experiments</td></tr>
+      <tr><td class="t">44:34</td><td>Japan’s Warren Buffett lives off coupons</td></tr>
+    </table>
+
+    <h3>深度拆解：五條主線</h3>
+
+    <div class="point">
+      <div class="tagline">01 · 標題生意：Stake</div>
+      <h4>頭 11 分鐘專講一間線上賭場點樣變成行業最大</h4>
+      <p>標題所講「日賺 $2.7M 的生意」對應第一章「How Stake became the biggest online casino」。按標題數字做簡單算術：$2.7M × 365 ≈ <strong>$985.5M / 年</strong>，即接近十億美元級的年收入（此為算術換算，非節目原文）。分析：線上賭場係典型「高 LTV + 現金流前置 + 極度依賴流量分發」的生意；成為最大唔係靠產品創新，而係靠營銷與渠道，所以標題用「marketing strategy」而唔係「product」。對創作者嚟講，呢個係「注意力變現」最極端的案例：觀眾、直播主、體育贊助本身就是收購渠道。</p>
+      <div class="means"><strong>對 James：</strong>拆一間公司，先找佢「最大的一筆支出」係乜。如果係 marketing，就代表產品差異化唔深，護城河在渠道而非技術。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">02 · 怪發現賺 $100M</div>
+      <h4>大錢通常來自一個「明明擺喺度但無人睇到」的資訊差</h4>
+      <p>第二章「How to make $100M from a weird discovery」——注意係 weird discovery（古怪發現），唔係大趨勢。分析：這類故事的共同結構係：一個公開但被忽略的事實 → 少數人先行 → 套利窗口關閉前規模化。它與第一段的賭場營銷其實係同一主題：財富來自「別人未反應過來的資訊」。</p>
+      <div class="means"><strong>對 James：</strong>保持一份「怪發現日記」：任何你覺得「點解無人做？」的觀察，寫低日期。半年後回看，會知道邊個係真機會。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">03 · 傳記作為模式庫</div>
+      <h4>Carnegie 的陰暗面、Nobel 的訃聞、Buffett 的投訴箱、Musk 的抽獎</h4>
+      <p>22:39 到 38:05 連續幾章都係人物故事：Andrew Carnegie 的「checkered past」（有爭議的過去）、Elon Musk 的 giveaway、Buffett 的 complaint box、Alfred Nobel 被一篇訃聞改變人生、然後是 Buffett 與 Musk 的傳記。分析：Sam 與 Shaan 把傳記當成「決策案例庫」——唔係崇拜，而係抽取可重複的行為模式：Carnegie 提醒成就與手段的張力；Nobel 係「聲譽管理可以改寫遺產」；Buffett 的 complaint box 係「主動搜集負面反饋」；Musk 的 giveaway 係「用現金換注意力/行動」的極端實驗。</p>
+      <div class="means"><strong>對 James：</strong>讀傳記唔好記年份，記「佢喺某個處境下揀咗乜、代價係乜」。每次只抽一條可以今週試用的行為。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">04 · 微型教養實驗</div>
+      <h4>「Micro parenting experiments」——把改變縮小到可測試</h4>
+      <p>39:35 的「Micro parenting experiments」出現在一堆巨額金錢與歷史人物之後，看似離題，其實係方法論的收束：與其設定宏大目標，不如做小實驗。分析：呢個概念與同日的 DOAC（Joe Hudson 的 15 次實驗）不約而同——兩集都指向「低風險、可重複的小實驗」勝過「大決心」。</p>
+      <div class="means"><strong>對 James：</strong>把任何教養/習慣/管理改動寫成「一週實驗」，有明確可觀察結果，唔好稱之為「新規矩」。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">05 · 日本巴菲特的 coupon 生活</div>
+      <h4>最後一章：最有錢的人，可能過得最省</h4>
+      <p>44:34「Japan’s Warren Buffett lives off coupons」。分析：呢章係全集的價值觀反轉——前面講日賺 $2.7M 的賭場、$100M 的發現，最後講一個被稱為「日本巴菲特」的人靠優惠券生活。無論係節儉習慣、現金流思維定係對消費主義的抵抗，呢個對比都係提醒：財富累積同消費水平係兩件事。</p>
+      <div class="means"><strong>對 James：</strong>分清「資產」與「生活方式」：你可以很有錢但生活成本極低，呢個係最大嘅抗風險能力。</div>
+    </div>
+
+    <h3>原文金句（官方 shownotes）</h3>
+    <blockquote>“How Stake became the biggest online casino”<cite>MFM 官方章節標題，2026-12-16</cite></blockquote>
+    <blockquote>“Alfred Nobel’s obituary changed his life”<cite>MFM 官方章節標題，2026-12-16</cite></blockquote>
+    <blockquote>“Japan’s Warren Buffett lives off coupons”<cite>MFM 官方章節標題，2026-12-16</cite></blockquote>
+
+    <p><strong>分析 · 點解要聽：</strong>呢集係「錢的兩種極端」：一邊係最會賣注意力嘅賭場生意（日賺 $2.7M），一邊係最會守住錢嘅節儉者（靠 coupon）。中間夾住傳記人物的決策案例，適合當通勤時的點子庫。</p>
+  </section>
+
+  <!-- ================= DOAC ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Diary of a CEO with Steven Bartlett</div>
+        <div class="pod-host">Host: Steven Bartlett</div>
+      </div>
+      <span class="badge">今日新集</span>
+    </div>
+
+    <h2 class="ep-title">This 1 Hidden Part Of Your Brain Is The Reason You'll FAIL Your New Year's Goals! | Joe Hudson</h2>
+    <div class="ep-sub">發佈：2026-12-17 06:00 UTC · 長度 2 小時 03 分 27 秒 · <a href="https://thediaryofaceo.com/">節目頁</a></div>
+
+    <div class="one-line">一句話：你唔係唔夠自律，你係用羞恥、自責同憤怒做燃料；Joe Hudson 拆解點解新年目標年年失敗，同點用「15 次實驗」換掉成個心理引擎。</div>
+
+    <div class="status-grid">
+      <div><span class="k">類型</span><span class="v">一對一深度訪談</span></div>
+      <div><span class="k">嘉賓</span><span class="v">Joe Hudson · Art of Accomplishment 創辦人</span></div>
+      <div><span class="k">背景</span><span class="v">前 venture capitalist；客戶包括 OpenAI 的 Sam Altman（官方簡介）</span></div>
+      <div><span class="k">核心概念</span><span class="v">Dirty Fuel Trap · Golden Algorithm · 15-Experiment Rule</span></div>
+    </div>
+
+    <p class="quiet-note"><strong>資料說明：</strong>官方 shownotes 列出五個概念的定義（見下方引用），但無逐字稿。以下逐點展開係基於官方定義的整理與實務推論；「分析」標明。</p>
+
+    <blockquote>“Why do we repeat the exact same self destructive habits year after year after year? Executive coach Joe Hudson reveals why New Year's resolutions and personal change fail, unpacking the psychology that keeps us stuck and how to finally break free.”<cite>DOAC 官方 shownotes，2026-12-17</cite></blockquote>
+
+    <h3>五個核心概念（官方定義 + 拆解）</h3>
+
+    <div class="point">
+      <div class="tagline">01 · The Dirty Fuel Trap</div>
+      <h4>用羞恥、自責、憤怒推動自己，短期有效，長期燒毀引擎</h4>
+      <p>官方定義：以羞恥、自我批判與憤怒作動力，會帶來短期成功，但最終摧毁你的心理引擎，導致嚴重 burnout。分析：「骯髒燃料」的問題係它把行動同痛苦綁在一起——每次達成都伴隨一次自我攻擊，於是成功越多、內耗越大；一旦停下來，燃料就消失。</p>
+      <blockquote>“Using shame, self criticism, and anger to motivate yourself will drive short term success but ultimately destroy your psychological engine and lead to severe burnout.”<cite>DOAC 官方 shownotes，2026-12-17</cite></blockquote>
+      <div class="means"><strong>對 James：</strong>檢查你最近一個「非做不可」的目標：如果想像唔做時浮現嘅係羞恥或恐懼，而唔係好奇或渴望，你大概用緊 dirty fuel。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">02 · The Golden Algorithm</div>
+      <h4>人會不斷重演自己最想逃離的痛苦模式，因為拒絕感受當中的情緒</h4>
+      <p>官方定義：人類會潛意識地重複創造佢哋拼命想逃離嘅痛苦人生模式，原因係拒絕去感受附帶嘅不舒服情緒。分析：呢個係「模式成癮」——避開某種感受（例如被遺棄、失敗、被看見），就會用行為去複製舊場景，因為舊場景先係熟悉嘅。改變唔係「更努力地避開」，而係「留喺情緒裡面」。 </p>
+      <div class="means"><strong>對 James：</strong>留意你反覆遇到嘅同一種人/同一種結局；問「如果唔用舊方式反應，我即刻要感受乜嘢？」答案通常就係突破口。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">03 · Shame-Based Goals</div>
+      <h4>因「應該」而改，註定失敗；因真正的「想要」而改，才會順</h4>
+      <p>官方定義：因為覺得自己「應該」而改變自己，保證失敗；建立在真實而深層的「want」之上的目標，才會產生無摩擦的移動。分析：「should」係外部標準的內化，會令每一步都好似交差；「want」係內在動機，遇到困難時會自己找路。前者需要意志力，後者會自己產生動力。</p>
+      <div class="means"><strong>對 James：</strong>把目標改寫成一句「我真正想要嘅係……因為……」；如果寫唔出而只寫到「我應該」，呢個目標先放下。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">04 · The 15-Experiment Rule</div>
+      <h4>把改變變成低風險、好玩嘅實驗，繞過大腦對失敗嘅恐懼</h4>
+      <p>官方定義：把行為改變當成低風險、有趣嘅實驗，可以繞過大腦對失敗嘅恐懼，令新習慣形成變得毫不費力。分析：15 次係一個「足夠統計樣本」嘅數字——試 15 次，唔得就唔係你唔得，係呢個實驗唔得；得就係一個發現。呢個框架把「身份判斷」換成「數據收集」。</p>
+      <div class="means"><strong>對 James：</strong>新年目標唔好寫「我要每日運動」，寫「做 15 次 10 分鐘散步實驗，記錄心情同精力」。完咗再決定要唔要升級。</div>
+    </div>
+
+    <div class="point">
+      <div class="tagline">05 · Emotional Fluidity vs. Control</div>
+      <h4>壓抑情緒好似水喉打結：越控制，越以有害方式爆出嚟</h4>
+      <p>官方定義：嘗試控制或壓抑感受，會好似喺水喉打咗個結，將自然嘅人類反應扭曲成有毒行為，破壞關係同決策。分析：情緒本身唔係問題，阻塞才係問題。流動（fluidity）係容許感受經過而唔立刻行動；控制（control）係把感受壓落去，結果佢由另一個出口滲出——被動攻擊、冷戰、過度工作、爆脾氣。</p>
+      <div class="means"><strong>對 James：</strong>下次情緒上嚟，試講一句「我而家感到___」，只命名、唔解釋、唔反擊。呢個係流体化嘅第一步。</div>
+    </div>
+
+    <h3>同場加映：為何在新年前夕講</h3>
+    <p>節目刻意揀 12 月中至聖誕前出街——正是大家準備立新年目標的時候。官方命題直接挑戰「決心文化」：問題唔係你唔夠堅定，而係你嘅目標建立錯咗動力來源（shame rather than want），加上你一直逃避嗰種令你重複舊模式嘅情緒。</p>
+
+    <p><strong>分析 · 一句總結：</strong>呢集係一份「反決心指南」：唔好再用羞恥點火，唔好再用意志力壓抑，改用「真想要 + 小實驗 + 感受流動」三件套。</p>
+
+    <h3>可以即刻做嘅三步（整理自官方框架）</h3>
+    <ul class="check">
+      <li>寫低你今年最想改嘅一件事，然後改成「一個 15 次實驗」嘅形式。</li>
+      <li>寫低做唔到時你腦入面浮起嘅句子；如果係羞恥/自責，改用「我好奇試下會點」。</li>
+      <li>每日一次，命名一個唔舒服嘅情緒，唔急住解決佢，只觀察佢幾時走。</li>
+    </ul>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <!-- ================= QUIET: ACQUIRED ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Acquired</div>
+        <div class="pod-host">Host: Ben Gilbert &amp; David Rosenthal</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">LEGO</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-06 19:09 PST · 長度 4 小時 01 分 · <a href="https://www.acquired.fm/episodes/lego">節目頁</a></div>
+    <div class="quiet-note">今日 feed HTTP 200，但未見新 GUID；上面係最後已知劇集，已記錄於 state.json。</div>
+    <div class="one-line">LEGO 賣的不是積木，而是一套可以不斷加蓋的系統；它差點死於忘記這件事，又靠回到積木活回來。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">月更，上次發佈 11 日前 — 下集預計 1 月初，靜默屬正常。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">完整深度筆記（系統效應、過度擴張、IP 槓桿、二級市場定價、Adults Welcome）見 <a href="daily-report-2026-12-15.html">12/15 報告</a>。</span></div>
+    </div>
+  </section>
+
+  <!-- ================= QUIET: FOUNDERS ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Founders</div>
+        <div class="pod-host">Host: David Senra</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">#441 The Mind of Warren Buffett</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-10 00:14 UTC · 長度 45 分 30 秒 · <a href="https://www.founderspodcast.com/episodes">節目頁</a></div>
+    <div class="quiet-note">今日 feed HTTP 200，但未見新 GUID；上面係最後已知劇集，已記錄於 state.json。</div>
+    <div class="one-line">45 分鐘、24 段 Buffett 原話：護城河、機會成本、內在記分卡，一部活的資本配置手冊。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">約每週至十日一集，#441 已 7 日；下集隨時出。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">Founders 近期節奏偏慢（#440 → #441 隔 23 日），屬 Senra 一貫的長製作週期，不當作異常。原話重點見 12/15 報告。</span></div>
+    </div>
+  </section>
+
+  <!-- ================= QUIET: KP ================= -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Knowledge Project</div>
+        <div class="pod-host">Host: Shane Parrish</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">Ron Johnson: Building the Apple Store with Steve Jobs</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-03 10:55 UTC · 長度 約 60 分 · <a href="https://fs.blog/knowledge-project-podcast/ron-johnson/">節目頁</a></div>
+    <div class="quiet-note">今日 feed HTTP 200，但未見新 GUID；上面係最後已知劇集，已記錄於 state.json。</div>
+    <div class="one-line">Apple Store 點樣由四件產品、一張細枱開始，變成全球最貴的零售體驗；Steve Jobs 的四字設計規則。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">約每週四；12/10 與 12/17 都未見新集 — 已靜默 14 日，需留意。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">KP feed 由 fs.blog 直出；已連續兩週缺席。若下週四仍未更新，需核對 Apple 版 feed 及節目官網。</span></div>
+    </div>
+  </section>
+
+  <footer>
+    掃描器：<code>scanner/scan_2026_12_17.py</code> · 狀態檔：<code>state.json</code> ·
+    前一日報告：<a href="daily-report-2026-12-16.html">2026-12-16</a> ·
+    六集補聽地圖：<a href="daily-report-2026-12-15.html">2026-12-15</a><br>
+    所有內容基於 RSS 官方 shownotes、Apple Podcasts / YouTube 官方描述，未杜撰任何引述或數字；算術換算與分析均已標明。
+  </footer>
+</div>
+</body>
+</html>

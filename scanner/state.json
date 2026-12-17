@@ -1,5 +1,5 @@
 {
- "lastScan": "2026-12-16T09:54:08Z",
+ "lastScan": "2026-12-17T09:56:22Z",
  "scannedEpisodes": {
   "acquired": [
    "465fbb3b-6d71-49ed-a233-de82bc41b034",
@@ -1146,7 +1146,8 @@
    "87f8e24a-476f-4565-88fb-9e5ee7549ece",
    "0211081a-5243-4c18-ac57-e7ece5cac75d",
    "72ae24ca-c363-47c7-bd64-0c6e7239605a",
-   "5c7ecbc1-3889-43da-bb5e-ae734bf03240"
+   "5c7ecbc1-3889-43da-bb5e-ae734bf03240",
+   "2be9e3fa-fac9-46bc-bdf3-0787b6ac11d2"
   ],
   "my-first-million": [
    "008875e2-1b94-11f0-88fe-3312f0cbe7a3",
@@ -2102,7 +2103,8 @@
    "49d16b78-ee47-11f1-b17e-77fb9131eda5",
    "8f02a2ee-ef77-11f1-8d49-231411344393",
    "90f1396e-f3c6-11f1-aa4e-c39ea36e70b9",
-   "7af20a36-f4f1-11f1-be46-b3043d2f9bae"
+   "7af20a36-f4f1-11f1-be46-b3043d2f9bae",
+   "0792e752-f8c2-11f1-877b-bff17c7c656b"
   ],
   "knowledge-project": [
    "https://fs.blog/?post_type=podcast&p=81515",
@@ -3067,7 +3069,8 @@
    "flightcast:01M7SAGPTR0DJK5916F3AQRGZT",
    "flightcast:01M99JBM1E2X2PFQE0N3AGA7KX",
    "flightcast:01M8YKEEQV24F16PJT79QN6CXG",
-   "flightcast:01M9GMS9TZ6928C9C3XN7QC1S4"
+   "flightcast:01M9GMS9TZ6928C9C3XN7QC1S4",
+   "flightcast:01M7TPJNK8WSX7Z4ZKN9BT99MR"
   ]
  },
  "lastScanResult": {
