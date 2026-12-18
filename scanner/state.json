@@ -3076,14 +3076,27 @@
   ]
  },
  "lastScanResult": {
-  "date": "2026-12-16",
-  "new": 0,
+  "date": "2026-12-18",
+  "new": 2,
   "podcasts": 6,
-  "noUpdate": 6,
-  "episodes": []
+  "noUpdate": 4,
+  "episodes": [
+   {
+    "podcast": "knowledge-project",
+    "title": "Year In Review: The Knowledge Project",
+    "guid": "https://fs.blog/?post_type=podcast&p=82627",
+    "published": "2026-12-17"
+   },
+   {
+    "podcast": "diary-of-a-ceo",
+    "title": "Most Replayed Moment: Rick Rubin — Why You Doubt Yourself And How To Stop",
+    "guid": "flightcast:01M8YKFGZRYWQYFARAKWM74NZX",
+    "published": "2026-12-18"
+   }
+  ]
  },
- "lastRun": "2026-12-16T09:54:08Z",
- "lastReport": "daily-report-2026-12-16.html",
+ "lastRun": "2026-12-18T09:59:19Z",
+ "lastReport": "daily-report-2026-12-18.html",
  "feedAudit": {
   "checkedAt": "2026-11-15T09:58:00Z",
   "knowledge-project": {
@@ -3105,5 +3118,5 @@
    "note": "job-sheet feed allinpodcast.co unused; libsyn feed healthy"
   }
  },
- "lastScanNote": "2026-12-16: 0 new (6/6 feeds HTTP 200). Last eps unchanged: Acquired LEGO 12/06, Founders #441 12/10, All-In #300 12/12, MFM #891 12/11, KP Ron Johnson 12/03 (13-day gap - flagged), DOAC Jeremiah Johnston 12/14. MFM missed usual Wed slot; watch both."
+ "lastScanNote": "2026-12-18: 2 new. KP 'Year In Review' 12/17 (members early, public 12/22); DOAC 'Most Replayed Moment: Rick Rubin' 12/18. Silent: Acquired LEGO 12/06, Founders #441 12/10, All-In Andy Jassy 12/16, MFM #892 12/16. All on cadence."
 }
