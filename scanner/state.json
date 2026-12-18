@@ -1,5 +1,5 @@
 {
- "lastScan": "2026-12-17T09:56:22Z",
+ "lastScan": "2026-12-18T09:56:48Z",
  "scannedEpisodes": {
   "acquired": [
    "465fbb3b-6d71-49ed-a233-de82bc41b034",
@@ -2144,7 +2144,8 @@
    "https://fs.blog/?post_type=podcast&p=82106",
    "https://fs.blog/?post_type=podcast&p=82244",
    "https://fs.blog/?post_type=podcast&p=82319",
-   "https://fs.blog/?post_type=podcast&p=82461"
+   "https://fs.blog/?post_type=podcast&p=82461",
+   "https://fs.blog/?post_type=podcast&p=82627"
   ],
   "diary-of-a-ceo": [
    "flightcast:01M0ECWWKZKQ93WCFTA6JV03WZ",
@@ -3070,7 +3071,8 @@
    "flightcast:01M99JBM1E2X2PFQE0N3AGA7KX",
    "flightcast:01M8YKEEQV24F16PJT79QN6CXG",
    "flightcast:01M9GMS9TZ6928C9C3XN7QC1S4",
-   "flightcast:01M7TPJNK8WSX7Z4ZKN9BT99MR"
+   "flightcast:01M7TPJNK8WSX7Z4ZKN9BT99MR",
+   "flightcast:01M8YKFGZRYWQYFARAKWM74NZX"
   ]
  },
  "lastScanResult": {
