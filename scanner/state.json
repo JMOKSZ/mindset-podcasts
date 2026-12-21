@@ -1,5 +1,5 @@
 {
- "lastScan": "2026-12-20T09:55:11Z",
+ "lastScan": "2026-12-21T09:58:59Z",
  "scannedEpisodes": {
   "acquired": [
    "465fbb3b-6d71-49ed-a233-de82bc41b034",
@@ -3075,37 +3075,26 @@
    "flightcast:01M8YKEEQV24F16PJT79QN6CXG",
    "flightcast:01M9GMS9TZ6928C9C3XN7QC1S4",
    "flightcast:01M7TPJNK8WSX7Z4ZKN9BT99MR",
-   "flightcast:01M8YKFGZRYWQYFARAKWM74NZX"
+   "flightcast:01M8YKFGZRYWQYFARAKWM74NZX",
+   "flightcast:01MA09227WSVH0KMER20RENNHW"
   ]
  },
  "lastScanResult": {
-  "date": "2026-12-19",
-  "new": 3,
+  "date": "2026-12-21",
+  "new": 1,
   "podcasts": 6,
-  "noUpdate": 3,
+  "noUpdate": 5,
   "episodes": [
    {
-    "podcast": "founders",
-    "title": "#442 How Mike Tyson Was Brainwashed Into Greatness",
-    "guid": "73f15b38-faf5-11f1-b0c4-9ff2a2a5891f",
-    "published": "2026-12-18"
-   },
-   {
-    "podcast": "all-in",
-    "title": "Lutnick Testifies, Market Rallies, RSI Potential, Buffett's Leaked Will",
-    "guid": "d9f3c696-ac10-49e2-a5a7-b86cae0625cb",
-    "published": "2026-12-19"
-   },
-   {
-    "podcast": "my-first-million",
-    "title": "I interviewed the most transparent founder ever (and he revealed his bank balance)",
-    "guid": "5ccf12aa-fad8-11f1-aa1d-7b2b09e25e20",
-    "published": "2026-12-18"
+    "podcast": "diary-of-a-ceo",
+    "title": "Passive Income Experts: They're Making $1M With Zero Employees! | Daniel Priestley & Chris Koerner",
+    "guid": "flightcast:01MA09227WSVH0KMER20RENNHW",
+    "published": "2026-12-21"
    }
   ]
  },
- "lastRun": "2026-12-19T09:55:34Z",
- "lastReport": "daily-report-2026-12-19.html",
+ "lastRun": "2026-12-21T09:58:59Z",
+ "lastReport": "daily-report-2026-12-21.html",
  "feedAudit": {
   "checkedAt": "2026-11-15T09:58:00Z",
   "knowledge-project": {
@@ -3127,5 +3116,5 @@
    "note": "job-sheet feed allinpodcast.co unused; libsyn feed healthy"
   }
  },
- "lastScanNote": "2026-12-19: 3 new. Founders #442 Mike Tyson / Cus D'Amato (12/18); All-In Lutnick hearing / Nvidia-China / Mamdani-Amazon / Buffett will (12/19); MFM #893 Guillaume Moubeche lemlist $55M exit (12/18). Silent: Acquired LEGO 12/06, KP Year In Review 12/17, DOAC Rick Rubin 12/18. All on cadence."
+ "lastScanNote": "2026-12-21: 1 new. DOAC Daniel Priestley x Chris Koerner (12/21, 2h45). Silent: Acquired LEGO 12/06, Founders #442 12/18, All-In 12/19, MFM #893 12/18, KP Year In Review 12/17. All on cadence."
 }
