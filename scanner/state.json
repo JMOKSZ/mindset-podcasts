@@ -1,5 +1,5 @@
 {
- "lastScan": "2026-12-21T09:58:59Z",
+ "lastScan": "2026-12-22T10:19:04Z",
  "scannedEpisodes": {
   "acquired": [
    "465fbb3b-6d71-49ed-a233-de82bc41b034",
@@ -2107,7 +2107,8 @@
    "90f1396e-f3c6-11f1-aa4e-c39ea36e70b9",
    "7af20a36-f4f1-11f1-be46-b3043d2f9bae",
    "0792e752-f8c2-11f1-877b-bff17c7c656b",
-   "5ccf12aa-fad8-11f1-aa1d-7b2b09e25e20"
+   "5ccf12aa-fad8-11f1-aa1d-7b2b09e25e20",
+   "a18a5bb2-fce9-11f1-ba03-f7f4237736fb"
   ],
   "knowledge-project": [
    "https://fs.blog/?post_type=podcast&p=81515",
@@ -3080,21 +3081,21 @@
   ]
  },
  "lastScanResult": {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "new": 1,
   "podcasts": 6,
   "noUpdate": 5,
   "episodes": [
    {
-    "podcast": "diary-of-a-ceo",
-    "title": "Passive Income Experts: They're Making $1M With Zero Employees! | Daniel Priestley & Chris Koerner",
-    "guid": "flightcast:01MA09227WSVH0KMER20RENNHW",
+    "podcast": "my-first-million",
+    "title": "7 criminally overlooked ideas from Japan ft. Steph Smith",
+    "guid": "a18a5bb2-fce9-11f1-ba03-f7f4237736fb",
     "published": "2026-12-21"
    }
   ]
  },
- "lastRun": "2026-12-21T09:58:59Z",
- "lastReport": "daily-report-2026-12-21.html",
+ "lastRun": "2026-12-22T10:19:04Z",
+ "lastReport": "daily-report-2026-12-22.html",
  "feedAudit": {
   "checkedAt": "2026-11-15T09:58:00Z",
   "knowledge-project": {
@@ -3116,5 +3117,5 @@
    "note": "job-sheet feed allinpodcast.co unused; libsyn feed healthy"
   }
  },
- "lastScanNote": "2026-12-21: 1 new. DOAC Daniel Priestley x Chris Koerner (12/21, 2h45). Silent: Acquired LEGO 12/06, Founders #442 12/18, All-In 12/19, MFM #893 12/18, KP Year In Review 12/17. All on cadence."
+ "lastScanNote": "2026-12-22: 1 new. MFM #894 Steph Smith Japan (12/21, 53m, full transcript). Silent: Acquired LEGO 12/06, Founders #442 12/18, All-In 12/19, KP Year In Review 12/17, DOAC Priestley x Koerner 12/21. All on cadence."
 }
