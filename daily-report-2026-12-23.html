@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思維播客日報 · 2026-12-23</title>
+<style>
+  :root{
+    --paper:#fdfaf6; --ink:#2b2620; --muted:#7a6f63; --line:#e8ddcf;
+    --accent:#b5651d; --accent-soft:#f6e9d8; --card:#fffdf9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Noto Serif SC","Songti SC","Times New Roman",serif;
+    line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:880px;margin:0 auto;padding:54px 26px 80px;}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:34px;}
+  .kicker{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  h1{font-size:37px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:-.01em;}
+  .meta{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;
+    color:var(--muted);letter-spacing:.02em;}
+  .summary{background:linear-gradient(180deg,#fbf3e7 0%,#fdfaf6 100%);
+    border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:26px 0 30px;
+    display:flex;gap:30px;flex-wrap:wrap;}
+  .summary .stat{min-width:104px;}
+  .summary .num{font-size:30px;font-weight:700;color:var(--accent);line-height:1.1;font-family:Georgia,serif;}
+  .summary .lbl{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.08em;color:var(--muted);margin-top:4px;text-transform:uppercase;}
+  .intro{font-size:16px;color:var(--muted);margin:0 0 22px;
+    border-left:3px solid var(--accent-soft);padding:2px 0 2px 16px;}
+  .intro a{color:var(--accent);}
+  section.pod{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:34px 34px 28px;margin-bottom:34px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.25);}
+  .pod-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px;}
+  .pod-name{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .pod-host{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);}
+  .badge{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;
+    white-space:nowrap;border:1px solid var(--accent-soft);color:var(--accent);background:var(--accent-soft);}
+  .badge.quiet{color:var(--muted);background:#f4efe7;border-color:#ece4d8;}
+  .ep-title{font-size:26px;line-height:1.4;margin:0 0 6px;font-weight:700;}
+  .ep-sub{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);margin-bottom:20px;}
+  .ep-sub a{color:var(--accent);text-decoration:none;}
+  .one-line{background:#fbf6ee;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:14px 18px;margin:0 0 20px;font-size:16.5px;line-height:1.75;}
+  .quiet-note{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);background:#f7f2ea;border:1px solid var(--line);border-radius:10px;
+    padding:12px 15px;margin:0 0 20px;line-height:1.65;}
+  .status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;
+    margin:0 0 4px;}
+  .status-grid > div{background:#faf5ec;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .status-grid .k{display:block;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .status-grid .v{display:block;font-size:14.5px;line-height:1.6;}
+  .status-grid .v a{color:var(--accent);}
+  h3{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:30px 0 12px;}
+  p{margin:0 0 15px;}
+  blockquote{margin:18px 0 22px;padding:14px 20px;background:#fbf6ee;
+    border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    font-size:17.5px;font-style:italic;line-height:1.7;}
+  blockquote cite{display:block;margin-top:8px;font-size:12.5px;font-style:normal;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--muted);}
+  table.tl{width:100%;border-collapse:collapse;margin:10px 0 18px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;}
+  table.tl th{text-align:left;font-weight:600;color:var(--muted);font-size:11px;
+    letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--line);}
+  table.tl td{padding:8px 10px;border-bottom:1px dashed var(--line);vertical-align:top;}
+  table.tl tr:last-child td{border-bottom:none;}
+  table.tl td.n{color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .theme{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:28px 30px 18px;margin-bottom:22px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.22);}
+  .theme .num{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--accent);}
+  .theme h2{font-size:24px;margin:6px 0 14px;line-height:1.4;}
+  .theme ul{margin:0 0 10px;padding-left:20px;}
+  .theme li{margin-bottom:9px;}
+  .footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);}
+  .footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker">Mindset Podcast Daily Scan · 六個節目 · 為 James 而設</div>
+    <h1>六台靜默：年尾空窗，把本週兩集重新對齊</h1>
+    <div class="meta">2026-12-23（星期三）· 報告產生 2026-12-23 09:53 UTC / 2026-12-23 17:53 HKT · 6 個 feed 全部 HTTP 200 · 0 集新內容</div>
+  </header>
+
+  <div class="summary">
+    <div class="stat"><div class="num">6/6</div><div class="lbl">Feed 成功</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">今日新集</div></div>
+    <div class="stat"><div class="num">6</div><div class="lbl">台靜默</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">失敗來源</div></div>
+  </div>
+
+  <p class="intro">今日再掃六個 feed，全部 HTTP 200，<strong>零新集數</strong>。最新一批（MFM #894 12/21、DOAC Passive Income 12/21、Founders #442 12/18、All-In 12/19、KP Year In Review 12/17、Acquired LEGO 12/06）全部已在 state.json 的 GUID 名單內——係真正無新料，唔係漏掃。週三靜日，本報告做三件事：<strong>狀態板</strong>、<strong>本週至今兩集（MFM #894 與 DOAC 12/21）的交叉主線</strong>、<strong>聖誕週節奏預告</strong>。逐集深拆仍保留在各自日期報告，連結在卡內。</p>
+
+  <h3>今日掃描明細</h3>
+  <table class="tl">
+    <tr><th>節目</th><th>RSS entries</th><th>最後一集</th><th>發佈</th><th>狀態</th></tr>
+    <tr><td>Acquired</td><td class="n">25</td><td>LEGO</td><td class="n">12/06</td><td>HTTP 200 · 無更新</td></tr>
+    <tr><td>Founders</td><td class="n">25</td><td>#442 How Mike Tyson Was Brainwashed…</td><td class="n">12/18</td><td>HTTP 200 · 無更新</td></tr>
+    <tr><td>All-In</td><td class="n">25</td><td>Lutnick Testifies, Market Rallies…</td><td class="n">12/19</td><td>HTTP 200 · 無更新</td></tr>
+    <tr><td>My First Million</td><td class="n">25</td><td>#894 7 criminally overlooked ideas from Japan</td><td class="n">12/21</td><td>HTTP 200 · 無更新</td></tr>
+    <tr><td>Knowledge Project</td><td class="n">20</td><td>Year In Review: The Knowledge Project</td><td class="n">12/17</td><td>HTTP 200 · 無更新</td></tr>
+    <tr><td>Diary of a CEO</td><td class="n">25</td><td>Passive Income Experts: They're Making $1M…</td><td class="n">12/21</td><td>HTTP 200 · 無更新</td></tr>
+  </table>
+
+  <h3>本週至今（12/21–12/23）只有兩集：佢哋其實講緊同一件事</h3>
+  <p>兩集表面毫不相干：一集講日本被忽略的生意，一集講被動收入與零員工公司。但把嘉賓的原話並排，會見到同一個結構：<strong>當生產變得容易，價值轉移到「你識唔識揀對嘅嘢、講清楚佢點解更好、再把佢送到肯付錢嘅人面前」</strong>。</p>
+
+  <div class="theme">
+    <div class="num">主線 01</div>
+    <h2>Commodity 與 premium 之間，唔係品質差距，係「解釋」</h2>
+    <p>MFM #894 的主角不是新技術，而是東京的咖啡店、北海道的牛奶、Akiya 空屋。Steph Smith 的結論很直接：同一樣東西，只要有人認真研究過哪個版本最好、分級、再教客人分辨，就可以收溢價。</p>
+    <blockquote>“People have an infinite appetite for whatever is better, but there's this gap in companies actually educating people on what that better version is.”<cite>My First Million #894 · Sam Parr（12/21，逐字稿）</cite></blockquote>
+    <p>DOAC 那集把同一件事推廣到整間公司：Daniel Priestley 說，今日做起一件產品太容易，難的是令人買。生產成本下跌，解釋與分發的成本反而上升。</p>
+    <blockquote>“The real problem is not can we make something, it's can we get people to buy something.”<cite>The Diary of a CEO · Daniel Priestley（12/21，約 01:00:00）</cite></blockquote>
+    <p>兩集合起來是一句可操作的話：<strong>你賣嘅唔係產品，係一套令客人睇得出差異嘅語言。</strong>日本咖啡賣產地與風味筆記；被動收入那集賣的是「五條問題的 waitlist」與 lead pipeline——本質都是把模糊的「更好」變成可被感受、可被比較、可被定價的東西。</p>
+  </div>
+
+  <div class="theme">
+    <div class="num">主線 02</div>
+    <h2>零員工 ≠ 零工作；空屋 ≠ 免費午餐</h2>
+    <p>兩集都在幫「低成本創業」除魅。DOAC 的嘉賓自己講，被動收入是一個「juvenile description」：真正的 asset income 需要前期大量主動工作，然後靠系統與小團隊維持。MFM 那邊同樣：Akiya 屋可以 $5,000 買到，但要翻新、要處理文化摩擦、要接受外國買家已開始引起當地反感。</p>
+    <p>共同結論：<strong>低成本嘅只係「入場費」，唔係「總成本」</strong>。便宜的是工具（AI、域名、$2,000 CNC），貴的永遠是判斷、信任、維修與持續出現。這也解釋了為何 DOAC 講「Be impatient with action and patient with results」——行動可以快，結果要慢慢等。</p>
+  </div>
+
+  <h3>聖誕週節奏預告（按過往更新時間推算）</h3>
+  <table class="tl">
+    <tr><th>節目</th><th>過往節奏</th><th>下一集最可能</th><th>優先度</th></tr>
+    <tr><td>My First Million</td><td>週一／三／五（本週一已出 #894）</td><td class="n">12/23 或 12/25</td><td>高</td></tr>
+    <tr><td>Diary of a CEO</td><td>週一／四／五（12/21 已出）</td><td class="n">12/24–12/25</td><td>高</td></tr>
+    <tr><td>Knowledge Project</td><td>每週四（12/17 已出年度精選）</td><td class="n">12/24</td><td>中高</td></tr>
+    <tr><td>All-In</td><td>週六（12/19 已出）</td><td class="n">12/26</td><td>中</td></tr>
+    <tr><td>Founders</td><td>長週期（12/18 已出 #442）</td><td class="n">12/25 前後</td><td>中</td></tr>
+    <tr><td>Acquired</td><td>月更（12/06 LEGO）</td><td class="n">2027 年 1 月</td><td>低——4 小時 LEGO 已夠聽</td></tr>
+  </table>
+
+  <p class="intro">以下六張卡：每台「最近無更新」，列出最後已知劇集與掃描證據。完整逐集拆解在對應日期報告，連結已附在卡內。</p>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Acquired</div>
+        <div class="pod-host">Host: Ben Gilbert &amp; David Rosenthal</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">LEGO</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-06 19:09 PST（12-07 03:09 UTC）· 長度 4 小時 01 分 · <a href="https://www.acquired.fm/episodes/lego">節目頁</a></div>
+    <div class="quiet-note">今日 feed HTTP 200，25 條 entry，新 GUID 為 0；上面係最後已知劇集，已記錄於 state.json。</div>
+    <div class="one-line">LEGO 賣的不是積木，而是一套可以不斷加蓋的系統；它差點死於忘記這件事，又靠回到積木活回來。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">月更級別（上一集 Seinfeld 10/18，今集 12/06）。下一集預計 2027 年 1 月，靜默屬正常。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">LEGO 完整拆解（90 年歷史、系統效應、過度擴張、IP 槓桿、二級市場定價、Adults Welcome）見 <a href="daily-report-2026-12-07.html">12/07 報告</a>。</span></div>
+    </div>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Founders</div>
+        <div class="pod-host">Host: David Senra</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">#442 How Mike Tyson Was Brainwashed Into Greatness</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-18 15:12 UTC · 長度 43 分 24 秒 · 精讀《Iron Ambition: My Life with Cus D'Amato》</div>
+    <div class="quiet-note">今日 feed HTTP 200，25 條 entry，新 GUID 為 0。12/18 已掃描，完整拆解見 12/19 報告。</div>
+    <div class="one-line">Cus D'Amato 用五年把一個街頭少年重新編程成冠軍：先安裝身份，再安裝行為；「洗腦」係認真嘅描述，唔係比喻。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">長週期（上一集 #441 12/10，今集 12/18）。下集若沿週五節奏，約 12/25。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">七條主線（傳記方法論、承諾、恐懼、自信、紀律、標準、代價）＋ 時間軸金句見 <a href="daily-report-2026-12-19.html">12/19 報告</a>；#441 Buffett 見 <a href="daily-report-2026-12-14.html">12/14 報告</a>。</span></div>
+    </div>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">All-In with Chamath, Jason, Sacks &amp; Friedberg</div>
+        <div class="pod-host">Host: Chamath Palihapitiya · Jason Calacanis · David Sacks · David Friedberg</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">Lutnick Testifies, Market Rallies, RSI Potential, Buffett's Leaked Will</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-19 00:45 UTC · 長度 1 小時 17 分 42 秒 · <a href="https://allinchamathjason.libsyn.com/lutnick-testifies-market-rallies-rsi-potential-buffetts-leaked-will">節目頁</a></div>
+    <div class="quiet-note">今日 feed HTTP 200，25 條 entry，新 GUID 為 0。12/19 已掃描，完整拆解見 12/19 報告。</div>
+    <div class="one-line">四段議題其實係一條線：當政治開始直接介入企業嘅風險定價——舉證責任反轉、晶片流向、DSP 司機、1,600 億美元遺囑。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">週更（週六凌晨 UTC）。下一集約 12/26；週中可能插播訪談。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">四段逐段拆解（含「guilty until innocent」與 RSI 歧義）見 <a href="daily-report-2026-12-19.html">12/19 報告</a>；Jassy 專訪見 <a href="daily-report-2026-12-17.html">12/17</a>；#300 Anthropic／監管見 <a href="daily-report-2026-12-14.html">12/14</a>。</span></div>
+    </div>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">My First Million</div>
+        <div class="pod-host">Host: Sam Parr &amp; Shaan Puri · 嘉賓：Steph Smith</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">7 criminally overlooked ideas from Japan ft. Steph Smith</h2>
+    <div class="ep-sub">Episode 894 · 最後一集發佈：2026-12-21 12:17 UTC · 53 分鐘 · <a href="https://www.mfmpod.com/podcast/7-criminally-overlooked-ideas-from-japan-ft-steph-smith">節目頁（含逐字稿）</a></div>
+    <div class="quiet-note">今日 feed HTTP 200，25 條 entry，新 GUID 為 0。12/21 已掃描，完整拆解見 12/22 報告。</div>
+    <div class="one-line">日本人把「一杯咖啡」「一盒牛奶」「一隻雞」「一個枕頭」都研究到極致，然後教消費者點解佢哋嘅版本更好；呢個「care 的經濟學」就係可抄襲嘅框架。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">週一／三／五更新。本週一已出 #894，下一集約 12/23–12/25。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">10 個日本案例逐段拆解（Glitch Coffee、北海道奶、A2、高齡抹茶店、Akiya、CNC）見 <a href="daily-report-2026-12-22.html">12/22 報告</a>；#893 Guillaume 見 <a href="daily-report-2026-12-19.html">12/19</a>。</span></div>
+    </div>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Knowledge Project</div>
+        <div class="pod-host">Host: Shane Parrish</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">Year In Review: The Knowledge Project</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-17 10:55 UTC · <a href="https://fs.blog/knowledge-project-podcast/2026-year-in-review/">節目頁</a></div>
+    <div class="quiet-note">今日 feed HTTP 200，20 條 entry，新 GUID 為 0。12/17 已掃描，完整拆解見 12/18 報告。</div>
+    <div class="one-line">四個嘉賓、四條規則——兩分鐘法則、速度文化、財富方程式、AI 議會；同一動作：把臨場判斷換成已設計嘅系統。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">每週四（會員優先、公眾延後）。下一集約 12/24。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">四條規則逐條拆解見 <a href="daily-report-2026-12-18.html">12/18 報告</a>；Ron Johnson／Apple Store 見 <a href="daily-report-2026-12-14.html">12/14</a>。</span></div>
+    </div>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Diary of a CEO</div>
+        <div class="pod-host">Host: Steven Bartlett</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">Passive Income Experts: They're Making $1M With Zero Employees! | Daniel Priestley &amp; Chris Koerner</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-21 06:00 UTC · 長度 2 小時 45 分 34 秒 · 嘉賓：Daniel Priestley、Chris Koerner</div>
+    <div class="quiet-note">今日 feed HTTP 200，25 條 entry，新 GUID 為 0。12/21 已掃描，完整拆解見 12/21 報告。</div>
+    <div class="one-line">三個順風、五個動作、一條 $17 起嘅 lead 管道：2027 年最容易嘅唔係賺錢，係說服人買。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">每週 2–3 集（多數一／四／五）。12/21 已出，下一集最可能 12/24–12/25。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">主拆解見 <a href="daily-report-2026-12-21.html">12/21 報告</a>；Rick Rubin 12/18 見 <a href="daily-report-2026-12-18.html">12/18</a>；Joe Hudson 12/17 見 <a href="daily-report-2026-12-17.html">12/17</a>。</span></div>
+    </div>
+  </section>
+
+  <div class="footer">
+    報告由 Vee Mok 自動生成 · 資料來源：6 個官方 RSS feed（HTTP 200）。<br>
+    今日新集：0；掃描器 <code>scanner/scan_2026_12_23.py</code>；state.json 已更新 lastScan · 2026-12-23 09:53 UTC。<br>
+    <a href="https://jmoksz.github.io/mindset-podcasts/">mindset-podcasts 首頁</a>
+  </div>
+</div>
+</body>
+</html>
