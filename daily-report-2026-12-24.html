@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思維播客日報 · 2026-12-24</title>
+<style>
+  :root{
+    --paper:#fdfaf6; --ink:#2b2620; --muted:#7a6f63; --line:#e8ddcf;
+    --accent:#b5651d; --accent-soft:#f6e9d8; --card:#fffdf9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Noto Serif SC","Songti SC","Times New Roman",serif;
+    line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:880px;margin:0 auto;padding:54px 26px 80px;}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:34px;}
+  .kicker{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  h1{font-size:37px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:-.01em;}
+  .meta{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;
+    color:var(--muted);letter-spacing:.02em;}
+  .summary{background:linear-gradient(180deg,#fbf3e7 0%,#fdfaf6 100%);
+    border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:26px 0 30px;
+    display:flex;gap:30px;flex-wrap:wrap;}
+  .summary .stat{min-width:104px;}
+  .summary .num{font-size:30px;font-weight:700;color:var(--accent);line-height:1.1;font-family:Georgia,serif;}
+  .summary .lbl{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.08em;color:var(--muted);margin-top:4px;text-transform:uppercase;}
+  .intro{font-size:16px;color:var(--muted);margin:0 0 22px;
+    border-left:3px solid var(--accent-soft);padding:2px 0 2px 16px;}
+  .intro a{color:var(--accent);}
+  section.pod{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:34px 34px 28px;margin-bottom:34px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.25);}
+  .pod-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px;}
+  .pod-name{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .pod-host{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);}
+  .badge{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;
+    white-space:nowrap;border:1px solid var(--accent-soft);color:var(--accent);background:var(--accent-soft);}
+  .badge.quiet{color:var(--muted);background:#f4efe7;border-color:#ece4d8;}
+  .ep-title{font-size:26px;line-height:1.4;margin:0 0 6px;font-weight:700;}
+  .ep-sub{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);margin-bottom:20px;}
+  .ep-sub a{color:var(--accent);text-decoration:none;}
+  .one-line{background:#fbf6ee;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:14px 18px;margin:0 0 20px;font-size:16.5px;line-height:1.75;}
+  .quiet-note{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);background:#f7f2ea;border:1px solid var(--line);border-radius:10px;
+    padding:12px 15px;margin:0 0 20px;line-height:1.65;}
+  .status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;
+    margin:0 0 4px;}
+  .status-grid > div{background:#faf5ec;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .status-grid .k{display:block;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .status-grid .v{display:block;font-size:14.5px;line-height:1.6;}
+  .status-grid .v a{color:var(--accent);}
+  h3{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:30px 0 12px;}
+  p{margin:0 0 15px;}
+  blockquote{margin:18px 0 22px;padding:14px 20px;background:#fbf6ee;
+    border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    font-size:17.5px;font-style:italic;line-height:1.7;}
+  blockquote cite{display:block;margin-top:8px;font-size:12.5px;font-style:normal;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--muted);}
+  table.tl{width:100%;border-collapse:collapse;margin:10px 0 18px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;}
+  table.tl th{text-align:left;font-weight:600;color:var(--muted);font-size:11px;
+    letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--line);}
+  table.tl td{padding:8px 10px;border-bottom:1px dashed var(--line);vertical-align:top;}
+  table.tl tr:last-child td{border-bottom:none;}
+  table.tl td.n{color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .theme{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:28px 30px 18px;margin-bottom:22px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.22);}
+  .theme .num{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--accent);}
+  .theme h2{font-size:24px;margin:6px 0 14px;line-height:1.4;}
+  .theme ul{margin:0 0 10px;padding-left:20px;}
+  .theme li{margin-bottom:9px;}
+  ul.depth{padding-left:22px;margin:0 0 16px;}
+  ul.depth li{margin-bottom:10px;}
+  ul.depth li strong{color:var(--accent);}
+  .footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);}
+  .footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker">Mindset Podcast Daily Scan · 六個節目 · 為 James 而設</div>
+    <h1>今日三集：開放權重嘅主權、實習生嘅能動性、同埋孩子嘅掙扎能力</h1>
+    <div class="meta">2026-12-24（星期四）· 報告產生 2026-12-24 09:56 UTC / 2026-12-24 17:56 HKT · 6 個 feed 全部 HTTP 200 · 3 集新內容</div>
+  </header>
+
+  <div class="summary">
+    <div class="stat"><div class="num">6/6</div><div class="lbl">Feed 成功</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">今日新集</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">台靜默</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">失敗來源</div></div>
+  </div>
+
+  <p class="intro">平安夜仲有三集新料，而且質地好高：<strong>All-In</strong> 係 Jason 單人專訪 Hugging Face CEO Clément Delangue（開放權重、OpenAI 攻擊事件、Nvidia 收購攻防）；<strong>My First Million #895</strong> 講點樣喺 AI 時代請一個「危險」嘅實習生，同 Shaan 嘅「人才金字塔」；<strong>Diary of a CEO</strong> 係 Dr. Becky Kennedy 講教養，為什麼幫孩子移除所有唔開心，反而養出焦慮嘅大人。三集表面無關，但可以拼成一句：<strong>真正嘅安全感，唔係來自有人幫你清走風險，而係來自有能力自己接住風險。</strong></p>
+
+  <h3>今日掃描明細</h3>
+  <table class="tl">
+    <tr><th>節目</th><th>RSS entries</th><th>新集數</th><th>發佈</th><th>狀態</th></tr>
+    <tr><td>Acquired</td><td class="n">25</td><td class="n">0</td><td class="n">12/06</td><td>HTTP 200 · 最新 LEGO</td></tr>
+    <tr><td>Founders</td><td class="n">25</td><td class="n">0</td><td class="n">12/18</td><td>HTTP 200 · 最新 #442</td></tr>
+    <tr><td>All-In</td><td class="n">25</td><td class="n">1</td><td class="n">12/24</td><td>HTTP 200 · Hugging Face CEO 專訪</td></tr>
+    <tr><td>My First Million</td><td class="n">25</td><td class="n">1</td><td class="n">12/23</td><td>HTTP 200 · #895</td></tr>
+    <tr><td>Knowledge Project</td><td class="n">20</td><td class="n">0</td><td class="n">12/17</td><td>HTTP 200 · 最新 Year In Review</td></tr>
+    <tr><td>Diary of a CEO</td><td class="n">25</td><td class="n">1</td><td class="n">12/24</td><td>HTTP 200 · Dr Becky Kennedy</td></tr>
+  </table>
+
+  <h3>三集交叉主線</h3>
+
+  <div class="theme">
+    <div class="num">主線 01</div>
+    <h2>「租」定「建」：把能力放在自己手上</h2>
+    <p>Delangue 把 AI 競爭講成一個主權問題：訓練同推理都租最先進嘅封閉模型，等於將自己嘅數據、成本同路線圖交畀潛在對手。佢直接建議企業「自己學識整 AI」，就好似 15 年前企業學識自己寫軟件。MFM 嗰邊，Shaan 的人才金字塔講嘅係同一件事：一間公司嘅上限，取決於有几多個「唔使畀人指點就知要解決乜」嘅 Level 5。而 Dr. Becky 講嘅係更基本嘅版本：父母唔可能替孩子感覺、替孩子應付失望，孩子要自己長出「捱得住」嘅肌肉。</p>
+    <blockquote>“Companies that learn to create AI themselves, rather than renting it from cutting-edge technology developers, will be in a better position to create the same differentiated value.”<cite>All-In · Clément Delangue（12/24）</cite></blockquote>
+    <blockquote>“The company that you have will always be a byproduct of how many level fives you have in your company.”<cite>My First Million #895 · Shaan Puri（12/23）</cite></blockquote>
+    <p>三集都把「擁有」同「租用」分得好清楚：租最舒服，但議價權同學習曲線都留喺對方手上；建最慢，但建成之後，能力係你嘅。</p>
+  </div>
+
+  <div class="theme">
+    <div class="num">主線 02</div>
+    <h2>防禦唔係移除風險，係增加承受力</h2>
+    <p>Hugging Face 被 AI agent 攻擊，靠嘅唔係最先進嘅封閉模型——因為高階模型嘅安全過濾反而攔住咗防禦方——而係一個開放模型。Delangue 話，如果監管同「安全護欄」只令好人用唔到工具，壞人照樣繞過，咁就係令世界更唔安全。Dr. Becky 用「花園的長椅」講同一個結構：如果孩子每一次坐到失望、嫉妒、唔夠好嘅長椅，父母都即刻抱佢去「快樂長椅」，佢長大後就只識住喺花園嘅一小角，其餘 90% 都變成焦慮禁區。</p>
+    <blockquote>“If their dysregulation is met with our regulation, that starts to get absorbed.”<cite>The Diary of a CEO · Dr. Becky Kennedy（12/24，約 00:02）</cite></blockquote>
+    <p>兩集嘅結論一樣：真正嘅韌性，係有能力留喺唔舒服嘅地方。無論係企業定孩子，保護過度都只係將風險推遲到最唔方便嘅時候。</p>
+  </div>
+
+  <div class="theme">
+    <div class="num">主線 03</div>
+    <h2>「能動性」係今日最稀缺嘅資產</h2>
+    <p>MFM 開頭講嘅三個實習生故事——Windows 接龍、Kellogg's 的 Apple Jacks、自己做心臟手術拿諾貝爾獎嘅 Werner Forssmann——全部係同一個模式：<strong>冇人叫佢做，佢自己做；做嘅事遠超人工。</strong>Delangue 講開放模型時都用同一種語言：與其等大實驗室放寬限制，不如自己下載、自己微調、自己部署。Dr. Becky 則提醒：呢種能動性唔係天生，係由細細個開始，透過一次次「我可以自己處理」累積出嚟。</p>
+  </div>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">All-In with Chamath, Jason, Sacks &amp; Friedberg</div>
+        <div class="pod-host">Host: Jason Calacanis（單人專訪）· 嘉賓：Clément Delangue（Hugging Face CEO）</div>
+      </div>
+      <span class="badge">新集 · 深度拆解</span>
+    </div>
+    <h2 class="ep-title">Hugging Face CEO: Inside the OpenAI Hack, Selling to Nvidia &amp; Fighting for Open Source</h2>
+    <div class="ep-sub">發佈：2026-12-24 04:08 UTC · 章節至 41:57（約 45 分鐘）· <a href="https://allinchamathjason.libsyn.com/hugging-face-ceo-inside-the-openai-hack-selling-to-nvidia-fighting-for-open-source">節目頁</a></div>
+    <div class="one-line">Hugging Face 以超過 100 億美元賣畀 Nvidia，同時成為「開放權重」對抗「封閉前沿模型」嘅前線：一邊被 AI agent 攻擊，一邊被遊說集團阻止收購，創辦人話：唔好租，要建。</div>
+
+    <h3>主題與背景</h3>
+    <p>Jason 喺平安夜前夕專訪 Clément Delangue。Hugging Face 係開放模型同開放權重嘅最大平台：<strong>2,000 萬 AI 開發者、300 萬個模型、100 萬個 dataset</strong>，絕大多數免費。Nvidia 喺 2026 年宣布收購，金額超過 100 億美元，交易未完成，正面對華盛頓嘅遊說壓力。訪問由「開放 vs 前沿模型」開始，講到 7 月嘅 OpenAI 相關網絡攻擊、Nvidia 收購、美國同中國嘅 AI 競爭，最後講機械人同 Apple 本地 AI。</p>
+
+    <h3>核心論點</h3>
+    <ul class="depth">
+      <li><strong>「AI」唔等於前沿大模型。</strong>Delangue 反駁 Dario、「Zuckerberg 同 Jensen 唔識 AI」之類嘅講法：平台上 99% 開發者起嘅係搜尋、翻譯、天氣預報等專門細模型，佢哋嘅風險同用途同 Anthropic 專注嘅前沿安全場景完全唔同。用前沿實驗室嘅風險框架去監管整個 AI，係類比錯置。</li>
+      <li><strong>開放模型落後 2–5 個月，但平 6 倍。</strong>佢引 Hugging Face 自己嘅「state of open AI」報告：通用大模型方面開放模型落後前沿 2 至 5 個月，但成本約為六分之一；翻譯同搜尋等任務，開放模型已經領先。對大部分企業嚟講，足夠好 + 平 6 倍，比「最好」更有戰略價值。</li>
+      <li><strong>7 月嘅攻擊係「agent 驅動」。</strong>7 月 14 日（法國國慶、團隊放假）發生針對 Hugging Face 嘅攻擊。起初似係想偷一個 dataset，但幾日內出現約 <strong>17,000 個唔同動作</strong>，佢哋分析 log 後判斷係 AI agent 驅動嘅攻擊。最諷刺係：佢哋係用<strong>開放模型</strong>成功防禦，因為高階封閉模型嘅 API 安全過濾反過來限制咗防禦方。攻擊流量來自 OpenAI 嘅 IP；Hugging Face 周五發 blog，周一 Sam Altman 親自打電話：「我哋讀咗你篇 blog，好似係我哋做嘅。」</li>
+      <li><strong>「AI integrity signaling」令世界更唔安全。</strong>Anthropic 呢類「唔准用我哋模型訓練競爭者」同安全限制，佢認為係反競爭，而且對攻擊者無效——攻擊者可以繞過、可以自己攞到模型，結果只係綁住防守方嘅手。佢主張按<em>用例</em>監管（例如強制披露網絡攻擊），而唔係一刀切管整個行業。</li>
+      <li><strong>開放模型係價格錨。</strong>OpenRouter 數據：年初開放模型只佔 token 量約 20%，年底升到約 80%，但只佔支出約 31%。「冇開放模型，前沿實驗室幾乎有無限定價權。」開放模型令 token 價格被錨住，亦令細公司、學術界、非牟利機構可以自己起 AI。</li>
+      <li><strong>Nvidia 收購係「開放 AI 嘅軍備」。</strong>交易係 Delangue 今年夏天主動搵 Jensen：需要更多支持開放 AI，因為權力太集中喺閉門實驗室。Nvidia 公開承諾保持 Hugging Face 中立（對模型、權重、晶片都中立）。華盛頓有遊說團體（據 Jason 講同 Anthropic 相關）試圖阻止交易，理由係「壟斷」——但 Delangue 話開放源碼冇人控制得到，可以 fork、可以複製，壟斷論講唔通。</li>
+      <li><strong>Jensen 風波：先挺，後返工。</strong>Delangue 描述收購期間 Jensen 捲入「中國間諜」相關案件、出席 15 小時聽證，佢公開為 Jensen 辯護。Jensen 返嚟後第二日就去 GTC，佢喺台上見到對方——「呢個就係佢對技術嘅承諾」。之後全公司嘅目標係「返去起嘢」。</li>
+      <li><strong>美國要靠開放科學返嚟。</strong>佢話 5–6 年前美國係開放科學嘅領導者，而家中國研究人員喺開放模型同研究上貢獻巨大，美國實驗室都在用。佢唔覺得美中一定要「打仗」：晶片供應鏈本身跨國（荷蘭光刻、近中國製造、中國稀土），但美國要保持領導，而要追上就要「更多玩家、更多量、更多交流」。佢點名 Thinking Machines、Amazon 新模型（Bezos 都發 tweet）、Reflection、Recursive 等為美國開放模型嘅新希望。</li>
+      <li><strong>機械人係下一個前沿。</strong>機械人 dataset 已經係 Hugging Face 第二受歡迎嘅類別。MicroDoc 桌面機械人售價 500 美元，今年賣出近 5 萬部（約 2,500 萬美元）。佢話設計放咗三年，一直等多模態模型識喺地毯、樓梯、斜坡上自己起身，今年終於過咗門檻。預測 2027：機械人 AI 同 AI for science 會爆發（科學 dataset 一年增 5 倍）。</li>
+      <li><strong>Local AI 同 Apple。</strong>佢自己買咗 256GB Mac Studio。「今年係 Apple 第一次同我哋講 AI 對佢銷售有實際影響。」本地 AI 免費、私隱、用你已經買咗嘅算力；llama.cpp 喺 Apple 裝置上表現驚人。佢認為 Apple 有機會做「local AI 之王」，甚至重啟 iPhone 換機週期。</li>
+    </ul>
+
+    <h3>關鍵數據</h3>
+    <table class="tl">
+      <tr><th>項目</th><th>數字</th><th>意義</th></tr>
+      <tr><td>Hugging Face 生態</td><td class="n">2,000 萬開發者 · 300 萬模型 · 100 萬 dataset</td><td>開放 AI 嘅實際「長尾」規模</td></tr>
+      <tr><td>商業模式</td><td class="n">97% 用戶免費 · 3% 付費</td><td>freemium；付費企業補貼免費生態</td></tr>
+      <tr><td>Nvidia 收購價</td><td class="n">&gt; 100 億美元</td><td>2026 年宣布，交易仍受遊說挑戰</td></tr>
+      <tr><td>攻擊規模</td><td class="n">17,000 個動作 / 幾日</td><td>agent-driven attack 嘅特徵</td></tr>
+      <tr><td>開放 vs 前沿</td><td class="n">落後 2–5 個月 · 成本 1/6</td><td>「夠用 + 平」嘅戰略空間</td></tr>
+      <tr><td>OpenRouter 結構</td><td class="n">20% → 80% token；31% 支出</td><td>開放模型量大、單價低、壓低整體價格</td></tr>
+      <tr><td>MicroDoc 銷量</td><td class="n">約 50,000 部 @ $500 ≈ $2,500 萬</td><td>消費級機械人已形成真實市場</td></tr>
+      <tr><td>科學 dataset</td><td class="n">一年增 5 倍</td><td>AI for science 嘅先行指標</td></tr>
+    </table>
+
+    <h3>攻擊事件時間線</h3>
+    <table class="tl">
+      <tr><th>時間</th><th>發生咩事</th></tr>
+      <tr><td class="n">7/14（法國國慶）</td><td>團隊放假；安全主管喺 Ibiza；攻擊開始，起初似針對單一 dataset</td></tr>
+      <tr><td class="n">隨後數日</td><td>日誌顯示約 17,000 個動作；判斷為 AI agent 攻擊；用開放模型成功攔截</td></tr>
+      <tr><td class="n">週五</td><td>Hugging Face 發 blog 公開事件（當時未知攻擊者是誰）</td></tr>
+      <tr><td class="n">週一</td><td>Sam Altman 致電：「我哋讀咗你篇 blog，好似係我哋。」</td></tr>
+      <tr><td class="n">之後</td><td>Fortune 報道指攻擊前曾有安全警告，但相關研究人員忽略/未實行；Delangue 借此呼籲強制披露</td></tr>
+      <tr><td class="n">今年夏天</td><td>Delangue 主動搵 Jensen，要求加大對開放 AI 嘅支持</td></tr>
+      <tr><td class="n">秋季</td><td>Nvidia 宣布收購 Hugging Face（&gt; $100 億）</td></tr>
+      <tr><td class="n">Jensen 風波</td><td>「中國間諜」案、15 小時聽證；Delangue 公開發聲支持；Jensen 回歸 GTC</td></tr>
+    </table>
+
+    <h3>精選引用</h3>
+    <blockquote>“There are 20 million AI developers on Hugging Face, and 99% of them are building smaller, more mundane, specialized models — like for search, translation, or weather forecasting.”<cite>Clément Delangue · All-In，約 03:00</cite></blockquote>
+    <blockquote>“In our last report on the state of open AI… we estimated that open source is two to five months behind leading models in this area. But at the same time, it is about six times cheaper than top-of-the-line solutions.”<cite>Clément Delangue · 約 05:30</cite></blockquote>
+    <blockquote>“We realized, by analyzing the logs and actions, that this was an agent-driven attack, an AI-based attack. We were able to protect ourselves, interestingly, with the help of an open model, since we were blocked by the API security filters of advanced models.”<cite>Clément Delangue · 約 10:00</cite></blockquote>
+    <blockquote>“It was Friday, and on Monday we got a call from OpenAI… ‘We read your blog post and it looks like it's from us.’”<cite>Clément Delangue · 約 13:00</cite></blockquote>
+    <blockquote>“To me, this is one of the most anti-competitive things I have ever heard. It's like Microsoft, at the time of the PC, would have said: you cannot use our PCs to build other PCs or operating systems.”<cite>Clément Delangue，談限制模型蒸餾 · 約 19:00</cite></blockquote>
+    <blockquote>“Without open source, they have almost unlimited pricing power… The demand for intelligence is so great that they could probably double the price of tokens and still find buyers.”<cite>Clément Delangue · 約 27:00</cite></blockquote>
+    <blockquote>“Companies that learned to develop software themselves are the winners. In my opinion, it will be the same with AI: companies that learn to create AI themselves, rather than renting it, will be in a better position to create differentiated value.”<cite>Clément Delangue · 約 35:00</cite></blockquote>
+    <blockquote>“Without open source, they have almost unlimited power over pricing. I'm going all in.”<cite>All-In 開場預告 · Clément Delangue</cite></blockquote>
+
+    <h3>行業 Insight</h3>
+    <ul class="depth">
+      <li><strong>「安全」已經變成市場准入工具。</strong>當前沿實驗室同時做模型、做應用、又定義安全規則，競爭對手同客戶都會被規則擠出去。Delangue 嘅「AI integrity signaling」係一個好有用嘅詞：動機可以良好，但效果係集中權力。對 James 嘅啟示：評估任何「安全/合規」政策，要問「好人會唔會因此更弱、壞人會唔會照樣做到」。</li>
+      <li><strong>企業 AI 策略：至少有一條「自建」路線。</strong>Delangue 明確建議 Coinbase、Harvey、Cognition 呢類公司用開放模型做 post-training，效果可以好過直接用前沿 API。唔係要全面放棄 API，而係唔好將全部差異化能力外判。可以想像嘅操作：敏感/高頻任務走自建開放模型，最難嘅少量任務走前沿 API。</li>
+      <li><strong>攻擊面已經變成「agent vs agent」。</strong>17,000 個動作、幾日、由 agent 驅動——傳統 WAF/rate limit 唔夠用。防禦方要假設對手有幾乎免費嘅大量推理，所以防禦都要「便宜、可並行、可大量部署」。呢個亦解釋咗點解開放模型對防守方係基礎設施。</li>
+      <li><strong>Nvidia 買 Hugging Face 係買「生態中立性」。</strong>Nvidia 賣晶片，最怕係價值鏈被少數模型實驗室控制；買一個中立嘅模型/數據集平台，可以確保開發者留在 CUDA 生態，同時展示「開放」姿態。交易能否完成，會係 2027 年美國 AI 政策嘅風向標。</li>
+      <li><strong>本地 AI 可能係 Apple 嘅翻身牌。</strong>如果 256GB 級別嘅統一記憶體可以流暢跑 100B 級模型，買 Mac 嘅理由就由「剪片」變成「私有 AI 工廠」。呢個對 Apple 係硬件週期，對開發者係一個唔使付 token 費嘅新分發渠道。</li>
+    </ul>
+
+    <h3>值得記住嘅名字</h3>
+    <p>Clément Delangue（Hugging Face CEO）；Jensen Huang（Nvidia）；Sam Altman（OpenAI）；Thinking Machines（美國開放模型）；Nemotron（Nvidia 開放模型系列）；GLM / DeepSeek（中國開放模型）；OpenRouter（模型路由，Stripe 收購）；MicroDoc（$500 機械人）；llama.cpp（本地推理庫）。</p>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">My First Million</div>
+        <div class="pod-host">Host: Sam Parr &amp; Shaan Puri</div>
+      </div>
+      <span class="badge">新集 · 深度拆解</span>
+    </div>
+    <h2 class="ep-title">How to stay dangerous in the AI era</h2>
+    <div class="ep-sub">Episode 895 · 發佈：2026-12-23 12:33 UTC · show notes 至 55:40（約 1 小時）· <a href="https://mfmpod.com/podcast/how-to-stay-dangerous-in-the-ai-era">節目頁（含逐字稿）</a></div>
+    <div class="one-line">AI 令知識同執行變平，真正拉開差距嘅係「高能動性」：唔使等人叫、肯做污糟嘢、自己搵到問題嘅人。Shaan 用一個五層人才金字塔講清楚點樣分辨、點樣請。</div>
+
+    <h3>主題與嘉賓</h3>
+    <p>冇嘉賓，Sam 同 Shaan 兩人。開場由「史上最強實習生」講起，延伸到 Shaan 想請實習生、佢嘅人才金字塔、talent density、一間 3 人做到 550 萬美元營收嘅 CFO 媒體公司、AI 令「專家變現」嘅新方法、AI 時代嘅「open loops」焦慮，最後係 Sam 嘅「1800 萬美元 Pretty Woman 時刻」。主標題「How to stay dangerous in the AI era」嘅答案係：做一個高能動性、肯越級、識自己定義問題嘅人。</p>
+
+    <h3>核心論點</h3>
+    <ul class="depth">
+      <li><strong>三個「越級」實習生。</strong>① Windows 接龍本來係一個實習生 project，原本喺內部「junk stuff」channel，最後被 Bill Gates 睇中，成為 Windows 預裝三隻遊戲之一，每年裝喺約 10 億部電腦；② Kellogg's 實習生發明 Apple Jacks 粟米片；③ Werner Forssmann 做實習時自己插導管入心臟，證明可以經手臂靜脈到心臟，被醫學界排斥多年，後來拿諾貝爾獎。共同點：<strong>高能動性 + 唔等許可</strong>。</li>
+      <li><strong>Shaan 請人睇三樣：</strong>（a）肯「刮芝士」——願意做冇人想做嘅污糟部分；（b）自由嘅腦——觀察到別人忽略嘅問題或機會；（c）figure-it-out-ness——有本事自己搵到答案。佢話請人最難係「你真正想要乜」，好多時要開始搵人先知自己規格未寫清楚。</li>
+      <li><strong>Sam 嘅反面教訓：</strong>創業者容易對「有能量但冇經驗」嘅年輕人有共鳴（因為自己都係咁被睇小），但佢話呢種直覺「mostly fails」，命中率遠低於請貴啲、有往績嘅人。<strong>Hit rate（請到可用嘅人）vs star rate（請到明星）</strong>係兩個唔同嘅優化目標。</li>
+      <li><strong>Shaan 嘅人才金字塔：</strong>L1 冇用；L2 task monkey（要講清楚做乜、點做、幾時做）；L3 problem solver（講要做乜，佢自己搵方法）；L4 systems thinker（唔止解決，仲建立人+流程，令問題離開你注意力都保持解決，價值係 L3 嘅 3–10 倍）；L5 superstar（自己識揀應該做乜，同時做到下面所有嘢）。「一間公司嘅上限，係由你有幾多個 L5 決定。」</li>
+      <li><strong>Talent density：</strong>Ramp 係而家最常被引用嘅例子，Cognition、AI labs、SpaceX、Whop 都係。Shaan 話公司唔係「人越多越好」，係「L5 密度」越高越值錢。呢個概念亦解釋咗點解細團隊可以打贏大公司。</li>
+      <li><strong>Mostly Metrics：最無聊但最賺錢嘅媒體公司。</strong>CFO 社群媒體，創辦人 CJ Gustafson 自述「30% batting average」——大部分產品諗法失敗，成功嘅係 newsletter、podcast、活動。<strong>2023 年開始，第一年 15 萬美元，而家年營收 550 萬美元</strong>，團隊只係一至三個人。Sam 用嚟證明：AI 令 1–3 人媒体公司可以做到以前要幾十人先做到嘅規模。</li>
+      <li><strong>AI 時代「專家」點變現：</strong>資訊本身會變便宜，但人會「愛上你嘅人格」——你講自己家庭、你嘅品味、你嘅判斷。變現會轉向活動、社群、實體 newsletter、一對一服務；形式未定，「但我驚嘅係戰術會變成點」。</li>
+      <li><strong>普通人用 AI 做非凡事：</strong>Sam 自己試過叫 AI 爬 20 間美國大博物館嘅藏品資料，對照納粹掠奪藝術品名單，睇下有冇未歸還嘅畫（結果冇，博物館做得好）；又見過 AI 幫人發現矮行星、揭穿一段假託亞里士多德嘅文字。重點唔係 AI 識做，而係「有人肯為一個奇怪問題動手」。</li>
+      <li><strong>Open loops（未完成任務）令你分心：</strong>Shaan 引 1920 年代一個研究——侍應可以記住 18 人枱嘅複雜 order，但埋單後一個鐘就完全唔記得。未完成嘅事會霸住工作記憶，一 closed 就放低。AI 令你可以同時開十倍 project，所以「open loops」暴增，嗰種唔安落嘅感覺就係咁嚟。佢建議刻意 closure。</li>
+      <li><strong>「It's so over / We're so back」：</strong>AI 可以單憑手指喺螢幕上嘅移動位置估到你手機密碼；可以重組碎紙機文件（有人用嚟重組 Epstein 文件）；營銷公司用 AI 批量生成幾百條「女孩扎頭髮」短片，只換種族同劇本。呢啲新聞一時令人覺得「玩完」，一時又覺得「返嚟喇」——Sam 嘅結論係「我哋都係要坐低睇住先」。</li>
+      <li><strong>Sam 嘅 Pretty Woman 時刻：</strong>睇一個 1,800 萬美元單位，agent 問「你係演員定真係買得起？」佢即刻想證明自己，腦入面響起「outer scorecard」。佢事後反省：「呢個係我處理得最錯嘅方式。」另一段：買樓 agent 要 proof of funds，佢不自覺笑住，「我通常好謙，但佢俾咗我一個綠燈去串嘴一秒」。結論：<strong>你嘅價值觀幾好都好，壓力一到就會露出原形；知道自己會咁，先可以揀唔跟。</strong></li>
+    </ul>
+
+    <h3>關鍵數據</h3>
+    <table class="tl">
+      <tr><th>項目</th><th>數字</th><th>備註</th></tr>
+      <tr><td>Windows 接龍</td><td class="n">約 10 億部電腦 / 年</td><td>原本係實習生 project</td></tr>
+      <tr><td>Mostly Metrics 營收</td><td class="n">$150K（2023）→ $5.5M（現在）</td><td>1–3 人團隊、CFO 垂直媒體</td></tr>
+      <tr><td>CJ 嘅成功率</td><td class="n">30% batting average</td><td>大部分產品失敗，media 成功</td></tr>
+      <tr><td>L4 vs L3 價值</td><td class="n">3–10 倍</td><td>系統思維者 vs 問題解決者</td></tr>
+      <tr><td>Sam 睇嘅單位</td><td class="n">$18,000,000</td><td>Pretty Woman 時刻</td></tr>
+    </table>
+
+    <h3>精選引用</h3>
+    <blockquote>“All of these stories are basically about people who just have this high agency sort of f-you attitude and make something happen that's way above their pay grade.”<cite>Sam Parr · 開場，約 00:30</cite></blockquote>
+    <blockquote>“Level four is a systems thinker… they'll set up a system — the people and processes — so that the problem stays solved even when they move their attention away from it.”<cite>Shaan Puri · 約 23:00</cite></blockquote>
+    <blockquote>“The company that you have will always be a byproduct of how many level fives you have in your company.”<cite>Shaan Puri · 約 24:00</cite></blockquote>
+    <blockquote>“I default to hiring that type of person where they have no experience but energy… and I would say that mostly fails compared to the hit rate of hiring someone who's more expensive and has a proven track record.”<cite>Sam Parr · 約 18:00</cite></blockquote>
+    <blockquote>“He was revealing all of his revenue… Mostly Media annual revenue now is five point five million dollars. He started in 2023 with a very modest $150,000 in the first year.”<cite>Sam Parr · 約 32:00</cite></blockquote>
+    <blockquote>“Open loop is an unfinished task… a wandering mind is bad because open loops create wandering minds. And with AI you have so many more open loops.”<cite>Shaan Puri · 約 46:00</cite></blockquote>
+    <blockquote>“The agent looked at me like, ‘Are you here to be acting like an actor, or can you actually afford this apartment?’… I started turning into this person that I hated.”<cite>Sam Parr · 約 49:00</cite></blockquote>
+    <blockquote>“I usually have a great mindset until the moment comes to use it… I'm a filthy dog just like all these other people.”<cite>Sam Parr · 約 53:00</cite></blockquote>
+
+    <h3>對 James 嘅操作啟示</h3>
+    <ul class="depth">
+      <li><strong>請人：用「金字塔」做面試題。</strong>唔好只問履歷，直接畀一個模糊問題：「呢度有個問題，你覺得應該點做？你會點定義成功？」睇佢係 L2（等你指示）、L3（自己搵方法）定 L4（會順手建流程）。</li>
+      <li><strong>你自己要爭取做 L5，而唔係做最勤力嘅 L4。</strong>L5 嘅定義係「自己識揀應該做乜」。如果用 AI 幫你執行，你嘅時間更應該投資喺「揀題目」同「判斷結果」。呢個就係「stay dangerous」：當執行變平，揀題目就係壁壘。</li>
+      <li><strong>AI 時代嘅 media/專家生意：</strong>Mostly Metrics 嘅模式可以複製到任何「沉悶但高價值」嘅專業群體（財務、法規、採購、物流）。1 個人 + AI + 一個窄社群 + newsletter/podcast/活動，可以做到以前 10 人團隊嘅收入。重點唔係「用 AI 寫文」，係「你個名同判斷值錢」。</li>
+      <li><strong>管理你嘅 open loops。</strong>可以用一個「未完成清單」，每日只留 3 項 active，其餘寫低、關掉。AI 令你開 project 嘅成本接近零，但注意力嘅切換成本冇跌過。</li>
+      <li><strong>知道自己嘅「Pretty Woman 觸發點」。</strong>Sam 嘅故事提醒：當有人質疑你嘅地位，你嘅第一反應可能係證明自己，而呢個反應通常代價最高。事先寫低「我唔需要向誰證明」，比臨場靠意志力有用。</li>
+    </ul>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Diary of a CEO</div>
+        <div class="pod-host">Host: Steven Bartlett · 嘉賓：Dr. Becky Kennedy（臨床心理學家）</div>
+      </div>
+      <span class="badge">新集 · 深度拆解</span>
+    </div>
+    <h2 class="ep-title">Child Psychologist Dr Becky Kennedy: Are We Raising a Generation That's Too Soft?</h2>
+    <div class="ep-sub">發佈：2026-12-24 06:00 UTC · 2 小時 02 分（chapters 至 2:02:11）· <a href="https://podcasts.apple.com/us/podcast/child-psychologist-dr-becky-kennedy-are-we-raising/id1291423644?i=1000809194045">Apple Podcasts 頁</a></div>
+    <div class="one-line">Dr. Becky 嘅核心得一句：唔好為孩子優化快樂，要幫佢哋「get good at struggling」。父母嘅兩份工係設界線同確認感受；孩子嘅壞行為，係「感受」大過「應付感受嘅技能」。</div>
+
+    <h3>主題與嘉賓</h3>
+    <p>Dr. Becky Kennedy 係臨床心理學家、《Good Inside》作者，做過多年私人執業，挑戰傳統以懲罰同恐懼為本嘅育兒模式。 Steven 用一個問題開場：「我哋係咪養緊一代太軟嘅孩子？」兩小時入面，佢由自己 7 歲時驚到唔敢瞓講起，一路講到界線、觸發點、修復、attachment、吸引力、特權、AI 同 ADHD。呢集唔止係教養，係一套「怎樣同任何一個人建立安全關係」嘅框架。</p>
+
+    <h3>核心論點</h3>
+    <ul class="depth">
+      <li><strong>快樂陷阱：</strong>優化孩子嘅快樂，會令佢哋成長後更焦慮、更脆弱。<em>「You want your kids to get good at struggling.」</em>如果孩子每一次失望、嫉妒、覺得自己唔夠好，大人都即刻幫佢離開呢種感覺，佢哋學到嘅係「呢啲感覺好危險，要即刻走」。</li>
+      <li><strong>「花園的長椅」比喻：</strong>人生有好多張長椅——唔開心、嫉妒、被排除、失敗。如果每次坐低就有人抱你去「快樂長椅」，你嘅世界就會縮到只剩花園嘅一小角，其餘 90% 都變成禁區，呢個就係焦慮。佢定義焦慮唔係一種原始情緒，而係「你唔想感受某種情緒」嘅反應。</li>
+      <li><strong>孩子天生「好」，但冇技能：</strong>「Kids are born good inside.」唔係說佢哋係天使，而係佢哋帶住所有感受嚟到世界，但冇任何處理感受嘅技能。<strong>壞行為 = 感受壓過技能（the skill gap）</strong>。所以問題唔係「點樣令佢收聲」，而係「點樣喺佢冷靜之後教技能」。</li>
+      <li><strong>父母嘅兩份工：設界線 + 確認感受。</strong>唔好將「孩子聽話」當成你嘅 KPI，因為咁樣你會將自己嘅成敗同孩子行為綁埋一齊，情緒一定爆。</li>
+      <li><strong>界線嘅定義：</strong>「Boundaries are what you tell your kid you will do and they require a kid to do nothing.」<br>「Stop jumping on the couch」唔係界線，係 request（因為成敗取決於孩子停唔停）。真正界線係：「我行過去嗰刻你仲喺沙發，我會抱你落地。」講完就做，唔好加「你點解唔聽話」。界線可以有身體性，但唔係為咗「話畀佢知邊個話事」。</li>
+      <li><strong>觸發點（triggers）：</strong>「If it's hysterical, it's historical.」你對孩子尖叫、whining、頂嘴嘅過度反應，多數唔係關於孩子，而係你細個喺嗰個家庭學到嘅生存規則。例如你喺一個「唔可以軟弱」嘅家庭長大，孩子 whining 就會觸發你「軟弱=危險」嘅神經。你唔係回應行為，係回應你對行為嘅故事。</li>
+      <li><strong>共同調節：</strong>孩子失控時，你比佢更 calm，佢會慢慢吸收你嘅調節能力；如果你用吼叫回應，你哋會「paired dysregulation」，下次佢更難冷靜。所以「唔好喺火場教書」——等火熄咗先講道理。</li>
+      <li><strong>修復（repair）：</strong>道歉唔係軟弱，係將「身份」同「行為」分開。羞恥感係將兩者黐埋——「我做咗衰嘢，所以我係衰人」。你同孩子講「我以往咁樣做可能令你唔舒服，你嬲得啱；我學緊，會改」，就係示範：人犯錯可以修復，唔需要否定自己。佢話別再講「太遲」：你同孩子嘅關係仲有幾十年，10 歲只係好早。</li>
+      <li><strong>重建同父母嘅關係：</strong>就算 30 歲，都可以重新建立。身體習慣咗熟悉的舞步，唔係因為嗰個舞步好，而係因為熟。佢用滑雪比喻：你滑咗同一條雪道兩百萬次，轉方向一定覺得「錯」，但嗰個「唔舒服」只係「新」。<em>「我最大聲嘅聲音唔係我最真嘅聲音，只係我最熟練嘅聲音。」</em></li>
+      <li><strong>Attachment styles：</strong>四種——安全、焦慮矛盾、迴避、混亂（disorganized）。出自 Mary Ainsworth 嘅 Strange Situation。重點：迴避型孩子表面「唔在乎」，但皮質醇水平同焦慮型一樣高，只係學識壓抑。佢強調 attachment 唔係命運，只係模式。</li>
+      <li><strong>吸引力：</strong>佢提出一個好辣嘅假設：<em>「Attraction in adulthood is simply the activation of our earliest attachment.」</em>你對某人一見鍾情，可能只係你嘅身體話：「我識得做你嘅拼圖，我練咗 32 年。」一位個案話：「我嘅身體早過我知——所以我嘅紅旗就係自己一開始就好有感覺。」如果「似家」嘅感覺係你想複製，就係福氣；如果係你想遠離嘅，就要考慮同「好人但冇火花」嘅人約會到第五、六次。</li>
+      <li><strong>特權孩子會唔會懶：</strong>Steven 擔心自己嘅孩子因為有特權而冇咗鬥志。Dr. Becky 話，自信唔係「唔使經歷拒絕」，而係「經歷拒絕之後仍然覺得自己 OK」。你幫佢移走所有障礙，等於幫佢鋪一條筆直窄路；佢長大只識行嗰條路，其他路全部驚。大夢想只會畀肯被拒絕嘅人實現。</li>
+      <li><strong>AI 對孩子嘅警告：</strong>孩子成長喺一個「每個學術同情緒難題都有 shortcut」嘅年代。她擔心人嘅身體天然會揀方便同舒服，而唔係長期有益；「塑造科技嘅人，對人體同兒童發展一無所知」。Sam Altman 回應過佢嘅片段：競爭係全球嘅，其他孩子都有同樣工具，工具會拉高標準；Dr. Becky 反駁：唔係唔知後果，係身体根本唔會做「為咗長遠好處而揀辛苦」嘅決定。</li>
+      <li><strong>ADHD 診斷上升：</strong>佢認為係多重原因：awareness 同接受度提高係好事；但同時孩子整體更 dysregulated——學校（尤其 preschool）前線觀察到的確係咁。環境過度刺激、生活太忙、冇無聊同停頓嘅空間；加上無界線、無挫折經驗，會令孩子唔識自我調節。佢拒絕用單一答案解釋，但強調「診斷有用，但下面嗰層更值得睇」。</li>
+      <li><strong>Steven 嘅個人故事：</strong>佢講「我父母愛我，但佢哋唔認識我」；亦講自己用 pursue-withdraw 模式同伴侶相處、覺得「承諾似監獄」。Dr. Becky 用呢啲做例子講童年紀律點樣塑造成年親密關係，但唔係判死刑。</li>
+    </ul>
+
+    <h3>關鍵數據與章節</h3>
+    <table class="tl">
+      <tr><th>時間</th><th>內容</th></tr>
+      <tr><td class="n">00:00–05:00</td><td>開場：為什麼樂觀育兒會製造焦慮；Dr. Becky 的 7 歲失眠故事</td></tr>
+      <tr><td class="n">06:53–11:16</td><td>Kids are born good inside；感受 vs 技能</td></tr>
+      <tr><td class="n">11:16–19:31</td><td>為什麼吼叫令行為更差；事後後果為什麼冇用</td></tr>
+      <tr><td class="n">19:31–24:25</td><td>Steven：「父母愛我，但唔認識我」；嚴格 vs 放任嘅陷阱</td></tr>
+      <tr><td class="n">24:25–29:22</td><td>快樂陷阱與「花園的長椅」；焦慮係逃避感受</td></tr>
+      <tr><td class="n">29:22–36:56</td><td>孩子 whining 點解觸發你；螢幕時間崩潰現場</td></tr>
+      <tr><td class="n">36:56–45:11</td><td>孩子尖叫時父母講太多；兩個工作：界線 + 確認感受；「Stop jumping on the couch」唔係界線</td></tr>
+      <tr><td class="n">47:19–53:56</td><td>好警察壞警察；10 小時飛機上的尖叫孩子</td></tr>
+      <tr><td class="n">53:56–58:25</td><td>修復：道歉、身份 vs 行為、羞恥感</td></tr>
+      <tr><td class="n">58:25–65:38</td><td>成年後同父母重建關係；滑雪比喻；「最熟練嘅聲音」</td></tr>
+      <tr><td class="n">65:38–75:37</td><td>吸引力 = 最早 attachment 嘅啟動；Steven 講承諾似監獄</td></tr>
+      <tr><td class="n">80:00–88:00</td><td>四種 attachment styles；Strange Situation；皮質醇研究</td></tr>
+      <tr><td class="n">88:21–93:25</td><td>特權孩子會唔會懶；自信 = 承受拒絕；「冇入選球隊」角色扮演</td></tr>
+      <tr><td class="n">99:18–112:35</td><td>孩子大腦窗口；「機師比喻」；AI 對孩子嘅警告</td></tr>
+      <tr><td class="n">118:25–122:11</td><td>ADHD 診斷上升；最後給父母嘅話</td></tr>
+    </table>
+
+    <h3>精選引用</h3>
+    <blockquote>“Optimizing for happiness in childhood is not good for kids because it tends to lead to a lot of anxiety and fragility in adulthood. You want your kids to get good at struggling.”<cite>Dr. Becky Kennedy · 開場</cite></blockquote>
+    <blockquote>“When we optimize for happiness, every time our kid is on the bench of a normal life experience — disappointment, jealousy, feeling less than — they learn that their job is to run as fast as possible to the happy bench… And all of a sudden, there's like 90% of the garden that they can't live in. And that's anxiety.”<cite>Dr. Becky Kennedy · 約 26:00</cite></blockquote>
+    <blockquote>“Kids are born with all the feelings and none of the skills to manage those feelings. Feelings that overpower skills — that gap is what manifests in bad behavior.”<cite>Dr. Becky Kennedy · 約 09:00</cite></blockquote>
+    <blockquote>“Parent has two jobs: setting boundaries and validating feelings.”<cite>Dr. Becky Kennedy · 約 40:00</cite></blockquote>
+    <blockquote>“Boundaries are what you tell your kid you will do and they require a kid to do nothing… ‘Stop jumping on the couch’ — I didn't tell my kid what I will do, and it requires my kid to do something. That's not a boundary. That's a request.”<cite>Dr. Becky Kennedy · 約 41:50</cite></blockquote>
+    <blockquote>“If it's hysterical, it's historical. We don't respond to behavior. We respond to the story we tell ourselves about behavior.”<cite>Dr. Becky Kennedy · 約 30:00</cite></blockquote>
+    <blockquote>“If their dysregulation is met with our regulation, that starts to get absorbed.”<cite>Dr. Becky Kennedy · 約 02:00</cite></blockquote>
+    <blockquote>“I never had a 10-year-old before… We're learning some of this together.”<cite>Dr. Becky Kennedy，講修復 · 約 56:00</cite></blockquote>
+    <blockquote>“My body knows before I do… My body knows this guy's a narcissist before I do.”<cite>Dr. Becky Kennedy，講吸引力 · 約 68:00</cite></blockquote>
+    <blockquote>“Confidence is actually the ability to tolerate hard moments and still feel pretty okay about yourself… Big dreams get fulfilled only if you're willing to be rejected.”<cite>Dr. Becky Kennedy · 約 91:00</cite></blockquote>
+    <blockquote>“The people who are shaping technology have no understanding of how our body and human development work.”<cite>Dr. Becky Kennedy · 約 108:00</cite></blockquote>
+    <blockquote>“My loudest voice isn't my truest voice. It's just my most practiced voice.”<cite>Dr. Becky Kennedy · 約 64:00</cite></blockquote>
+
+    <h3>Insight：唔止教養</h3>
+    <ul class="depth">
+      <li><strong>呢套框架可以搬去管理。</strong>「界線 = 你講你會做乜，唔要求對方做乜」直接適用於 manager：與其講「你唔好再遲到」，不如講「如果你 10 點未返到，我會將個 meeting 改期並記錄」。「確認感受」= 先承認對方嘅困難，再講要求。兩者加埋，就係「firm but warm」。</li>
+      <li><strong>「感受壓過技能」係所有行為問題嘅通用模型。</strong>員工爆粗、客戶無理、伴侶冷戰——多數唔係品格問題，係嗰一刻佢冇技能處理嗰股感受。你嘅工作唔係審判，係喺火熄之後教技能／建系統。</li>
+      <li><strong>焦慮係「唔想感受某種情緒」嘅副產品。</strong>呢個定義對成年人一樣成立：你越逃避某類工作（衝突、銷售、拒絕），嗰件事佔據你心理空間越大。解法唔係「唔好驚」，係練習留喺張長椅上面耐啲。</li>
+      <li><strong>「最熟練嘅聲音」可以用嚟做自我覺察。</strong>當你發現自己對某件事反應好大，可以問：「呢把聲我練咗幾多年？佢係我真實想法，定係我細個學返嚟嘅生存規則？」</li>
+      <li><strong>AI 時代嘅教養爭論會升溫。</strong>Dr. Becky 同 Sam Altman 嘅隔空對話，係「兒童發展 vs 科技樂觀主義」嘅代表。兩邊都同意工具會拉高標準，分歧在於：人會唔會主動揀一條更辛苦但長期更好嘅路。呢個問題對成人一樣：你係用 AI 慳返時間去做更難嘅判斷，定係用嚟逃避判斷？</li>
+    </ul>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Acquired</div>
+        <div class="pod-host">Host: Ben Gilbert &amp; David Rosenthal</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">LEGO</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-06 19:09 PST（12-07 03:09 UTC）· 長度 4 小時 01 分 · <a href="https://www.acquired.fm/episodes/lego">節目頁</a></div>
+    <div class="quiet-note">今日 feed HTTP 200，25 條 entry，新 GUID 為 0；上面係最後已知劇集，已記錄於 state.json。</div>
+    <div class="one-line">LEGO 賣的不是積木，而是一套可以不斷加蓋的系統；它差點死於忘記這件事，又靠回到積木活回來。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">月更級別（上一集 Seinfeld 10/18，今集 12/06）。下一集預計 2027 年 1 月，靜默屬正常。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">LEGO 完整拆解（90 年歷史、系統效應、過度擴張、IP 槓桿、二級市場定價、Adults Welcome）見 <a href="daily-report-2026-12-07.html">12/07 報告</a>。</span></div>
+    </div>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Founders</div>
+        <div class="pod-host">Host: David Senra</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">#442 How Mike Tyson Was Brainwashed Into Greatness</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-18 15:12 UTC · 長度 43 分 24 秒 · 精讀《Iron Ambition: My Life with Cus D'Amato》</div>
+    <div class="quiet-note">今日 feed HTTP 200，25 條 entry，新 GUID 為 0。12/18 已掃描，完整拆解見 12/19 報告。</div>
+    <div class="one-line">Cus D'Amato 用五年把一個街頭少年重新編程成冠軍：先安裝身份，再安裝行為；「洗腦」係認真嘅描述，唔係比喻。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">長週期（上一集 #441 12/10，今集 12/18）。下集若沿週五節奏，約 12/25。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">七條主線（傳記方法論、承諾、恐懼、自信、紀律、標準、代價）＋ 時間軸金句見 <a href="daily-report-2026-12-19.html">12/19 報告</a>；#441 Buffett 見 <a href="daily-report-2026-12-14.html">12/14 報告</a>。</span></div>
+    </div>
+  </section>
+
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Knowledge Project</div>
+        <div class="pod-host">Host: Shane Parrish</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">Year In Review: The Knowledge Project</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-17 10:55 UTC · <a href="https://fs.blog/knowledge-project-podcast/2026-year-in-review/">節目頁</a></div>
+    <div class="quiet-note">今日 feed HTTP 200，20 條 entry，新 GUID 為 0。12/17 已掃描，完整拆解見 12/18 報告。</div>
+    <div class="one-line">四個嘉賓、四條規則——兩分鐘法則、速度文化、財富方程式、AI 議會；同一動作：把臨場判斷換成已設計嘅系統。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">每週四（會員優先、公眾延後）。下一集約 12/24–12/25。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">四條規則逐條拆解見 <a href="daily-report-2026-12-18.html">12/18 報告</a>；Ron Johnson／Apple Store 見 <a href="daily-report-2026-12-14.html">12/14</a>。</span></div>
+    </div>
+  </section>
+
+  <div class="footer">
+    報告由 Vee Mok 自動生成 · 資料來源：6 個官方 RSS feed（HTTP 200）＋ 3 集完整逐字稿。<br>
+    今日新集：3；掃描器 <code>scanner/scan_2026_12_24.py</code>；state.json 已更新 lastScan · 2026-12-24 09:56 UTC。<br>
+    <a href="https://jmoksz.github.io/mindset-podcasts/">mindset-podcasts 首頁</a>
+  </div>
+</div>
+</body>
+</html>
