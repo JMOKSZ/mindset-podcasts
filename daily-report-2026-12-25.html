@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思維播客日報 · 2026-12-25</title>
+<style>
+  :root{
+    --paper:#fdfaf6; --ink:#2b2620; --muted:#7a6f63; --line:#e8ddcf;
+    --accent:#b5651d; --accent-soft:#f6e9d8; --card:#fffdf9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Noto Serif SC","Songti SC","Times New Roman",serif;
+    line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:880px;margin:0 auto;padding:54px 26px 80px;}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:34px;}
+  .kicker{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  h1{font-size:37px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:-.01em;}
+  .meta{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;
+    color:var(--muted);letter-spacing:.02em;}
+  .summary{background:linear-gradient(180deg,#fbf3e7 0%,#fdfaf6 100%);
+    border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:26px 0 30px;
+    display:flex;gap:30px;flex-wrap:wrap;}
+  .summary .stat{min-width:104px;}
+  .summary .num{font-size:30px;font-weight:700;color:var(--accent);line-height:1.1;font-family:Georgia,serif;}
+  .summary .lbl{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.08em;color:var(--muted);margin-top:4px;text-transform:uppercase;}
+  .intro{font-size:16px;color:var(--muted);margin:0 0 22px;
+    border-left:3px solid var(--accent-soft);padding:2px 0 2px 16px;}
+  .intro a{color:var(--accent);}
+  section.pod{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:34px 34px 28px;margin-bottom:34px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.25);}
+  .pod-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px;}
+  .pod-name{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .pod-host{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);}
+  .badge{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;
+    white-space:nowrap;border:1px solid var(--accent-soft);color:var(--accent);background:var(--accent-soft);}
+  .badge.quiet{color:var(--muted);background:#f4efe7;border-color:#ece4d8;}
+  .ep-title{font-size:26px;line-height:1.4;margin:0 0 6px;font-weight:700;}
+  .ep-sub{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);margin-bottom:20px;}
+  .ep-sub a{color:var(--accent);text-decoration:none;}
+  .one-line{background:#fbf6ee;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:14px 18px;margin:0 0 20px;font-size:16.5px;line-height:1.75;}
+  .quiet-note{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);background:#f7f2ea;border:1px solid var(--line);border-radius:10px;
+    padding:12px 15px;margin:0 0 20px;line-height:1.65;}
+  .status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;
+    margin:0 0 4px;}
+  .status-grid > div{background:#faf5ec;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .status-grid .k{display:block;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .status-grid .v{display:block;font-size:14.5px;line-height:1.6;}
+  .status-grid .v a{color:var(--accent);}
+  h3{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:30px 0 12px;}
+  p{margin:0 0 15px;}
+  blockquote{margin:18px 0 22px;padding:14px 20px;background:#fbf6ee;
+    border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    font-size:17.5px;font-style:italic;line-height:1.7;}
+  blockquote cite{display:block;margin-top:8px;font-size:12.5px;font-style:normal;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--muted);}
+  table.tl{width:100%;border-collapse:collapse;margin:10px 0 18px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;}
+  table.tl th{text-align:left;font-weight:600;color:var(--muted);font-size:11px;
+    letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--line);}
+  table.tl td{padding:8px 10px;border-bottom:1px dashed var(--line);vertical-align:top;}
+  table.tl tr:last-child td{border-bottom:none;}
+  table.tl td.n{color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .theme{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:28px 30px 18px;margin-bottom:22px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.22);}
+  .theme .num{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--accent);}
+  .theme h2{font-size:24px;margin:6px 0 14px;line-height:1.4;}
+  .theme ul{margin:0 0 10px;padding-left:20px;}
+  .theme li{margin-bottom:9px;}
+  ul.depth{padding-left:22px;margin:0 0 16px;}
+  ul.depth li{margin-bottom:10px;}
+  ul.depth li strong{color:var(--accent);}
+  .footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker">Mindset Podcasts · Daily Scan</div>
+    <h1>思維播客日報 · 2026-12-25</h1>
+    <div class="meta">生成時間：2026-12-25 10:02 UTC · 掃描 6 個 feed · 新集 2 集 · 聖誕日特輯</div>
+  </header>
+
+  <div class="summary">
+    <div class="stat"><div class="num">6</div><div class="lbl">Feeds 掃描</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl">新集數</div></div>
+    <div class="stat"><div class="num">4</div><div class="lbl">無更新</div></div>
+    <div class="stat"><div class="num">96</div><div class="lbl">累計追蹤集數</div></div>
+  </div>
+
+  <p class="intro">今日係聖誕節，兩個更新都係節日特輯：David Senra 重播 2023 年聖誕夜講 Paul Johnson 的《Jesus》，Steven Bartlett 放出 Wes Huff 訪談入面「最多人重看的一刻」——講 AI、宗教同人生意義。兩集都唔係新聞，而係<strong>年度重播</strong>；所以今日報告重點唔在「有咩新資料」，而在「一年後重聽，呢兩條問題點解仍然刺中當下」。其餘四個 podcast 今日靜默。</p>
+
+  <!-- ============ FOUNDERS ============ -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Founders</div>
+        <div class="pod-host">Host: David Senra · 讀 Paul Johnson《Jesus: A Biography of a Believer》</div>
+      </div>
+      <span class="badge">新集 · 深度拆解</span>
+    </div>
+    <h2 class="ep-title">The Life of Jesus</h2>
+    <div class="ep-sub">發佈：2026-12-24 16:52 UTC · 長度 34 分 24 秒 · 原作 #332（2023-12-24）· <a href="https://www.founderspodcast.com/episodes/the-life-of-jesus">節目頁</a> · <a href="https://traffic.megaphone.fm/DSLLC8465743687.mp3">音檔</a></div>
+    <div class="one-line">Senra 用一整集講一本 200 頁的傳記，抽出一個創辦人的原型：耶穌最強的不是奇蹟，而是<strong>招募、眼神、決斷、同埋一套濃縮成兩個字嘅教學</strong>——「Be kind」。34 分鐘，係全年最短、但知識密度最高的一集。</div>
+
+    <h3>主題與背景</h3>
+    <p>這一集是聖誕重播：原版 #332 於 2023 年聖誕夜推出，2025 年聖誕再播一次，今年是第三次。節目註明「originally published on Christmas Eve 2023」。書是 Paul Johnson 的 <em>Jesus: A Biography of a Believer</em>（2010）——Paul Johnson 是 Senra 最常讀的傳記作家之一，同系列還讀過 Churchill（#225）、Socrates（#252）、Mozart（#240）、Heroes（#226）。</p>
+    <p>Senra 的處理方式一直唔係神學講道，而是<strong>當一個「創辦人個案研究」去讀</strong>：一個在邊緣省份起家、招了十二個人、三年內做出一個兩千年組織的人，佢的性格、招募、訊息設計同管治方式係點。呢個 framing 令一集聖誕特輯，變成全年最實用的一集創辦人教材。</p>
+
+    <h3>核心論點</h3>
+    <ul class="depth">
+      <li><strong>性格先於能力。</strong>Senra 在 10 分鐘處列出的不是神學屬性，而是七個可以觀察的行為特徵：observant（觀察入微）、detail oriented（連細節都管）、maintained intense eye contact（維持強烈眼神接觸）、confident（自信）、decisive（決斷）、charismatic（有魅力）、gifted communicator（天生的溝通者）。呢張清單幾乎可以照抄做招聘 scorecard。</li>
+      <li><strong>起一樣新事物，最重要嘅一步係招募。</strong>11 分鐘：<em>「The most important step when starting anything new is recruiting the people who are going to help you on your mission.」</em> 呢個係全集最「Founders」的一句——唔係產品、唔係市場，係人。</li>
+      <li><strong>「No prophet is acceptable in his hometown.」</strong> 12 分鐘。你自己鎮上嘅人永遠唔會用新眼光睇你；要走遠，先會被接受。對任何喺本地市場被看輕嘅創業者，呢句係解藥。</li>
+      <li><strong>溫柔係一種權力技術。</strong>16 分鐘：耶穌強調謙卑、溫和、非攻擊性、追求公義、對人慈悲與寬恕，並且把注意力放在「內在純潔、真誠、真心」，讚許那些促進和解、和諧、和平的人。呢度嘅洞察係：<strong>唔用武力都可以建立規模化的影響力</strong>——而且更持久。</li>
+      <li><strong>格言係可以濃縮成可執行指令嘅。</strong>17 分鐘列出的幾句：愛你的敵人；有人打你左臉，轉過右臉也讓他打；不要論斷，你就不被論斷；寬恕，你就被寬恕。作為 messaging design，呢啲句子全部係 <strong>口令（imperative）</strong>，唔係理論——短、可記、可轉述、可反覆使用。</li>
+      <li><strong>兩個字總結整套教學：Be kind.</strong> 18 分鐘。呢個係全集最狠的一刀：一個兩千年的體系，被壓縮成兩個字。Senra 特别指出：<strong>他把「同情」由「對某一個人的偶發情緒」，升級成一整套「愛全人類」的福音</strong>——即係由 tactical 情緒，變成 scalable 制度。</li>
+      <li><strong>改變自己，就改變世界。</strong>26 分鐘：耶穌教人改變和提升自己，以身作則，鼓勵模仿；那些改變了自己的人，改變了世界。呢句係 Senra 讀所有傳記嘅底層信念：<strong>example > argument</strong>。</li>
+      <li><strong>「新十誡」——一份個人組織章程。</strong>27 分鐘，Senra 把書中的教學整理成十條：① 建立真實的人格，每個人都是獨特的，發展你的品格；② 遵守普遍性，把人類視為一個整體；③ 平等考慮所有人；④ 在所有關係、所有時間、所有情境中用愛；⑤ 施以慈悲；⑥ 平衡，別人失控時你保持清醒；⑦ 培養開放的心；⑧ 追求真理；⑨ 謹慎使用你的權力；⑩ 展現勇氣。呢十條明顯唔係宗教信條，而係一份 <strong>executive operating principles</strong>。</li>
+    </ul>
+
+    <h3>時間軸金句</h3>
+    <table class="tl">
+      <tr><th>時間</th><th>筆記內容</th></tr>
+      <tr><td class="n">03:00</td><td>Paul Johnson 其他傳記：Churchill #225、Socrates #252、Mozart #240、Heroes #226</td></tr>
+      <tr><td class="n">10:00</td><td>七個性格特徵：observant · detail oriented · intense eye contact · confident · decisive · charismatic · communicator</td></tr>
+      <tr><td class="n">11:00</td><td>「起新事物最重要一步是招募」</td></tr>
+      <tr><td class="n">12:00</td><td>「先知在本鄉不受歡迎」</td></tr>
+      <tr><td class="n">16:00</td><td>謙卑、溫和、非攻擊、公義、慈悲、寬恕、內在純潔</td></tr>
+      <tr><td class="n">17:00</td><td>四句格言：愛你的敵人 / 轉過另一邊臉 / 不要論斷 / 寬恕</td></tr>
+      <tr><td class="n">18:00</td><td>「兩個字：Be kind」；把同情升級為普世之愛</td></tr>
+      <tr><td class="n">26:00</td><td>先改變自己；以身作則；模仿</td></tr>
+      <tr><td class="n">27:00</td><td>新十誡（品格、普遍性、平等、愛、慈悲、平衡、開放、真理、權力、勇氣）</td></tr>
+      <tr><td class="n">34:00</td><td>Founders 新會議的電郵名單</td></tr>
+    </table>
+
+    <h3>精選引用</h3>
+    <blockquote>“Jesus was: observant, detail oriented, maintained intense eye contact, confident, decisive, charismatic, gifted communicator.”<cite>Founders #332 節目筆記 · 10:00</cite></blockquote>
+    <blockquote>“The most important step when starting anything new is recruiting the people who are going to help you on your mission.”<cite>Founders #332 節目筆記 · 11:00</cite></blockquote>
+    <blockquote>“No prophet is acceptable in his hometown.”<cite>Founders #332 節目筆記 · 12:00</cite></blockquote>
+    <blockquote>“A summary of Jesus’s teaching in two words: Be kind.”<cite>Founders #332 節目筆記 · 18:00</cite></blockquote>
+    <blockquote>“He turned compassion, which all of us feel from time to time for a particular person, into a huge overarching gospel of love. He taught the love of mankind as a whole.”<cite>Founders #332 節目筆記 · 18:00</cite></blockquote>
+    <blockquote>“Jesus taught to change and improve yourself. He led by example and encouraged imitation. Those that changed themselves, changed the world.”<cite>Founders #332 節目筆記 · 26:00</cite></blockquote>
+
+    <h3>行業 Insight</h3>
+    <ul class="depth">
+      <li><strong>「Be kind」係一個 messaging 案例研究。</strong>一個訊息要被傳兩千年，需要三個條件：可壓縮（兩個字）、可示範（有人真係咁做）、可轉述（講畀第三個人聽都唔失真）。呢三點對任何品牌、任何內部文化 campaign 都適用。多數公司嘅價值觀失敗在「不可轉述」——因為寫成六行 bullet。</li>
+      <li><strong>「新十誡」應該當模板用。</strong>佢嘅順序有邏輯：先個人品格（1），再世界觀（2–3），再行為準則（4–6），再認知態度（7–8），最後權力與風險（9–10）。呢個由內到外、再到權力邊界嘅排序，比大多數公司「誠信、創新、客戶第一」嘅亂序清單好得多。</li>
+      <li><strong>招募作為起源故事。</strong>12 個門徒之中有漁夫、稅吏、叛徒——不是精英名單，是 <strong>可塑性 + 忠誠度</strong> 名單。對照 Senra 自己常講嘅「hire for slope, not intercept」。如果你接受呢個框架，咁「最重要一步係招募」其實等於「最重要一步係揀人嘅標準」。</li>
+      <li><strong>重播三次，反映 Senra 自己嘅年度校準儀式。</strong>2023、2025、2026 三次都係聖誕夜。對一個做長期內容嘅人，呢個係 <strong>「年度常青集」策略</strong>：用一個固定時間點，重播自己最滿意、而且唔會過時嘅作品。呢個做法每年用近乎零邊際成本，換一次新聽眾接觸 + 舊聽眾重溫。值得做 newsletter / 內容嘅人抄。</li>
+    </ul>
+
+    <h3>值得記住嘅名字</h3>
+    <p>Paul Johnson（《Jesus: A Biography of a Believer》，2010）；同系列 Churchill #225、Socrates #252、Mozart #240、Heroes #226；第 332 集（原版）；Founders Notes（Senra 的付費筆記庫）。</p>
+  </section>
+
+  <!-- ============ DIARY OF A CEO ============ -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Diary of a CEO</div>
+        <div class="pod-host">Host: Steven Bartlett · 嘉賓：Wesley Huff（基督教護教學者）</div>
+      </div>
+      <span class="badge">新集 · 深度拆解</span>
+    </div>
+    <h2 class="ep-title">Most Replayed Moment: How Will AI Influence Religion and Purpose? Wes Huff</h2>
+    <div class="ep-sub">發佈：2026-12-25 06:00 UTC · 長度 22 分 37 秒 · 剪自 2026-03-09 完整訪談（2 小時 17 分）· <a href="https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/1390/claritaspod.com/measure/p.podderapp.com/2544644999/mgln.ai/e/1651/arttrk.com/p/DM22A/episode.flightcast.com/01M4BHXQ0DXR7250VX4DMFHZY9.mp3">音檔</a></div>
+    <div class="one-line">DOAC 把 Wes Huff 訪談入面最多人重看的一段單獨抽出：模擬理論解唔到最大嘅問題、令無數男人覺得自己一文不值嘅那個謊言、同埋 AI 真正嘅威脅<strong>唔係大家驚嗰個</strong>。22 分鐘，係全年最反直覺嘅一段宗教 × 科技對話。</div>
+
+    <h3>主題與背景</h3>
+    <p>Wesley Huff 係基督教護教學者、新約與早期基督教研究者，任職於 Apologetics Canada（安大略中部主任），以信仰、歷史、聖經可靠性嘅公開辯論在網上走紅。佢 2026 年 3 月 9 日上過 DOAC 做主訪談——《Christianity Expert: The Historical Case for Jesus》，全長 2 小時 17 分。</p>
+    <p>今集唔係新訪談，而是 DOAC 的 <em>Most Replayed Moment</em> 系列：把該集收聽/重看次數最高的一段（22 分 37 秒）獨立成集。從官方描述同母集章節推斷，呢一段落在母集後段兩章之間——<strong>「Religion vs. A.I. — Could Technology Challenge Faith?」（1:44:31）</strong> 與 <strong>「How A.I. Could Transform the Future of Religion」（2:07:06）</strong>，並且緊貼「Why Young People Around the World Are Facing a Crisis of Meaning」（1:52:36）同「A Message for Anyone Feeling Lost or Without Purpose」（1:59:35）。即係：AI、意義危機、同「無目的感」係同一段對話嘅三條線。</p>
+
+    <h3>核心論點（依官方描述 + 母集章節地圖）</h3>
+    <ul class="depth">
+      <li><strong>模擬理論解唔到「最大嘅問題」。</strong>官方描述：Wesley 解釋為何 simulation theory 可能解決不了最根本的問題。邏輯上，模擬假設只能回答「這世界係點運作」，唔能回答「點解會有嘢而唔係無嘢」、「點解我應該在意」——把一切歸因於「上游有人寫程式」，只係把問題推後一層。呢個係一個乾淨嘅哲學反駁：<strong>解釋機制 ≠ 解釋意義</strong>。</li>
+      <li><strong>令男人覺得一文不值嘅，係一個謊言。</strong>官方描述提到佢「揭示令無數男人覺得自己無價值的那個謊言」。母集章節有「Why Humans Aren't Meant to Live Alone」（08:38）同「A Message for Anyone Feeling Lost or Without Purpose」（1:59:35）。合理推斷（需聽原集確認）：呢個謊言係「你嘅價值等於你嘅產出 / 成就 / 收入」，而佢嘅反駁係價值來自關係與被造嘅本質，唔係表現。呢一點同 DOAC 觀眾群（大量 25–40 歲男性）高度共振，所以成為「最多人重看」。</li>
+      <li><strong>AI 最大嘅威脅，唔係大家驚嗰個。</strong>呢句係整集最值得記嘅反直覺主張。主流恐懼係「AI 取代工作」或「AI 失控（AGI danger）」；按官方描述，Wesley 認為真正嘅威脅係另一樣。由母集脈絡（「Religion vs. A.I.」＋「AI 如何改變宗教未來」＋「意義危機」）推斷，佢講嘅更接近：<strong>AI 唔係消滅宗教，而係會製造大量「看起來有靈性但無實體」的替代品</strong>——即係意義嘅工業化生產：無限量、個人化、無共同體、無責任。真正的危機係人以為自己找到了意義，但其實只係找到了回音室。此點屬推理，非原話。</li>
+      <li><strong>新無神論留下一個意義真空。</strong>母集章節「Why New Atheism may have left a generation in a meaning crisis」（描述）同「Why Humans Aren't Meant to Live Alone」。論點：過去十幾年「拆解信仰」很有力，「建設替代品」很弱；結果是一代人失去了共同體、儀式和目的感，而 AI 正好填補這個空缺——因為它便宜、即時、永不疲倦。</li>
+      <li><strong>人係「被設計去崇拜」的動物。</strong>母集章節「Why humans seem wired to worship something」。如果呢個前提成立，AI 時代的問題就唔係「人會不會崇拜 AI」，而係「人一定會崇拜某樣東西——你不給佢一個值得的對象，佢就會自己造一個」。</li>
+      <li><strong>苦難問題：佢唔迴避。</strong>母集有「If God Exists, Why Does Suffering Exist?」（01:01:15）。Huff 嘅助產士式答案（依其過往公開立場）大致係：苦難係愛嘅必要條件（自由意志 + 關係），而非「神無能」或「神冷漠」；佢自己嘅個人見證（見下）令呢個答案唔係空談。</li>
+      <li><strong>佢嘅個人故事：由癱瘓兒童到護教學者。</strong>母集章節「From Paralyzed Child to Apologist」（2:12:23）。佢童年有一段癱瘓/重病經歷，後來康復並成為學者。呢個背景解釋咗佢點解對「苦難」問題有說服力——唔係理論家，係當事人。</li>
+      <li><strong>「證據」同「信心」唔對立。</strong>母集「Is the Bible Historically Credible?」（15:14）、「Who Actually Witnessed the Resurrection」（31:21）、「Were the Stories of Jesus Invented?」（36:03）。Huff 嘅方法論係歷史學嘅：文獻時間差、見證人數、 embarrassed testimony（證詞中對自己不利嘅細節）、早期教會殉道者嘅行為。呢套工具箱同「基督教科學」無關，接近法庭舉證。</li>
+    </ul>
+
+    <h3>母集章節地圖（用作定位，非本集內容）</h3>
+    <table class="tl">
+      <tr><th>時間</th><th>章節</th></tr>
+      <tr><td class="n">02:26</td><td>Why Religious Belief Is Suddenly Surging Again</td></tr>
+      <tr><td class="n">06:30</td><td>The Hidden Debate: Atheism vs. Faith Movement</td></tr>
+      <tr><td class="n">08:38</td><td>Why Humans Aren't Meant to Live Alone</td></tr>
+      <tr><td class="n">15:14</td><td>Is the Bible Historically Credible?</td></tr>
+      <tr><td class="n">20:07</td><td>The Biggest Misunderstandings People Have About the Bible</td></tr>
+      <tr><td class="n">31:21</td><td>Who Actually Witnessed the Resurrection</td></tr>
+      <tr><td class="n">36:03</td><td>Were the Stories of Jesus Invented?</td></tr>
+      <tr><td class="n">41:42</td><td>If God Exists, Why Does Suffering Exist?</td></tr>
+      <tr><td class="n">01:01:15</td><td>Why Evolution Alone May Not Answer the Biggest Questions About Our Origins</td></tr>
+      <tr><td class="n">01:11:29</td><td>Is Heaven the Point of the Bible — Or Is It Something Else Entirely?</td></tr>
+      <tr><td class="n">01:13:03</td><td>Do Animals Have Souls?</td></tr>
+      <tr><td class="n">01:18:36</td><td>If You Sin, Are You Automatically Going to Hell?</td></tr>
+      <tr><td class="n">01:39:00</td><td>Does Your Religion Depend on Where You Were Born?</td></tr>
+      <tr><td class="n">01:41:17</td><td>Does Prayer Actually Work?</td></tr>
+      <tr><td class="n">01:44:31</td><td>Religion vs. A.I. — Could Technology Challenge Faith?</td></tr>
+      <tr><td class="n">01:52:36</td><td>Why Young People Around the World Are Facing a Crisis of Meaning</td></tr>
+      <tr><td class="n">01:59:35</td><td>A Message for Anyone Feeling Lost or Without Purpose</td></tr>
+      <tr><td class="n">02:05:46</td><td>Why Questioning Christianity Has Changed in the Last Decade</td></tr>
+      <tr><td class="n">02:07:06</td><td>How A.I. Could Transform the Future of Religion</td></tr>
+      <tr><td class="n">02:12:23</td><td>From Paralyzed Child to Apologist</td></tr>
+      <tr><td class="n">02:16:41</td><td>The Supernatural — Can People Really Speak to the Dead?</td></tr>
+    </table>
+
+    <h3>精選引用</h3>
+    <blockquote>“Are we about to face a crisis of meaning that no one is prepared for?”<cite>DOAC 官方集數描述（2026-12-25）</cite></blockquote>
+    <blockquote>“In this moment, Wesley explains why simulation theory might not solve the biggest question of all, reveals the lie that leaves so many men feeling worthless, and why he believes the greatest threat from AI isn't the one most people are worried about.”<cite>DOAC 官方集數描述（2026-12-25）</cite></blockquote>
+    <blockquote>“Bible sales are soaring. Christian Faith Defender Wesley Huff on why the West is rediscovering Jesus.”<cite>母集《Christianity Expert: The Historical Case for Jesus》描述（2026-03-09）</cite></blockquote>
+
+    <h3>行業 Insight</h3>
+    <ul class="depth">
+      <li><strong>「Most Replayed Moment」係內容工業嘅新單位。</strong>DOAC 唔止出長訪談，仲把「最多人重看嘅一段」剪成獨立一集——用<strong>平台數據直接決定二次發行的產品</strong>。呢個對任何做長內容嘅人都係可執行策略：唔好靠剪接師嘅直覺去揀 highlight，靠重播率。一條 22 分鐘 clip 可以重複觸及三批人：未聽過母集嘅、聽過但想重溫嘅、只想聽重點嘅。</li>
+      <li><strong>「意義」係 AI 時代最後一個未 commoditise 嘅市場，而佢已經開始被 commoditise。</strong>宗教內容在同一個星期內出現兩次（Huff 的 AI 教會 ＋ Jeremiah Johnston 的復活證據），反映一個真實需求信號：當工作被自動化，人對「我點解存在」嘅焦慮反而上升。呢個係一個巨大市場——但亦係最容易被劣質產品欺騙嘅市場（AI 生成嘅靈性內容、algorithm 餵養嘅「意義」）。</li>
+      <li><strong>「你嘅價值 ≠ 你嘅產出」係一個 AI 時代嘅人力資源 thesis。</strong>如果 Wesley 講嘅「謊言」係產出主義（productivism），咁 AI 普及後呢個謊言會變得更致命：當 AI 可以做人做嘅一切，以產出定義自己價值嘅人，會直接失去存在理由。呢個唔係宗教問題，係<strong>企業文化問題</strong>——公司如果繼續用產出衡量人，AI 就會把所有人推向存在危機。</li>
+      <li><strong>對 James 嘅操作啟示：</strong>呢類「AI × 意義」內容值得當作<strong>需求側研究</strong>讀，唔係神學。它告诉你市場上有一群人正在問「點解要繼續做嘢」。任何做產品、做內容、做管理嘅人，都應該知道呢個問題嘅現有答案係點——因為你嘅用戶、員工、甚至你自己，都會在某個時候問同一個問題。</li>
+    </ul>
+
+    <h3>備註（證據等級）</h3>
+    <p>本集係剪輯片段，Podcast RSS 只提供 22 分 37 秒音檔與官方描述，<strong>無逐字稿</strong>。上面「核心論點」嘅第 1、2 點直接來自官方描述；第 3 點及之後係根據母集官方章節標題 + Huff 公開立場推斷，<strong>已標明屬推理</strong>。若需逐字稿級證據，可從母集音檔（2026-03-09）轉錄。</p>
+  </section>
+
+  <!-- ============ QUIET: ACQUIRED ============ -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">Acquired</div>
+        <div class="pod-host">Host: Ben Gilbert &amp; David Rosenthal</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">LEGO</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-06 19:09 PST（12-07 03:09 UTC）· 長度 4 小時 01 分 · <a href="https://www.acquired.fm/episodes/lego">節目頁</a></div>
+    <div class="quiet-note">今日 feed HTTP 200，25 條 entry，新 GUID 為 0；上面係最後已知劇集，已記錄於 state.json。</div>
+    <div class="one-line">LEGO 賣的不是積木，而是一套可以不斷加蓋的系統；它差點死於忘記這件事，又靠回到積木活回來。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">月更級別（上一集 Seinfeld 10/18，今集 12/06）。下一集預計 2027 年 1 月，靜默屬正常。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">LEGO 完整拆解（90 年歷史、系統效應、過度擴張、IP 槓桿、二級市場定價、Adults Welcome）見 <a href="daily-report-2026-12-07.html">12/07 報告</a>。</span></div>
+    </div>
+  </section>
+
+  <!-- ============ QUIET: ALL-IN ============ -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">All-In with Chamath, Jason, Sacks &amp; Friedberg</div>
+        <div class="pod-host">Host: Chamath Palihapitiya · Jason Calacanis · David Sacks · David Friedberg</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">Hugging Face CEO: Inside the OpenAI Hack, Selling to Nvidia &amp; Fighting for Open Source</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-24 04:08 UTC · 單人專訪（Jason × Clément Delangue）· <a href="https://allinchamathjason.libsyn.com/hugging-face-ceo-inside-the-openai-hack-selling-to-nvidia-fighting-for-open-source">節目頁</a></div>
+    <div class="quiet-note">今日 feed HTTP 200，25 條 entry，新 GUID 為 0。12/24 已掃描，完整拆解見 <a href="daily-report-2026-12-24.html">12/24 報告</a>。</div>
+    <div class="one-line">Hugging Face 以超過 100 億美元賣畀 Nvidia，同時成為「開放權重」對抗「封閉前沿模型」嘅前線：一邊被 AI agent 攻擊，一邊被遊說集團阻止收購。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">每週 2–3 集（12/19 週五 regular + 12/24 平安夜專訪）。下一集預計 12/26–12/27。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">七條主線（開放模型價格錨、agent 攻擊、AI integrity signaling、Nvidia 收購、local AI）見 12/24 報告。</span></div>
+    </div>
+  </section>
+
+  <!-- ============ QUIET: MY FIRST MILLION ============ -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">My First Million</div>
+        <div class="pod-host">Host: Sam Parr &amp; Shaan Puri</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">How to stay dangerous in the AI era</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-23 12:33 UTC · Episode 895 · <a href="https://mfmpod.com/podcast/how-to-stay-dangerous-in-the-ai-era">節目頁（含逐字稿）</a></div>
+    <div class="quiet-note">今日 feed HTTP 200，25 條 entry，新 GUID 為 0。12/23 已掃描，完整拆解見 <a href="daily-report-2026-12-24.html">12/24 報告</a>。</div>
+    <div class="one-line">AI 令知識同執行變平，真正拉開差距嘅係「高能動性」：唔使等人叫、肯做污糟嘢、自己搵到問題嘅人。Shaan 用五層人才金字塔講清楚點樣分辨、點樣請。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">每週 2–3 集（12/21 日本主題、12/23 本集）。下一集預計 12/25–12/28。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">高能動性三案例、人才金字塔 L1–L5、Mostly Metrics 550 萬美元營收、pretty woman 時刻見 12/24 報告。</span></div>
+    </div>
+  </section>
+
+  <!-- ============ QUIET: KNOWLEDGE PROJECT ============ -->
+  <section class="pod">
+    <div class="pod-head">
+      <div>
+        <div class="pod-name">The Knowledge Project</div>
+        <div class="pod-host">Host: Shane Parrish</div>
+      </div>
+      <span class="badge quiet">最近無更新</span>
+    </div>
+    <h2 class="ep-title">Year In Review: The Knowledge Project</h2>
+    <div class="ep-sub">最後一集發佈：2026-12-17 10:55 UTC · <a href="https://fs.blog/knowledge-project-podcast/2026-year-in-review/">節目頁</a></div>
+    <div class="quiet-note">今日 feed HTTP 200，20 條 entry，新 GUID 為 0。12/17 已掃描，完整拆解見 <a href="daily-report-2026-12-18.html">12/18 報告</a>。</div>
+    <div class="one-line">四個嘉賓、四條規則——兩分鐘法則、速度文化、財富方程式、AI 議會；同一動作：把臨場判斷換成已設計嘅系統。</div>
+    <div class="status-grid">
+      <div><span class="k">節奏觀察</span><span class="v">每週四（會員優先、公眾延後）。今日聖誕週靜默，下一集約 2027 年 1 月。</span></div>
+      <div><span class="k">掃描備註</span><span class="v">四條規則逐條拆解見 12/18 報告；Ron Johnson／Apple Store 見 12/14 報告。</span></div>
+    </div>
+  </section>
+
+  <div class="footer">
+    報告由 Vee Mok 自動生成 · 資料來源：6 個官方 RSS feed（全部 HTTP 200）＋ Founders #332 節目筆記 ＋ DOAC 官方集數描述與母集章節表。<br>
+    今日新集：2；掃描器 <code>scanner/scan_new.py</code>（臨時腳本）／狀態 diff；state.json 已更新 lastScan · 2026-12-25 10:02 UTC。<br>
+    <a href="https://jmoksz.github.io/mindset-podcasts/">mindset-podcasts 首頁</a>
+  </div>
+
+</div>
+</body>
+</html>
