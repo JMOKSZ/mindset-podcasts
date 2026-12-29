@@ -1,5 +1,5 @@
 {
- "lastScan": "2026-12-28T09:53:00Z",
+ "lastScan": "2026-12-29T09:53:00Z",
  "scannedEpisodes": {
   "acquired": [
    "465fbb3b-6d71-49ed-a233-de82bc41b034",
@@ -2111,7 +2111,8 @@
    "0792e752-f8c2-11f1-877b-bff17c7c656b",
    "5ccf12aa-fad8-11f1-aa1d-7b2b09e25e20",
    "a18a5bb2-fce9-11f1-ba03-f7f4237736fb",
-   "0b49e266-feca-11f1-a89a-0bdd3fea022f"
+   "0b49e266-feca-11f1-a89a-0bdd3fea022f",
+   "dd3061c8-02c2-11f2-8d5e-cf4b73f36c4b"
   ],
   "knowledge-project": [
    "https://fs.blog/?post_type=podcast&p=81515",
@@ -3087,14 +3088,22 @@
   ]
  },
  "lastScanResult": {
-  "date": "2026-12-27",
-  "new": 0,
+  "date": "2026-12-29",
+  "new": 1,
   "podcasts": 6,
-  "noUpdate": 6,
-  "episodes": []
+  "noUpdate": 5,
+  "episodes": [
+   {
+    "podcast": "my-first-million",
+    "guid": "dd3061c8-02c2-11f2-8d5e-cf4b73f36c4b",
+    "title": "The happiest billionaire I know showed me how he plans his year",
+    "published": "2026-12-28T13:30:00Z",
+    "number": "896"
+   }
+  ]
  },
- "lastRun": "2026-12-27T09:56:30Z",
- "lastReport": "daily-report-2026-12-27.html",
+ "lastRun": "2026-12-29T09:53:00Z",
+ "lastReport": "daily-report-2026-12-29.html",
  "feedAudit": {
   "checkedAt": "2026-11-15T09:58:00Z",
   "knowledge-project": {
@@ -3116,5 +3125,5 @@
    "note": "job-sheet feed allinpodcast.co unused; libsyn feed healthy"
   }
  },
- "lastScanNote": "2026-12-27: 0 new. All 6 feeds HTTP 200; 170 recent entries (30/30/30/30/20/30) all in state. Holiday supply structure: latest items on Founders (12/24 replay of 2023), KP (12/17 year-in-review compilation), DOAC (12/25 most-replayed clip) are repackaged; All-In (12/24 HF CEO) and MFM (12/23 #895) are the only fresh long-form this week; Acquired monthly (LEGO 12/06). Cadence: KP Thu 19/20, median 7d; MFM 2d; DOAC 3d; All-In 4d; Founders 8d; Acquired ~35d. Next windows: MFM+DOAC 12/28, KP 12/31, Founders 12/29-01/01, Acquired early Jan."
+ "lastScanNote": "2026-12-29: 1 new. All 6 feeds HTTP 200; 170 recent entries checked. New: MFM #896 (Jesse Itzler, 12/28 13:30 UTC, 67:24) — yearly planning system. No update: Acquired (LEGO 12/06, d23), Founders (12/24 replay, d5, new window 12/29-01/01), All-In (Hugging Face 12/24, d5, window 12/28-12/31 still open), KP (Year In Review 12/17, d12, next 12/31 Thu), DOAC (Lembke 12/28, d1). Cadence unchanged: Acquired ~35d; Founders 8d; All-In 4d; MFM 2d; DOAC 3d; KP 7d. Next windows: All-In 12/31, KP 12/31, Founders 12/29-01/01, DOAC 12/31-01/01, MFM 12/30, Acquired ~01/10."
 }
