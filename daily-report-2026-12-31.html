@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思維播客日報 · 2026-12-31</title>
+<style>
+  :root{
+    --paper:#fdfaf6; --ink:#2b2620; --muted:#7a6f63; --line:#e8ddcf;
+    --accent:#b5651d; --accent-soft:#f6e9d8; --card:#fffdf9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Noto Serif SC","Songti SC","Times New Roman",serif;
+    line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:880px;margin:0 auto;padding:54px 26px 80px;}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:34px;}
+  .kicker{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  h1{font-size:37px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:-.01em;}
+  .meta{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;
+    color:var(--muted);letter-spacing:.02em;}
+  .summary{background:linear-gradient(180deg,#fbf3e7 0%,#fdfaf6 100%);
+    border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:26px 0 30px;
+    display:flex;gap:30px;flex-wrap:wrap;}
+  .summary .stat{min-width:104px;}
+  .summary .num{font-size:30px;font-weight:700;color:var(--accent);line-height:1.1;font-family:Georgia,serif;}
+  .summary .lbl{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    letter-spacing:.08em;color:var(--muted);margin-top:4px;text-transform:uppercase;}
+  .intro{font-size:16px;color:var(--muted);margin:0 0 22px;
+    border-left:3px solid var(--accent-soft);padding:2px 0 2px 16px;}
+  .intro a{color:var(--accent);}
+  section.pod{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:34px 34px 28px;margin-bottom:34px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.25);}
+  .pod-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px;}
+  .pod-name{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .pod-host{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);}
+  .badge{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;
+    white-space:nowrap;border:1px solid var(--accent-soft);color:var(--accent);background:var(--accent-soft);}
+  .badge.quiet{color:var(--muted);background:#f4efe7;border-color:#ece4d8;}
+  .ep-title{font-size:26px;line-height:1.4;margin:0 0 6px;font-weight:700;}
+  .ep-sub{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);margin-bottom:20px;}
+  .ep-sub a{color:var(--accent);text-decoration:none;}
+  .one-line{background:#fbf6ee;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:14px 18px;margin:0 0 20px;font-size:16.5px;line-height:1.75;}
+  .quiet-note{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13px;
+    color:var(--muted);background:#f7f2ea;border:1px solid var(--line);border-radius:10px;
+    padding:12px 15px;margin:0 0 20px;line-height:1.65;}
+  .status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;
+    margin:0 0 4px;}
+  .status-grid > div{background:#faf5ec;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .status-grid .k{display:block;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .status-grid .v{display:block;font-size:14.5px;line-height:1.6;}
+  .status-grid .v a{color:var(--accent);}
+  h3{font-size:13px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:30px 0 12px;}
+  p{margin:0 0 15px;}
+  blockquote{margin:18px 0 22px;padding:14px 20px;background:#fbf6ee;
+    border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    font-size:17.5px;font-style:italic;line-height:1.7;}
+  blockquote cite{display:block;margin-top:8px;font-size:12.5px;font-style:normal;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--muted);}
+  table.tl{width:100%;border-collapse:collapse;margin:10px 0 18px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;}
+  table.tl th{text-align:left;font-weight:600;color:var(--muted);font-size:11px;
+    letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--line);}
+  table.tl td{padding:8px 10px;border-bottom:1px dashed var(--line);vertical-align:top;}
+  table.tl tr:last-child td{border-bottom:none;}
+  table.tl td.n{color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .theme{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:28px 30px 18px;margin-bottom:22px;
+    box-shadow:0 1px 0 rgba(120,90,50,.03), 0 18px 40px -32px rgba(90,60,20,.22);}
+  .theme .num{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--accent);}
+  .theme h2{font-size:24px;margin:6px 0 14px;line-height:1.4;}
+  .theme ul{margin:0 0 10px;padding-left:20px;}
+  .theme li{margin-bottom:9px;}
+  ul.depth{padding-left:22px;margin:0 0 16px;}
+  ul.depth li{margin-bottom:10px;}
+  ul.depth li strong{color:var(--accent);}
+  .flag{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    letter-spacing:.06em;border-radius:4px;padding:1px 6px;background:#f4efe7;color:var(--muted);}
+  .footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+    <div class="kicker">Mindset Podcast Daily Scan · 六個節目 · 為 James 而設</div>
+    <h1>年度結算：兩場頒獎禮、一場「隱藏世界」，2026 最後一掃</h1>
+    <div class="meta">2026-12-31（星期四）· 報告產生 2026-12-31 09:53 UTC / 2026-12-31 17:53 HKT · 6 個 feed 全部 HTTP 200 · 3 集新內容 · 170 條 entries 逐條對 GUID</div>
+</header>
+
+<div class="summary">
+  <div class="stat"><div class="num">6/6</div><div class="lbl">Feed 成功</div></div>
+  <div class="stat"><div class="num">3</div><div class="lbl">今日新集</div></div>
+  <div class="stat"><div class="num">170</div><div class="lbl">本輪核對 entries</div></div>
+  <div class="stat"><div class="num">3,076</div><div class="lbl">累計追蹤集數</div></div>
+</div>
+
+<p class="intro">最後一日，三個節目同時用「年度回顧」收尾——而且三個都唔係普通回顧：<strong>All-In 第七屆 Bestie Awards</strong>（80 分鐘，逐個獎判一年）、<strong>MFM 第六年 Milly Awards</strong>（86 分鐘，兩個人審自己嘅最差投資同最大 L）、<strong>DOAC 用一條 80 分鐘「Hidden Worlds」精選剪輯</strong>關年。三集同日到齊，係今年最值得聽嘅一日：唔係因為有新資訊，而係因為三種格式一次過展示咗一年沉澱出嚟嘅<strong>判斷</strong>。今日報告會把三集逐個拆到底，最後再抽三條共同線出嚟。</p>
+
+<h3>今日掃描明細</h3>
+<table class="tl">
+  <tr><th>節目</th><th>抓取</th><th>最後一集</th><th>發佈</th><th>狀態</th></tr>
+  <tr><td>Acquired</td><td>30</td><td>LEGO</td><td class="n">12/06</td><td>HTTP 200 · 無更新（月更）</td></tr>
+  <tr><td>Founders</td><td>30</td><td>The Life of Jesus</td><td class="n">12/24</td><td>HTTP 200 · 無更新</td></tr>
+  <tr><td>All-In</td><td>30</td><td>2026 Bestie Awards + Cuba</td><td class="n">12/30</td><td>HTTP 200 · <strong>1 集新</strong></td></tr>
+  <tr><td>My First Million</td><td>30</td><td>#897 The 2026 Milly Awards</td><td class="n">12/30</td><td>HTTP 200 · <strong>1 集新</strong></td></tr>
+  <tr><td>Knowledge Project</td><td>20</td><td>Year In Review</td><td class="n">12/17</td><td>HTTP 200 · 無更新（年度精選）</td></tr>
+  <tr><td>Diary of a CEO</td><td>30</td><td>Hidden Worlds（年終特輯）</td><td class="n">12/31</td><td>HTTP 200 · <strong>1 集新</strong></td></tr>
+</table>
+
+<p class="quiet-note"><strong>前置過濾備註：</strong>用 Jev triage 跑咗三集摘要，分數係 All-In 0.09 / MFM 0.63 / DOAC 0.45。分數同內容重量明顯倒轉（All-In 分最低，係因為摘要含「Cuba strike」等新聞觸發詞）。呢個係分類器嘅已知偏差，唔係判斷；依照 fail-open 原則，三集全保留，但下邊把 DOAC 嘅內容一律標成「主張」而唔係「數據」。</p>
+
+<!-- ═══════════════ ALL-IN ═══════════════ -->
+<section class="pod">
+  <div class="pod-head">
+    <div>
+      <div class="pod-name">All-In with Chamath, Jason, Sacks &amp; Friedberg</div>
+      <div class="pod-host">Chamath Palihapitiya · Jason Calacanis · David Sacks · David Friedberg</div>
+    </div>
+    <div class="badge">新集 · 頒獎</div>
+  </div>
+
+  <h2 class="ep-title">All-In's 2026 Bestie Awards and Reactions to the US bombing Cuba</h2>
+  <div class="ep-sub">2026-12-30 20:05 UTC · 約 80 分 · 第七屆 Bestie Awards · <a href="https://allinchamathjason.libsyn.com/all-ins-2026-bestie-awards-and-reactions-to-the-us-bombing-cuba">節目頁</a></div>
+
+  <div class="one-line"><strong>一句話：</strong>四個人用十五個獎項，把 2026 年壓縮成一個結論——錢全部流去「賣鏟」嘅上游（記憶體、算力、企業付費意願），而最脆弱嘅地方係一堆人以為「好穩陣」嘅私人信貸。</div>
+
+  <h3>開場：先講新聞，再頒獎</h3>
+  <p>節目開場先用 8 分鐘處理美國空襲古巴：據 CBS News，美軍用 F-35 打擊哈瓦那船廠四個倉庫，至今無死亡、一人受傷；特朗普稱該址生產攻擊無人機、距邁阿密僅 250 英里、屬「phase one」，並點名門羅主義（Chamath 笑稱係「Donro doctrine」）。古巴否認並斷交。四人一致表示資訊不足、不評論——Jason 補一句數據：奧巴馬任內打過七個國家，特朗普至今八個。</p>
+
+  <h3>主題</h3>
+  <ul class="depth">
+    <li><strong>第七屆 Bestie Awards</strong>：商業（最佳/最差/最意外）、政治（最佳/最差/最意外）、最大突破、最佳 CEO（非 Elon Musk）、最佳新科技、最短命、最佳翻身、最佳 meme、最愛媒體。</li>
+    <li><strong>全年的贏家係 Anthropic。</strong>三個人各自提名 Dario Amodei，只有 Chamath 提名記憶體三巨頭（SK Hynix、Samsung、Micron）。</li>
+    <li><strong>全年的裂縫係私人信貸（private credit）。</strong> Chamath 直接點名「SaaS 收入有極高耐久性」呢個假設，係被 AI 動搖嘅第一個信貸假設。</li>
+    <li><strong>科學誠信變咗 AI 話題。</strong>一整段講 AI 揭露同行評審論文造假，並拉到口服避孕藥、他汀類藥物嘅基礎研究。</li>
+  </ul>
+
+  <h3>核心論點（逐點）</h3>
+  <ul class="depth">
+    <li><strong>「用戶」輸給「預算」。</strong>Chamath 嘅年度最大驚喜：Anthropic 超越 OpenAI，而呢件事直到 2026 年才發生。原本共識係 OpenAI 有消費端分發優勢、無法被超越；結果 Anthropic 證明了企業願意為「令開發者更有生產力」付錢。<em>OpenAI 買了用戶，Anthropic 買了預算，兩條曲線交叉了。</em></li>
+    <li><strong>Dario 嘅雙面性。</strong>Sacks 一邊罵他做「監管捕獲 + 恐懼營銷（FUD）+ 收買華盛頓」，一邊承認執行力無得抹：史上最大 IPO、正在形成「前沿智能壟斷」。他預測政府最終要出手——但「那是 2027 年的故事」。</li>
+    <li><strong>賣鏟嘅贏得比鑄劍嘅多。</strong>Chamath 提名記憶體寡頭：SK Hynix、Samsung、Micron 嘅股東回報「離譜」，總市值創造「超過 Anthropic」。Micron CEO Sanjay Mehrotra 被 Chamath 提名最佳 CEO。</li>
+    <li><strong>最差位置：借錢俾 SaaS 公司嘅人。</strong>私募股權用「每席位經常性收入」加槓桿，AI 質疑咗呢個耐久性。Morgan Stanley 抽樣：截至 Q2，14% 軟件貸款已被減值 ≥20%。總體係「數以千億美元計」嘅市場。</li>
+    <li><strong>比特幣：今年嘅最大輸家（Jason），但條件性反駁（Chamath）。</strong>Jason：投機者嘅注意力被 AI 搶走，「唔會再見 ATH」。Chamath：如果 SHA-256 證明 AI 破唔到，可以返嚟；但真正死嘅係「比特幣財務公司」呢種金融工程。</li>
+    <li><strong>Nvidia 嘅「reverse Scaramucci」</strong>——Jensen 被罷免 11 日後回歸，係 Sacks 同 Friedberg 年度最大商業驚喜（兩人撞答案）。</li>
+    <li><strong>政治：MAGA 大敗 + 地方規劃委員會崛起。</strong>Jason 話「唔係 spritz，係 tsunami」。Chamath 嘅最佳政治贏家係「縣規劃委員」：56 張地方數據中心公投，53 張加設限制——「一邊係兆元公司、2–3% GDP；另一邊係五個委員」。53/56 呢個數字，係 2027 年 AI 基建嘅真正瓶頸。</li>
+    <li><strong>Prop 40 嘅雙重失敗。</strong>Sacks：加州億萬富翁稅公投唔止輸，仲令約 $5,400 億資產、接近 30% 嘅億萬富翁稅基離開加州。</li>
+    <li><strong>AI 開始「審判」科學。</strong>Friedberg：多位研究者嘅論文造假曝光，Nature、Harvard 一度下架；連引用鏈都係「謊言疊謊言」。Chamath：重點唔係開除幾個人，而係幾十年嘅醫療判斷（避孕藥、statin）可能建立在假研究上。兩人一致：2007 年後最需要嘅係「用 AI 對抗人類 slop」。</li>
+    <li><strong>最大突破嘅分歧：</strong>Friedberg 揀複雜度理論一整批結果（VP≠VNP、矩陣乘法 2.25、Riemann 猜想），Chamath 反枱：「今年最重要嘅突破係個人化 mRNA 癌症疫苗」——Merck × Moderna 第三期讀出。Jason 揀 bots（由 OpenClaw 一月開場到 Anthropic 大規模 agent swarm）。</li>
+    <li><strong>最佳新科技：</strong>Friedberg 揀 RSI（遞歸自我改進）——「所有主要 lab 喺最近幾個月發生」；Chamath 加 formal verification（Lean），指軟件將由「跑測試」變成「數學證明」，每行舊代碼都有「replace 鐘」；oral GLP-1 係消費者科技突破。</li>
+    <li><strong>最短命：</strong>Sacks 揀「AI 就業末日論」（失業率長期 4.1%，9/4 Economist 文章終結咗呢個敘事）；Chamath 揀「AI 意識恐慌」；Jason 揀 OpenClaw（收購後失去精神領袖）。</li>
+  </ul>
+
+  <h3>關鍵數據</h3>
+  <table class="tl">
+    <tr><th>數字</th><th>係咩</th><th>出處 / 標示</th></tr>
+    <tr><td class="n">$80B</td><td>Anthropic 年化收入 run rate（截至 10/31）</td><td>Chamath 引述</td></tr>
+    <tr><td class="n">$200B</td><td>Anthropic 現金</td><td>Chamath 引述</td></tr>
+    <tr><td class="n">$63.6B</td><td>Micron 上一季收入（前一年同期 $13.6B）</td><td>Chamath「我未見過」</td></tr>
+    <tr><td class="n">87%</td><td>Micron 該季毛利率</td><td>Chamath（未經第二來源）</td></tr>
+    <tr><td class="n">14%</td><td>私人軟件貸款被減值 ≥20%（Q2 抽樣）</td><td>Morgan Stanley 報告，Chamath 引述</td></tr>
+    <tr><td class="n">$540B</td><td>Prop 40 後離開加州嘅財富</td><td>Sacks 引述</td></tr>
+    <tr><td class="n">53 / 56</td><td>地方數據中心公投中「加限制」嘅比例</td><td>Chamath</td></tr>
+    <tr><td class="n">4.1%</td><td>美國失業率（長期穩定）</td><td>Sacks</td></tr>
+    <tr><td class="n">10M</td><td>中國 2026 年汽車出口量</td><td>Chamath（「明年 12M、後年 15M」）</td></tr>
+    <tr><td class="n">11 個月</td><td>前沿模型發佈到有等價開源權重模型嘅中位時間</td><td>Friedberg 引述報告</td></tr>
+  </table>
+
+  <h3>原文引用</h3>
+  <blockquote>「大驚喜係 Anthropic 超越 OpenAI。呢件事直到 2026 年才發生。……OpenAI 買咗用戶，Anthropic 買咗預算，兩條曲線交叉了。今年發生，瘋狂。」
+    <cite>— Chamath Palihapitiya（Best Surprise: Business）</cite></blockquote>
+
+  <blockquote>「Dario 嘅監管捕獲策略執行得完美無瑕。佢跑 psyops 去嚇所有人，喺順從、而且好多時係收咗錢嘅媒體播 FUD，基本上買通咗華盛頓所有政客。……但你亦唔可以抹走佢哋嘅執行力：一場史上最大 IPO。」
+    <cite>— David Sacks（Biggest Winner: Business）</cite></blockquote>
+
+  <blockquote>「我揀比特幣做今年最大輸家。我覺得佢永遠唔會再見歷史新高。」
+    <cite>— Jason Calacanis</cite></blockquote>
+
+  <blockquote>「今年最重要嘅科學突破係個人化癌症疫苗。……如果 AI 圈子當初聚焦喺呢度，我哋會好得多。」
+    <cite>— Chamath Palihapitiya（Biggest Breakthrough）</cite></blockquote>
+
+  <blockquote>「RSI 突破喺所有主要實驗室、喺最近幾個月發生。我認為佢改變人類嘅軌跡。你唔會可以將佢放入盒入面。」
+    <cite>— David Friedberg（Best New Tech）</cite></blockquote>
+
+  <h3>行業 insight</h3>
+  <ul class="depth">
+    <li><strong>呢集本質係資本市場年結。</strong>三個獎（Best CEO / Best New Tech / Best Turnaround）最後都指向同一條價值鏈：上游記憶體 + 訓練算力 + 企業軟件付費意願。錢沿住「賣鏟」方向流，鑄劍嘅只能靠 IPO 敘事。</li>
+    <li><strong>2027 第一個要盯嘅信用風險。</strong>SaaS「經常性收入」嘅耐久性假設一旦被打破，私人信貸嘅估值模型要重寫。呢個係一個「頭寸已經好大、但重新定價未開始」嘅市場。</li>
+    <li><strong>AI 基建嘅瓶頸由晶片搬到土地。</strong>53/56 地方公投限制數據中心，意味真正嘅門檻係規劃許可、電力、社區政治——而呢啲唔係用錢可以一夜解決。</li>
+    <li><strong>「誰說真話」變成核心政治問題。</strong>AI 揭露論文造假，被四人一致接上「反建制敘事」。呢條線會一路燒到 2027 年嘅國會聽證。</li>
+    <li><strong>Build/Replace 鐘響。</strong>Formal verification 令「舊軟件全部可被證明、可被取代」，呢個係一個比 chatbot 大十倍嘅市場敘事——值得記住 2027 年會唔會有對應嘅 M&amp;A 潮。</li>
+  </ul>
+
+  <h3>值得記住</h3>
+  <p>Sacks 嘅「P-Orwell」係全集最有建設性嘅框架：與其吵 P-Doom（AI 滅絕概率），不如量化「政府借 AI 實施威權控制」嘅概率。佢原話係「the ultimate alignment problem」：政府有咗呢種技術之後，點樣保持政府對人民負責。呢個概念，係 2027 年最值得跟嘅 meme。</p>
+</section>
+
+<!-- ═══════════════ MY FIRST MILLION ═══════════════ -->
+<section class="pod">
+  <div class="pod-head">
+    <div>
+      <div class="pod-name">My First Million</div>
+      <div class="pod-host">Sam Parr · Shaan Puri</div>
+    </div>
+    <div class="badge">新集 · #897</div>
+  </div>
+
+  <h2 class="ep-title">The 2026 Milly Awards: Best and worst of the year</h2>
+  <div class="ep-sub">2026-12-30 12:20 UTC · 約 86 分 · 第六年 Milly Awards · Episode 897 · <a href="https://www.mfmpod.com/episodes/">節目頁</a></div>
+
+  <div class="one-line"><strong>一句話：</strong>兩個人喺鏡頭前做年度審計——最佳投資都係「唔使點理」（指數、教練），最差投資都係「手多」（單一股票、crypto），而兩個最大嘅 L 都係同一個病：破壞自己嘅固定節奏。</div>
+
+  <h3>主題</h3>
+  <ul class="depth">
+    <li><strong>Best Investment</strong>：Sam 嘅 VTI、Hampton；Shaan 嘅教練系統（每月 $13,000）。</li>
+    <li><strong>Worst Investment</strong>：Sam 嘅 HubSpot 股票；Shaan 嘅 crypto。</li>
+    <li><strong>Biggest Personal L</strong>：Sam 嘅「冇紀律」；Shaan 嘅「成功上癮」復發。</li>
+    <li><strong>Billy of the Year / Favorite Guest / Frame-breaking Person</strong>：Lloyd Blankfein；IShowSpeed + xQc；Al Doan。</li>
+    <li><strong>Coolest Moment</strong>：四代同堂一張相；倫敦（家中）第一次上台彈琴唱歌。</li>
+    <li><strong>Meme of the Year &amp; Books of the Year</strong>：蠕蟲嘅建議；十本書。</li>
+  </ul>
+
+  <h3>核心論點（逐點）</h3>
+  <ul class="depth">
+    <li><strong>最佳投資：一張表格可以打敗 93% 專業人士。</strong>Sam 把 2021 年 2 月嘅第一筆「生涯第一次大錢」放進 VTI：五年 +96%，年化 12%，<em>「我冇做任何工作，我撳了一個掣，然後 submit。」</em>對照：93% 大型股基金經理 20 年跑輸標普；主動交易者自評表現同實際表現有巨大落差。</li>
+    <li><strong>「Cowboy account」。</strong>Sam 版建議：90% 被動，10% 放落一個「牛仔戶口」隨便玩。呢個係分配注意力，而唔係分配本金。</li>
+    <li><strong>最佳投資之二：教練（教學槓桿）。</strong>Shaan 每月 $13,000、一年 $150k：executive coach（Ryan Begelman，曾賣 BizNow、搞 Summit Series）、唱歌老師、營養師、peptide 顧問、私人教練。核心概念係「10x coach」——同一個價錢，有啲係 Mr. Miyagi，有啲只係「盡力嘅人」。</li>
+    <li><strong>教練唔係買答案。</strong>Shaan：「你唔想要佢有答案，你想要佢有問題同觀察。」又：「你每一次去問佢『係咪值得』，就等於掘開啲泥睇種子發芽未。」</li>
+    <li><strong>最差投資：最熟悉嘅股票。</strong>Sam 賣公司換 HubSpot 股票：成本約 $350、高位 $881、大部分 ~$750 走、年內低位 $156，「我仲有啲貨」。Brian Halligan 回任 CEO（「refounding」）。教訓：集中持倉唔係資訊優勢，係風險。</li>
+    <li><strong>Crypto 嘅「能量」走咗。</strong>Shaan：比特幣 10 萬 → 5 萬；「所有 smartest people 都去咗 AI」。比喻最好聽的一句：<em>「好似身處一個派對，但所有 cool kids 都走咗；你坐喺度諗，我係咪只為咗啲迷你熱狗而留低。」</em>但他反過來給自己一個基本面理由：crypto 係「基於數學、唔基於政府」嘅貨幣系統，而政府已經證明自己唔會財政負責。</li>
+    <li><strong>Sam 嘅最大 L：親手拆掉節奏。</strong>IG 做到 13.5 萬 followers、400 條帖、一條「爸爸用傳真機賣 $1,000 萬洋蔥」6M views 嘅片；固定時段做嘅時候每月 +1–2 萬，改成「想做就做」之後增長停。「大 L 係缺乏一致性，同缺乏意圖。」</li>
+    <li><strong>Shaan 嘅最大 L：成功上癮復發。</strong>去多倫多探 Nick Mowbray（玩具公司，估值約 $500 億、5 億年收入、bootstrap 起家），被拉入一個新產品合資——「我一日之內把一條炸藥帶入我間屋」。三日後自己叫停：「重要嘅問題係你想玩邊個遊戲；你揀咗個遊戲，你嘅人生就圍住佢變形。」</li>
+    <li><strong>Billy of the Year 兩種錢：舊錢與新錢。</strong>Lloyd Blankfein：合夥人之後「你嘅訃聞會有好幾段；我希望你喺 Goldman 嘅時間只佔一句」。IShowSpeed：64M 訂閱、世界盃演出、學普通話、認真備戰 100 米；xQc：用嘴（唔用鍵盤）prompt，著 mocap suit 教 AI 做動作，「mega swarm」。</li>
+    <li><strong>Frame-breaking：Al Doan。</strong>Missouri Star Quilt 創辦人、把一個小鎮建成「絎縫嘅迪士尼」、收寄養兒童（孩子帶著垃圾袋嚟，先帶佢哋買一個「真正嘅袋」）、$30k 眾籌重建社區公園。Sam：「我唔知有邊個真係做，我之前只係知應該做。」</li>
+    <li><strong>Coolest moment：兩次「跨代投資」。</strong>Sam 四代同堂合照（90 歲海地祖母 + 四個世代）；Shaan 上台彈琴唱歌——100 小時練習、由零開始，每週一三五下午 3–4 點死死守住，證明「你唔係冇時間，你只係冇把 3–4 點留低」。</li>
+    <li><strong>Meme：蠕蟲嘅投資建議。</strong>「如果你見到獅子，行近佢，絕對安全。但雞同鴨，快跑，佢哋會食咗你。— 蠕蟲講。人都係用自己嘅現實嚟給建議。」</li>
+  </ul>
+
+  <h3>關鍵數據</h3>
+  <table class="tl">
+    <tr><th>數字</th><th>係咩</th></tr>
+    <tr><td class="n">+96%</td><td>VTI：2021 年 2 月至今（五年，年化約 12%）</td></tr>
+    <tr><td class="n">93%</td><td>大型股基金經理 20 年跑輸標普嘅比例</td></tr>
+    <tr><td class="n">$13,000</td><td>Shaan 每月教練開支（一年約 $150k）</td></tr>
+    <tr><td class="n">$350 → $156</td><td>HubSpot 股票：成本 → 2026 年低點（高位 $881）</td></tr>
+    <tr><td class="n">135,000</td><td>Sam 今年 IG 粉絲（400 帖）</td></tr>
+    <tr><td class="n">6M</td><td>「爸爸用傳真機賣洋蔥」單條片觀看數</td></tr>
+    <tr><td class="n">100 小時</td><td>Shaan 由零到上台演奏嘅練習量</td></tr>
+    <tr><td class="n">18 分鐘</td><td>Jesse Itzler 定律：每日 18 分鐘，一年入某領域 top 5%</td></tr>
+  </table>
+
+  <h3>原文引用</h3>
+  <blockquote>「我冇做任何工作。我撳了一個掣，然後 submit。……93% 專業大型股基金經理，20 年平均跑輸標普 500。」
+    <cite>— Sam Parr（Best Investment）</cite></blockquote>
+
+  <blockquote>「好似身處一個派對，但所有 cool kids 都走咗。你坐喺度，諗自己係咪只係為咗啲迷你熱狗而留低。」
+    <cite>— Shaan Puri（Worst Investment: crypto）</cite></blockquote>
+
+  <blockquote>「你唔想要教練有答案。你想要佢有問題同觀察，遠多過答案。」
+    <cite>— Shaan Puri（on coaching）</cite></blockquote>
+
+  <blockquote>「最重要嘅問題係：你想玩邊個遊戲？你揀咗個遊戲，你嘅人生就會圍住佢變形。」
+    <cite>— Shaan Puri（Biggest Personal L）</cite></blockquote>
+
+  <blockquote>「如果你見到獅子，行近佢，絕對安全。但雞同鴨，快跑，佢哋會食咗你。— 蠕蟲講。人都係用自己嘅現實嚟給建議。」
+    <cite>— Meme of the Year（@Alberto，1.2M views）</cite></blockquote>
+
+  <h3>行業 insight</h3>
+  <ul class="depth">
+    <li><strong>兩個獎項其實係同一個決策模型。</strong>最佳投資都係「低干預、長時間」（指數、教練、寫作系統）；最差投資都係「高干預、短時間」（單一股、crypto trading）。對 James 最實用嘅版本：把「牛仔戶口」制度化，90/10。</li>
+    <li><strong>「一致性」被兩個人用兩年證實。</strong>Sam 嘅 IG、Shaan 嘅音樂，兩個人都在「固定時段」之下爆發，在破壞時段之後熄火。呢個同 All-In 講嘅「10x」唔同——呢個係「1x 但持續」。</li>
+    <li><strong>「為什麼要做」比「做什麼」重要。</strong>Shaan 拒絕 Nick Mowbray 份合資，係犧牲咗一個巨大 upside 去保住「已設計好嘅自由」。呢個係 2020 年代後期新富階層最典型嘅取捨。</li>
+    <li><strong>創作者經濟嘅下一波係「AI 原住民」。</strong>xQc 呢段（嘴控、mocap、swarm）係全集最有前瞻性嘅 5 分鐘：game 玩家變成最有 AI 生產力嘅一群，因為佢哋天然會「搵 glitch、推極限」。</li>
+    <li><strong>「Billy」的定義變闊。</strong>以前係億萬富翁，今年係 Blankfein（舊錢）+ 兩個唔夠 30 歲、靠直播同 AI 嘅人（新錢）。乜嘢叫「有錢」嘅社會定義，正在換軌。</li>
+  </ul>
+
+  <h3>值得記住</h3>
+  <p>Sam 嘅最大 L 同 Shaan 嘅最大 L 係同一個病，只係表現唔同：Sam 拆咗自己嘅時間表，Shaan 拆咗自己嘅「唔做」規則。兩人都用一句話收尾：一致性同節奏，係唯一能複製成功嘅東西。</p>
+</section>
+
+<!-- ═══════════════ DOAC ═══════════════ -->
+<section class="pod">
+  <div class="pod-head">
+    <div>
+      <div class="pod-name">The Diary of a CEO with Steven Bartlett</div>
+      <div class="pod-host">Steven Bartlett</div>
+    </div>
+    <div class="badge">新集 · 年終特輯</div>
+  </div>
+
+  <h2 class="ep-title">Spies, Lost Civilizations, UFOs and Black Holes — Hidden Worlds</h2>
+  <div class="ep-sub">2026-12-31 06:00 UTC · 約 80 分 · 六位嘉賓年終精選剪輯 · <a href="https://thediaryofaceo.com/">節目頁</a></div>
+
+  <div class="one-line"><strong>一句話：</strong>一條剪輯、五個「主張」：金字塔編碼地球、裹屍布、情報監控、蜜罐心理、宇宙與黑洞。呢集唔係用嚟判斷，係用嚟打開想像——而正因為如此，要清楚知道邊句係證據、邊句係主張。</div>
+
+  <h3>結構：六個人、五個隱藏世界</h3>
+  <p>節目係 2026 年全年 DoAC 相關訪談嘅年終剪輯，串成一條「Hidden Worlds」敘事線：<strong>歷史</strong>（Graham Hancock 失落文明）→ <strong>物證</strong>（Jeremiah Johnston 裹屍布）→ <strong>情報</strong>（John Kiriakou 前 CIA）→ <strong>操控</strong>（Aliia Roza 前俄羅斯情報人員）→ <strong>宇宙</strong>（Michio Kaku、Neil deGrasse Tyson）。</p>
+
+  <h3>五條主線（全部標明：呢啲係嘉賓主張）</h3>
+  <ul class="depth">
+    <li><strong>金字塔密碼 <span class="flag">主張</span></strong>：Hancock 指大金字塔以 1:43,200 嘅比例編碼地球尺寸，暗示失去嘅天文知識同沙下密室；並提出「埃及金字塔由 Giza 之後反而變差」嘅反問。</li>
+    <li><strong>裹屍布 <span class="flag">主張</span></strong>：Johnston 用血跡型態、耶路撒冷花粉、顯微層面上「不可重製」嘅影像，挑戰「中世紀偽造」嘅定論；另提三個實驗室嘅碳測年結論。</li>
+    <li><strong>監控現實 <span class="flag">主張</span></strong>：Kiriakou 稱冇嘢真正私密——情報機構可以遠端接管智能手機同車輛；又講「卧底間諜就住喺你隔籬」，同小朋友係點被培養成 sleeper agent。</li>
+    <li><strong>影響心理學 <span class="flag">主張</span></strong>：Roza 拆解「蜜罐」操作：研究目標、讚美其成就、再要求一個小忙——即刻並發出信任同情感投入。佢喺現場即席示範。</li>
+    <li><strong>宇宙學 <span class="flag">主張</span></strong>：Kaku 同 Tyson 講宇宙尺度令智慧生命「很可能存在」，但物理證據一直缺席；黑洞可能係通往其他宇宙嘅「一扇門」。另有奧巴馬那句外星人評論嘅拆解。</li>
+  </ul>
+
+  <h3>章節時間表（節目官方 chapters）</h3>
+  <table class="tl">
+    <tr><th>時間</th><th>內容</th></tr>
+    <tr><td class="n">00:00</td><td>Hidden Worlds 年終特輯開場</td></tr>
+    <tr><td class="n">01:18</td><td>大金字塔：六百萬噸之謎</td></tr>
+    <tr><td class="n">04:45</td><td>金字塔真係編碼咗地球大小？</td></tr>
+    <tr><td class="n">08:16</td><td>建造者係咪早咗兩千年懂天文？</td></tr>
+    <tr><td class="n">15:35</td><td>點解 Giza 之後嘅金字塔反而更差</td></tr>
+    <tr><td class="n">23:17</td><td>都靈裹屍布是否復活證據</td></tr>
+    <tr><td class="n">36:14</td><td>三個實驗室真係證明咗中世紀偽造？</td></tr>
+    <tr><td class="n">38:27</td><td>前 CIA 官員警告：你的裝置唔安全</td></tr>
+    <tr><td class="n">42:26</td><td>小朋友係點被養成 sleeper agent</td></tr>
+    <tr><td class="n">52:36</td><td>前蜜罐特工即場示範技巧</td></tr>
+    <tr><td class="n">55:36</td><td>一個小忙如何換到信任</td></tr>
+    <tr><td class="n">01:00:35</td><td>宇宙中我哋係咪孤單</td></tr>
+    <tr><td class="n">01:05:02</td><td>黑洞可以係通往其他宇宙嘅門？</td></tr>
+    <tr><td class="n">01:11:57</td><td>奧巴馬講外星人嘅真正意思</td></tr>
+    <tr><td class="n">01:20:02</td><td>可觀測宇宙嘅邊界之外係咩</td></tr>
+  </table>
+
+  <h3>原文引用（官方節目說明）</h3>
+  <blockquote>「如果你每日見到的世界，其實只是一層薄薄的表面，掩蓋住古老知識、秘密情報網絡同宇宙謎團，你會點？」
+    <cite>— 官方 episode description（開場句）</cite></blockquote>
+
+  <blockquote>「Hidden Worlds 集結前 CIA 官員 John Kiriakou、前俄羅斯情報人員 Aliia Roza、調查作家 Graham Hancock、歷史學者 Jeremiah Johnston、理論物理學家 Michio Kaku、天體物理學家 Neil deGrasse Tyson。」
+    <cite>— 官方 episode description</cite></blockquote>
+
+  <h3>行業 insight</h3>
+  <ul class="depth">
+    <li><strong>「剪輯集」係 podcast 嘅年結儀式。</strong>成本最低、製作最快，但聽眾得到嘅係「一年嘅情緒」而非「一年嘅證據」。呢集適合做背景音，唔適合做決策輸入。</li>
+    <li><strong>DoAC 嘅選題策略好清楚：把「不可證」嘅題材做成「高可聽性」。</strong>五個題目全部係「無法在 80 分鐘內證偽」嘅類型——呢個係收視率最大化，但唔係知識最大化。</li>
+    <li><strong>但有一段聽得過：</strong>Kiriakou 嘅監控部分同 Roza 嘅「小忙」心理學，係可以立刻用嘅（資安習慣、對陌生推銷嘅免疫力）。呢兩段係全集唯一「有操作價值」嘅部分。</li>
+    <li><strong>對比：</strong>All-In 同 MFM 嘅年結都係「判斷」，DoAC 嘅年結係「感覺」。如果你想 2026 埋單，聽前兩集；如果你想 2026 放鬆，聽呢集。</li>
+  </ul>
+
+  <h3>值得記住</h3>
+  <p>Roza 嘅三步：<strong>研究你 → 讚你 → 求你幫一個小忙</strong>。呢個唔止係間諜技巧，係所有 sales / 募資 / 社交工程嘅底層：人唔會因為「喜歡你」而幫你，而係因為「已經幫過你」而更喜歡你（承諾一致）。呢點同 MFM 講嘅教練、Sam 講嘅「人群槓桿」其實同源：信任係累積嘅行為，唔係一次性說服。</p>
+</section>
+
+<!-- ═══════════════ QUIET ═══════════════ -->
+<h3>三台靜默（今日無新集）</h3>
+
+<section class="pod">
+  <div class="pod-head">
+    <div>
+      <div class="pod-name">Acquired</div>
+      <div class="pod-host">Ben Gilbert &amp; David Rosenthal</div>
+    </div>
+    <div class="badge quiet">最近無更新</div>
+  </div>
+  <div class="quiet-note">月更節奏。最後一集 <strong>LEGO</strong>（2026-12-06，約 25 日前）。下一集預計 2027 年 1 月初。</div>
+</section>
+
+<section class="pod">
+  <div class="pod-head">
+    <div>
+      <div class="pod-name">Founders</div>
+      <div class="pod-host">David Senra</div>
+    </div>
+    <div class="badge quiet">最近無更新</div>
+  </div>
+  <div class="quiet-note">每週四更。最後一集 <strong>The Life of Jesus</strong>（2026-12-24，聖誕特輯）。上一集為 #442 Mike Tyson、#441 The Mind of Warren Buffett。下一集預計 2027-01-01 或 01-08。</div>
+</section>
+
+<section class="pod">
+  <div class="pod-head">
+    <div>
+      <div class="pod-name">The Knowledge Project</div>
+      <div class="pod-host">Shane Parrish</div>
+    </div>
+    <div class="badge quiet">最近無更新</div>
+  </div>
+  <div class="quiet-note">雙週更。最後一集 <strong>Year In Review: The Knowledge Project</strong>（2026-12-17，年度精選）。上一集 Ron Johnson: Building the Apple Store with Steve Jobs（12-03）。</div>
+</section>
+
+<!-- ═══════════════ 綜合 ═══════════════ -->
+<div class="theme">
+  <div class="num">Cross-reading</div>
+  <h2>三場年結，三種記憶方式</h2>
+  <p>今日三集，剛好係三種完全唔同嘅「年度處理器」，值得分開嚟睇：</p>
+  <ul>
+    <li><strong>All-In = 判決（verdict）。</strong>用獎項做分類，把一年切成贏家/輸家/意外。輸出係投資與政策嘅前瞻。<em>「2026 年錢去了哪裡」</em>。</li>
+    <li><strong>MFM = 自審（audit）。</strong>唔係判市場，係判自己：最好的投資、最差的投資、最大的 L。輸出係生活設計。<em>「2026 年我做錯了什麼」</em>。</li>
+    <li><strong>DoAC = 剪輯（compilation）。</strong>唔判、唔審，只重播最刺激嘅片段。輸出係一種世界觀：表面之下有另一層。<em>「2026 年我們談過什麼」</em>。</li>
+  </ul>
+  <p>三者有一個共同傾向：<strong>都承認「知道」嘅成本下降咗，而「判斷」嘅成本上升咗。</strong>All-In 用 AI 審論文、用 formal verification 審軟件；MFM 用教練審自己、用索引審市場；DoAC 則示範咗另一條路——當你可以訪問任何人、剪任何故事，觀眾反而更需要一個「唔信」嘅習慣。</p>
+  <p>另一個共通點係<strong>「注意力轉移」</strong>：All-In 講資金由 SaaS/加密流向算力與記憶體；MFM 講 smart people 由 crypto 流向 AI；DoAC 講世界由日常流向「隱藏」。三集一齊講同一件事：2026 年嘅主軸係<strong>價值與注意力一齊向 AI 集中</strong>。</p>
+  <p>如果只聽一集：<strong>聽 All-In</strong>。如果你今年只做一個改變：<strong>抄 MFM 嘅 90/10 cowboy account + 固定時段</strong>。</p>
+</div>
+
+<div class="theme">
+  <div class="num">Watchlist</div>
+  <h2>2027 開年要盯嘅五件事</h2>
+  <ul>
+    <li><strong>All-In 2027 預測集</strong>——本集結尾明講「下一集係 2027 預測」，48 小時內會出。呢集係全年最好嘅「預測名單」來源。</li>
+    <li><strong>私人信貸減值</strong>——Morgan Stanley 14% 只係 Q2 樣本；2027 Q1 財報季係第一個壓力測試。</li>
+    <li><strong>Anthropic IPO 之後嘅「壟斷」討論</strong>——Sacks 已經預告政府會出手；留意華盛頓聽證。</li>
+    <li><strong>地方數據中心公投</strong>——53/56 已經係結構性限制；2027 年會唔會有第一個「被公投否決」嘅大型園區？</li>
+    <li><strong>學術造假清算</strong>——AI 揭露嘅論文造假，會燒到大學、期刊、FDA 層面；留意國會聽證同產品責任訴訟。</li>
+  </ul>
+</div>
+
+<div class="footer">
+  <p>來源：<a href="https://allinchamathjason.libsyn.com/all-ins-2026-bestie-awards-and-reactions-to-the-us-bombing-cuba">All-In 節目頁</a> · <a href="https://www.mfmpod.com/episodes/">My First Million</a> · <a href="https://thediaryofaceo.com/">The Diary of a CEO</a>（RSS + 官方節目說明；All-In 與 MFM 內容由 YouTube 自動字幕逐字核對）</p>
+  <p>掃描時間：2026-12-31 09:53 UTC · 生成時間：2026-12-31 09:53 UTC · 累計追蹤 3,076 集 · 6/6 feed HTTP 200</p>
+  <p>備註：DoAC 一節嘅全部主張均為嘉賓觀點，非本報告核實結論。</p>
+</div>
+
+</div>
+</body>
+</html>
